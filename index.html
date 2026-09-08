@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Влад Тарасьев — бизнес-ассистент & автоматизация</title>
-<meta name="description" content="Влад Тарасьев — бизнес-ассистент и специалист по автоматизации. Внедряю ИИ-агентов, ботов и интеграции. Меньше рутины — больше результата. Реальные кейсы с цифрами.">
-<meta property="og:title" content="Влад Тарасьев — бизнес-ассистент & автоматизация">
-<meta property="og:description" content="Внедряю ИИ-агентов, ботов и интеграции. Меньше рутины — больше результата.">
+<title>Влад Тарасьев — инженер автоматизации и интеграций</title>
+<meta name="description" content="Влад Тарасьев — инженер автоматизации: ИИ-агенты, интеграции amoCRM и Bitrix24, боты и веб-сервисы под ключ. 45+ проектов, 15+ систем в проде. Кейсы с цифрами и живыми ссылками.">
+<meta property="og:title" content="Влад Тарасьев — инженер автоматизации и интеграций">
+<meta property="og:description" content="ИИ-агенты, интеграции CRM, боты и веб-сервисы — от идеи до продакшена. Кейсы с цифрами.">
 <meta property="og:type" content="website">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap&subset=cyrillic,latin');
@@ -285,6 +285,22 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
   .pulse,.eyebrow .pulse{animation:none}
   html{scroll-behavior:auto}
 }
+
+/* ===== TECH / ARCHITECTURE ===== */
+.arch{margin-top:34px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;overflow-x:auto}
+.arch svg{display:block;min-width:820px;width:100%;height:auto}
+.arch .archcap{margin-top:14px;font-size:12.5px;color:var(--dim);font-family:'JetBrains Mono',monospace}
+.techgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.tcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 16px;transition:border-color .25s,transform .25s var(--ease)}
+.tcard:hover{border-color:var(--mint-line);transform:translateY(-3px)}
+.tcard .th{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--mint)}
+.tcard .tb{margin-top:10px;font-size:13.5px;color:var(--muted);line-height:1.55}
+.tcard .tb b{color:var(--text);font-weight:600}
+@media(max-width:900px){.techgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.techgrid{grid-template-columns:1fr}}
+.livelink{display:inline-flex;align-items:center;gap:7px;margin-top:15px;font-size:13.5px;font-weight:600;color:var(--mint);border-bottom:1px dashed var(--mint-line);padding-bottom:2px;transition:color .2s}
+.livelink:hover{color:var(--text)}
+.note{margin-top:13px;font-size:12.5px;color:var(--dim);border-left:2px solid var(--line2);padding-left:11px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -295,8 +311,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
     <a class="brand" href="#top"><span class="dot"></span>Влад&nbsp;Тарасьев</a>
     <div class="nav-links">
       <a href="#about">Обо мне</a>
-      <a href="#process">Процесс</a>
       <a href="#cases">Кейсы</a>
+      <a href="#tech">Инженерия</a>
       <a href="#stack">Стек</a>
       <a href="#experience">Опыт</a>
       <a class="nav-cta" href="https://t.me/absoLute_ages">Написать →</a>
@@ -309,9 +325,10 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
   <div class="grid-bg"></div>
   <div class="wrap hero-in">
     <div>
-      <div class="eyebrow reveal"><span class="pulse"></span>Бизнес-ассистент · автоматизация · ИИ</div>
-      <h1 class="reveal d1">Освобождаю время<br>руководителя<br><span class="em">через системы</span></h1>
-      <p class="lede reveal d2">Внедряю <b>ИИ-агентов, ботов и интеграции</b>, которые снимают рутину и наводят порядок в процессах. <b>4+ года</b> — от финконтроля и найма до разработки под ключ. Результат считаю в сэкономленных часах и рублях.</p>
+      <div class="eyebrow reveal"><span class="pulse"></span>Инженер автоматизации · ИИ-агенты · интеграции · разработка</div>
+      <h1 class="reveal d1">Проектирую и пишу<br>системы, которые<br><span class="em">закрывают рутину</span></h1>
+      <p class="lede reveal d2">Собираю <b>ИИ-агентов, интеграции CRM, ботов и веб-сервисы</b> — от идеи до продакшена на своём сервере. <b>4+ года</b>, 45+ проектов, 15+ систем работают прямо сейчас. Результат считаю в часах и рублях.</p>
+
       <div class="hero-actions reveal d2">
         <a class="btn btn-primary" href="#cases">Смотреть кейсы</a>
         <a class="btn btn-ghost" href="https://t.me/absoLute_ages">Telegram</a>
@@ -338,8 +355,9 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
   <div class="metrics-grid">
     <div class="mcard reveal"><div class="n" data-to="5" data-pre="60к→" data-suf="к">60к→5к</div><div class="l">расходы ₽/мес после внедрения ИИ-агентов</div></div>
     <div class="mcard reveal d1"><div class="n" data-to="1.9" data-dec="1" data-suf=" млн ₽">1,9 млн ₽</div><div class="l">возвращённой дебиторки из 2 млн</div></div>
-    <div class="mcard reveal d2"><div class="n" data-to="600" data-suf="+ ч">600+ ч</div><div class="l">высвобождено у первых лиц</div></div>
-    <div class="mcard reveal d3"><div class="n" data-to="90" data-pre="−" data-suf="%">−90%</div><div class="l">ошибок расчёта ЗП через бота</div></div>
+    <div class="mcard reveal d2"><div class="n" data-to="45" data-suf="+">45+</div><div class="l">проектов за 4 года · 15+ систем в проде</div></div>
+    <div class="mcard reveal d3"><div class="n" data-to="600" data-suf="+ ч">600+ ч</div><div class="l">высвобождено у первых лиц</div></div>
+
   </div>
 </div>
 
@@ -354,15 +372,16 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
       <div>
         <p class="about-lead reveal">Диплом «Компьютерные технологии и ПО» — <span class="hl">не строчка, а рабочий инструмент.</span> Там, где другие нанимают подрядчиков, я собираю бота, связку или ИИ-агента — и задача закрывается сама.</p>
         <div class="about-body reveal d1" style="margin-top:24px">
-          <p>Работал в онлайн-школе, финансовом и страховом секторе, юридических и ресторанных проектах. Везде задача одна: <b>снять с руководителя рутину</b> и навести порядок в процессах — через CRM-связки, Telegram-ботов, API-интеграции и ИИ-агентов.</p>
-          <p>Пишу код (Python, JavaScript/TypeScript, React, Node.js), проектирую воркфлоу в n8n, поднимаю сервисы на VPS. Но главное — <b>довожу до результата, который можно посчитать.</b></p>
+          <p>Начинал с операционки: онлайн-школа, страхование, юридические и ресторанные проекты. Задача везде одна — <b>снять с руководителя рутину</b>. Со временем перестал искать подрядчиков и стал писать решения сам.</p>
+          <p>Сегодня это полный цикл: пишу код (Python, FastAPI, TypeScript, React, Next.js), проектирую воркфлоу в n8n, поднимаю сервисы на своих серверах под systemd и nginx, работаю с базами на миллионы строк и подключаю LLM там, где правилами не обойтись.</p>
+          <p>Разговариваю с бизнесом на языке денег и часов, а с системой — на языке API и логов. <b>Перевод между этими двумя языками — и есть моя работа.</b></p>
         </div>
       </div>
       <div class="values">
         <div class="value reveal"><div class="vn">01</div><div><div class="vt">Результат в цифрах</div><div class="vd">Каждое действие меряю в сэкономленных часах, рублях и сниженных ошибках. Нельзя посчитать — работа не закончена.</div></div></div>
-        <div class="value reveal d1"><div class="vn">02</div><div><div class="vt">Системы вместо ручного труда</div><div class="vd">Любую повторяющуюся задачу можно автоматизировать. Ищу корень рутины, а не борюсь с симптомами.</div></div></div>
-        <div class="value reveal d2"><div class="vn">03</div><div><div class="vt">Надёжность</div><div class="vd">Беру задачу — довожу до конца. Руководитель должен забыть о ней, а не контролировать.</div></div></div>
-        <div class="value reveal d3"><div class="vn">04</div><div><div class="vt">Самостоятельность</div><div class="vd">Решаю нестандартные кейсы сам, прихожу с решением, а не с проблемой.</div></div></div>
+        <div class="value reveal d1"><div class="vn">02</div><div><div class="vt">Проверяю замером, а не верой</div><div class="vd">Прежде чем сказать «работает», запускаю и смотрю на вывод. Несколько решений родились ровно потому, что замер опроверг красивую гипотезу.</div></div></div>
+        <div class="value reveal d2"><div class="vn">03</div><div><div class="vt">Системы вместо ручного труда</div><div class="vd">Любую повторяющуюся задачу можно автоматизировать. Ищу корень рутины, а не борюсь с симптомами.</div></div></div>
+        <div class="value reveal d3"><div class="vn">04</div><div><div class="vt">Довожу до прода</div><div class="vd">Прототип, который «в принципе работает», — не результат. Результат — запущенный сервис, который переживает меня в отпуске.</div></div></div>
       </div>
     </div>
   </div>
@@ -377,10 +396,10 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
       <p>Прихожу с решением, а не с проблемой. Прозрачно на каждом этапе, результат считаю в часах и рублях.</p>
     </div>
     <div class="process-grid">
-      <div class="pstep reveal"><span class="conn">→</span><div class="pt">Созвон и аудит</div><div class="pd">Разбираю процесс, нахожу корень рутины и точки, где теряются время и деньги.</div></div>
-      <div class="pstep reveal d1"><span class="conn">→</span><div class="pt">Расчёт эффекта</div><div class="pd">Показываю, что и как автоматизирую и сколько это сэкономит — до старта работ.</div></div>
-      <div class="pstep reveal d2"><span class="conn">→</span><div class="pt">Внедрение</div><div class="pd">Собираю бота, связку или ИИ-агента. Пишу код, поднимаю сервисы, тестирую.</div></div>
-      <div class="pstep reveal d3"><div class="pt">Результат и передача</div><div class="pd">Запускаю в прод, отдаю с документацией. Задача закрыта — можно про неё забыть.</div></div>
+      <div class="pstep reveal"><span class="conn">→</span><div class="pt">Созвон и замер</div><div class="pd">Разбираю процесс и меряю его по факту: где именно уходят часы и деньги. Часто цифра расходится с ожиданиями.</div></div>
+      <div class="pstep reveal d1"><span class="conn">→</span><div class="pt">Расчёт эффекта</div><div class="pd">Показываю, что и как автоматизирую и сколько это сэкономит — до старта работ, а не после.</div></div>
+      <div class="pstep reveal d2"><span class="conn">→</span><div class="pt">Внедрение</div><div class="pd">Пишу код, поднимаю сервис, покрываю тестами, прогоняю через внешнее ревью и правлю найденное.</div></div>
+      <div class="pstep reveal d3"><div class="pt">Прод и передача</div><div class="pd">Запускаю, отдаю с документацией и доступами. Задача закрыта — можно про неё забыть.</div></div>
     </div>
   </div>
 </section>
@@ -391,10 +410,9 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
     <div class="sec-head reveal">
       <div class="sec-kicker">// избранные кейсы</div>
       <h2>Проблема → решение → <span class="em">результат</span></h2>
-      <p>Реальные проекты. Часть работает в продакшене прямо сейчас — на VPS, в amoCRM, в Vercel и в мессенджерах.</p>
+      <p>Реальные проекты. Часть работает в продакшене прямо сейчас — на моих серверах, в amoCRM, в Bitrix24, в Vercel и в мессенджерах. Где можно — оставил живую ссылку.</p>
     </div>
 
-    <!-- 01 -->
     <div class="case reveal">
       <div class="case-id">CASE_01</div>
       <div class="case-top">
@@ -403,63 +421,122 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
       </div>
       <div class="prs">
         <div class="col pr"><div class="t">Проблема</div><p>~60 000 ₽/мес уходило внешним подрядчикам на рутину: контент, обработка данных, типовые ответы. Дорого, медленно, зависимо от людей.</p></div>
-        <div class="col so"><div class="t">Решение</div><p>Спроектировал связку ИИ-агентов на n8n + LLM: генерация и постинг контента, обработка заявок, типовые ответы. Воркфлоу разбиты на модули, с обработкой ошибок.</p></div>
+        <div class="col so"><div class="t">Решение</div><p>Спроектировал связку ИИ-агентов на n8n + LLM: генерация и постинг контента, обработка заявок, типовые ответы. Воркфлоу разбиты на модули, с обработкой ошибок и повторами.</p></div>
         <div class="col re"><div class="t">Результат</div><p>Расходы упали с 60 000 до 5 000 ₽/мес. Скорость и предсказуемость выросли, зависимость от внешних людей ушла.</p></div>
       </div>
-      <div class="case-shot"><img src="proof-n8n.webp" alt="n8n-воркфлоу автоворонки" loading="lazy" width="1100" height="252"><div class="cap"><span class="live-dot"></span>Реальный n8n-воркфлоу: 14 нод от заявки до брони слота</div></div>
+      <div class="case-shot"><img src="proof-n8n.webp" alt="Реальный n8n-воркфлоу: 14 нод от заявки до брони слота" loading="lazy" width="1100" height="252"><div class="cap"><span class="live-dot"></span>Реальный n8n-воркфлоу: 14 нод от заявки до брони слота</div></div>
       <div class="case-stack"><span class="tag live">n8n</span><span class="tag">ИИ-агенты</span><span class="tag">LLM</span><span class="tag">REST API</span></div>
     </div>
 
-    <!-- 02 -->
     <div class="case reveal">
       <div class="case-id">CASE_02</div>
       <div class="case-top">
-        <div><h3>Автоворонка на n8n для онлайн-школы</h3><div class="where">NeuroCapital · лендинг + автоматизация продаж</div></div>
-        <div class="badge">7 воркфлоу · Vercel</div>
+        <div><h3>Разбор уроков и звонков без прослушивания</h3><div class="where">EcoFamilySchool · контроль качества</div></div>
+        <div class="badge">час → минуты</div>
       </div>
       <div class="prs">
-        <div class="col pr"><div class="t">Проблема</div><p>Нужна была цельная воронка: лендинг → запись на вебинар → напоминания → дожим → оплата. Всё вручную — теряются лиды на каждом стыке.</p></div>
-        <div class="col so"><div class="t">Решение</div><p>Собрал лендинг с экзит-попапами и лид-формами + 7 сценариев n8n (lead, book, slots, schedule, show-up, purchase, кнопки менеджера). Бэкенд-API на Vercel, CRM-страница, cookie-баннер.</p></div>
-        <div class="col re"><div class="t">Результат</div><p>Полностью автоматический путь клиента от клика до оплаты. Менеджер подключается только там, где нужен человек. Проект в продакшене.</p></div>
+        <div class="col pr"><div class="t">Проблема</div><p>Методист физически не мог слушать все уроки и звонки. Выборка в 5% — и качество оценивается «на ощупь», а претензии родителей прилетают постфактум.</p></div>
+        <div class="col so"><div class="t">Решение</div><p>Собрал сервис на FastAPI: забирает запись по API (LiveDigital, Zoom), достаёт транскрипт с разделением по ролям, считает talk-time — сколько говорит педагог, сколько ученик, — прогоняет диалог по рубрике оценки через LLM и печатает PDF-отчёт в фирменном стиле школы. Есть демо-режим без ключа LLM: систему можно показать заказчику, не тратя деньги на прогон.</p></div>
+        <div class="col re"><div class="t">Результат</div><p>Разбор урока — минуты вместо часа. Руководитель видит качество в цифрах, а не по выборке. Проверено end-to-end на боевых записях, а не на синтетических примерах.</p></div>
       </div>
-      <div class="case-shot"><img src="case-neurocapital.webp" alt="Лендинг NeuroCapital — главный экран" loading="lazy" width="1200" height="769"><div class="cap"><span class="live-dot"></span>Живой лендинг проекта: hero, видео-презентация, УТП-блоки</div></div>
-      <div class="case-stack"><span class="tag live">n8n</span><span class="tag">Vercel</span><span class="tag">Serverless API</span><span class="tag">Landing</span><span class="tag">CRM</span></div>
+      <div class="case-stack"><span class="tag live">FastAPI</span><span class="tag">LiveDigital API</span><span class="tag">Zoom API</span><span class="tag">STT</span><span class="tag">LLM</span><span class="tag">fpdf2</span><span class="tag">Python</span></div>
     </div>
 
-    <!-- 03 -->
     <div class="case reveal">
       <div class="case-id">CASE_03</div>
+      <div class="case-top">
+        <div><h3>Калькулятор смет и документов для навесов</h3><div class="where">Производство навесов · amoCRM</div></div>
+        <div class="badge">смета → договор</div>
+      </div>
+      <div class="prs">
+        <div class="col pr"><div class="t">Проблема</div><p>Менеджеры считали навесы в Excel, затем вручную собирали КП и договор. Цены разъезжались между файлами, документы приходилось перепроверять.</p></div>
+        <div class="col so"><div class="t">Решение</div><p>Веб-калькулятор: справочник материалов и работ, расчёт сметы по параметрам конструкции, генерация пакета документов с реальным юридическим текстом организации. Открывается прямо из карточки сделки amoCRM — id сделки подставляется по ссылке. Задеплоен дважды: на Vercel и на свой сервер под systemd + nginx + TLS.</p></div>
+        <div class="col re"><div class="t">Результат</div><p>Смета и документы собираются из одного источника цен. Менеджер не покидает карточку сделки.</p></div>
+      </div>
+      <div class="case-shot"><img src="case-naves.webp" alt="Справочник материалов и работ — единый источник цен для сметы" loading="lazy" width="1200" height="559"><div class="cap"><span class="live-dot"></span>Справочник материалов и работ — единый источник цен для сметы</div></div>
+      <div class="case-stack"><span class="tag live">amoCRM API</span><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">systemd / nginx</span><span class="tag">Vercel</span></div>
+      <a class="livelink" href="https://naves-smeta.vercel.app" target="_blank" rel="noopener">▸ Открыть демо калькулятора</a>
+    </div>
+
+    <div class="case reveal">
+      <div class="case-id">CASE_04</div>
+      <div class="case-top">
+        <div><h3>Конструктор школьного расписания</h3><div class="where">Школа · планирование учебного года</div></div>
+        <div class="badge">579 уроков · 51 конфликт</div>
+      </div>
+      <div class="prs">
+        <div class="col pr"><div class="t">Проблема</div><p>Расписание школы жило в Excel. Импорт вскрыл 12 разных сеток звонков вместо двух-трёх — следы копирования между параллелями. Конфликты учителей находили вручную, часто уже в сентябре.</p></div>
+        <div class="col so"><div class="t">Решение</div><p>React-приложение: импорт из Excel, сетки звонков по сменам (включая 30-минутные уроки у первых классов), назначения «класс + предмет → учитель», перенос урока мышью с подсветкой свободных слотов, автоматический пересчёт конфликтов и совмещений.</p></div>
+        <div class="col re"><div class="t">Результат</div><p>579 уроков под контролем, 51 конфликт виден списком, а не всплывает на первой неделе. Код прошёл 3 раунда внешнего ревью.</p></div>
+      </div>
+      <div class="case-shot"><img src="case-schedule.webp" alt="Живой прототип: 12 сеток звонков, найденных импортом вместо ожидаемых 2–3" loading="lazy" width="1200" height="684"><div class="cap"><span class="live-dot"></span>Живой прототип: 12 сеток звонков, найденных импортом вместо ожидаемых 2–3</div></div>
+      <div class="case-stack"><span class="tag live">React</span><span class="tag">Vite</span><span class="tag">TypeScript</span><span class="tag">Excel-импорт</span><span class="tag">Vercel</span></div>
+      <a class="livelink" href="https://schedule-constructor.vercel.app" target="_blank" rel="noopener">▸ Открыть конструктор</a>
+    </div>
+
+    <div class="case reveal">
+      <div class="case-id">CASE_05</div>
+      <div class="case-top">
+        <div><h3>Дашборд проектов вместо Excel</h3><div class="where">Собственный портфель внедрений</div></div>
+        <div class="badge">47 проектов</div>
+      </div>
+      <div class="prs">
+        <div class="col pr"><div class="t">Проблема</div><p>Портфель внедрений вёлся в Excel: статусы, оплаты и чек-лист сдачи разъезжались между вкладками, просрочка обнаруживалась случайно.</p></div>
+        <div class="col so"><div class="t">Решение</div><p>Веб-трекер: канбан и таблица одним переключателем, карточка проекта с чек-листом сдачи из 8 пунктов, деньги и просрочки в шапке, импорт из .xlsx и .json.</p></div>
+        <div class="col re"><div class="t">Результат</div><p>47 проектов в одном месте. Остаток к оплате и просроченные проекты видны сразу при открытии, без ручной сверки.</p></div>
+      </div>
+      <div class="case-shot"><img src="case-dashboard.webp" alt="Шапка трекера: деньги, просрочка и готовность активных проектов" loading="lazy" width="1200" height="267"><div class="cap"><span class="live-dot"></span>Шапка трекера: деньги, просрочка и готовность активных проектов</div></div>
+      <div class="case-stack"><span class="tag live">Next.js</span><span class="tag">TypeScript</span><span class="tag">Канбан</span><span class="tag">xlsx-импорт</span><span class="tag">Vercel</span></div>
+      <a class="livelink" href="https://projects-dashboard-chi-self.vercel.app" target="_blank" rel="noopener">▸ Открыть дашборд</a>
+    </div>
+
+    <div class="case reveal">
+      <div class="case-id">CASE_06</div>
+      <div class="case-top">
+        <div><h3>Единый календарь броней</h3><div class="where">Посуточная аренда · 3 площадки</div></div>
+        <div class="badge">iCal-синхронизация</div>
+      </div>
+      <div class="prs">
+        <div class="col pr"><div class="t">Проблема</div><p>Квартиры сдаются одновременно на нескольких площадках. Занятость живёт в трёх кабинетах — риск двойной брони и постоянная ручная сверка.</p></div>
+        <div class="col so"><div class="t">Решение</div><p>Next.js + PostgreSQL: движок синхронизации и адаптеры площадок по iCal. Занятость стягивается со всех источников в один календарь, конфликты подсвечиваются.</p></div>
+        <div class="col re"><div class="t">Результат</div><p>Одна картина занятости вместо трёх вкладок. Честно: у площадок без iCal адаптеры пока заглушки — доступа к кабинетам заказчик не дал, и я не стал выдавать каркас за рабочую интеграцию.</p></div>
+      </div>
+      <div class="case-stack"><span class="tag live">Next.js</span><span class="tag">PostgreSQL</span><span class="tag">iCal</span><span class="tag">Vercel</span></div>
+      <a class="livelink" href="https://ediny-calendar.vercel.app" target="_blank" rel="noopener">▸ Открыть календарь</a>
+    </div>
+
+    <div class="case reveal">
+      <div class="case-id">CASE_07</div>
+      <div class="case-top">
+        <div><h3>Расследование взлома прод-сервера</h3><div class="where">Собственная инфраструктура · инцидент</div></div>
+        <div class="badge">восстановлен за день</div>
+      </div>
+      <div class="prs">
+        <div class="col pr"><div class="t">Проблема</div><p>Внезапно лёг сервер с клиентскими сервисами: бот перестал отвечать, сервисы не поднимались. Причина не была очевидна — выглядело как обычный сбой.</p></div>
+        <div class="col so"><div class="t">Решение</div><p>Разобрал инцидент по логам и процессам: майнер Monero приехал через docker-compose, который выставил PostgreSQL портом наружу с дефолтным паролем. Злоумышленник завёл в базе своих суперпользователей и заблокировал штатного — отсюда и падение бота. Вычистил заражение, закрыл порты, восстановил доступы и поднял сервисы обратно.</p></div>
+        <div class="col re"><div class="t">Результат</div><p>Сервисы вернулись в строй, дыра закрыта. С тех пор порт базы наружу не смотрит ни в одном моём деплое — это отдельный пункт чек-листа.</p></div>
+      </div>
+      <div class="note">Инцидент чужой по происхождению, но разбор и восстановление — мои. Показываю его специально: важнее не «у меня никогда не падает», а что я делаю, когда упало.</div>
+      <div class="case-stack"><span class="tag">Ubuntu</span><span class="tag">Docker</span><span class="tag">PostgreSQL</span><span class="tag">iptables</span><span class="tag">systemd</span><span class="tag">nginx</span></div>
+    </div>
+
+    <div class="case reveal">
+      <div class="case-id">CASE_08</div>
       <div class="case-top">
         <div><h3>Робот обзвона кандидатов на Bitrix24</h3><div class="where">HR-автоматизация · EdTech</div></div>
         <div class="badge">48 ✓ тестов</div>
       </div>
       <div class="prs">
         <div class="col pr"><div class="t">Проблема</div><p>Найм упирался в ручной обзвон кандидатов: долго, неравномерно, часть лидов остывала до первого контакта.</p></div>
-        <div class="col so"><div class="t">Решение</div><p>Разработал полуавтоматического робота: ядро дозвона, REST-клиент к Bitrix24, обработка вебхуков, ведение по воронке сделок. Код покрыт автотестами (pytest).</p></div>
-        <div class="col re"><div class="t">Результат</div><p>Первичный контакт систематизирован и ускорен. Зелёные тесты — надёжная основа, готовая к подключению телефонии и распознавания речи.</p></div>
+        <div class="col so"><div class="t">Решение</div><p>Разработал полуавтоматического робота: ядро дозвона, REST-клиент к Bitrix24, обработка вебхуков, ведение кандидата по воронке сделок. Код покрыт автотестами (pytest), телефония и распознавание речи вынесены за интерфейс — подключаются без переписывания ядра.</p></div>
+        <div class="col re"><div class="t">Результат</div><p>Первичный контакт систематизирован и ускорен. 48 зелёных тестов — основа, к которой можно безопасно подключать телефонию.</p></div>
       </div>
-      <div class="case-shot"><img src="proof-term.webp" alt="Прогон автотестов pytest" loading="lazy" width="1100" height="565"><div class="cap"><span class="live-dot"></span>Мои боты покрыты автотестами: пример реального прогона pytest</div></div>
+      <div class="case-shot"><img src="proof-term.webp" alt="Мои боты покрыты автотестами: пример реального прогона pytest" loading="lazy" width="1100" height="565"><div class="cap"><span class="live-dot"></span>Мои боты покрыты автотестами: пример реального прогона pytest</div></div>
       <div class="case-stack"><span class="tag">Bitrix24 REST</span><span class="tag">Python</span><span class="tag">Вебхуки</span><span class="tag">pytest</span></div>
     </div>
 
-    <!-- 04 -->
     <div class="case reveal">
-      <div class="case-id">CASE_04</div>
-      <div class="case-top">
-        <div><h3>Приватные виджеты для amoCRM</h3><div class="where">Проектная разработка · несколько заказчиков</div></div>
-        <div class="badge">в проде</div>
-      </div>
-      <div class="prs">
-        <div class="col pr"><div class="t">Проблема</div><p>Заказчикам не хватало штатного amoCRM: подбор персонала, учёт аренды и финансы велись вручную и вне CRM.</p></div>
-        <div class="col so"><div class="t">Решение</div><p>Разработал приватные виджеты: «Анкета кандидата», виджет учёта аренды с OAuth и автообновлением токенов, MVP-трекер финансов (React + TS + Supabase, iframe в карточку сделки).</p></div>
-        <div class="col re"><div class="t">Результат</div><p>Профильные процессы переехали внутрь CRM. Виджет аренды (v1.0.7) работает в продакшене, финтрекер задеплоен на Vercel.</p></div>
-      </div>
-      <div class="case-stack"><span class="tag live">amoCRM Widgets</span><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">OAuth</span><span class="tag">Supabase</span></div>
-    </div>
-
-    <!-- 05 -->
-    <div class="case reveal">
-      <div class="case-id">CASE_05</div>
+      <div class="case-id">CASE_09</div>
       <div class="case-top">
         <div><h3>Возврат дебиторки и финконтроль</h3><div class="where">instans.in · страхование</div></div>
         <div class="badge">1,9 млн ₽</div>
@@ -472,9 +549,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
       <div class="case-stack"><span class="tag">Финконтроль</span><span class="tag">amoCRM</span><span class="tag">Google Sheets API</span><span class="tag">Node.js</span></div>
     </div>
 
-    <!-- 06 -->
     <div class="case reveal">
-      <div class="case-id">CASE_06</div>
+      <div class="case-id">CASE_10</div>
       <div class="case-top">
         <div><h3>Telegram-бот расчёта ЗП</h3><div class="where">EcoFamilySchool / instans.in</div></div>
         <div class="badge">5 ч → 30 мин</div>
@@ -487,9 +563,23 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
       <div class="case-stack"><span class="tag">Telegram Bot API</span><span class="tag">Python</span><span class="tag">Google Sheets</span></div>
     </div>
 
-    <!-- 07 -->
     <div class="case reveal">
-      <div class="case-id">CASE_07</div>
+      <div class="case-id">CASE_11</div>
+      <div class="case-top">
+        <div><h3>Автоворонка на n8n для онлайн-школы</h3><div class="where">NeuroCapital · лендинг + автоматизация продаж</div></div>
+        <div class="badge">7 воркфлоу · Vercel</div>
+      </div>
+      <div class="prs">
+        <div class="col pr"><div class="t">Проблема</div><p>Нужна была цельная воронка: лендинг → запись на вебинар → напоминания → дожим → оплата. Всё вручную — лиды теряются на каждом стыке.</p></div>
+        <div class="col so"><div class="t">Решение</div><p>Собрал лендинг с экзит-попапами и лид-формами + 7 сценариев n8n (lead, book, slots, schedule, show-up, purchase, кнопки менеджера). Бэкенд-API на Vercel, CRM-страница, cookie-баннер.</p></div>
+        <div class="col re"><div class="t">Результат</div><p>Полностью автоматический путь клиента от клика до оплаты. Менеджер подключается только там, где нужен человек. Проект в продакшене.</p></div>
+      </div>
+      <div class="case-shot"><img src="case-neurocapital.webp" alt="Живой лендинг проекта: hero, видео-презентация, УТП-блоки" loading="lazy" width="1200" height="769"><div class="cap"><span class="live-dot"></span>Живой лендинг проекта: hero, видео-презентация, УТП-блоки</div></div>
+      <div class="case-stack"><span class="tag live">n8n</span><span class="tag">Vercel</span><span class="tag">Serverless API</span><span class="tag">Landing</span><span class="tag">CRM</span></div>
+    </div>
+
+    <div class="case reveal">
+      <div class="case-id">CASE_12</div>
       <div class="case-top">
         <div><h3>AI-симулятор для тренировки учителей</h3><div class="where">«Виртуальный Педагог» · собственный EdTech-стартап</div></div>
         <div class="badge">грант «Старт-1»</div>
@@ -500,23 +590,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
         <div class="col re"><div class="t">Результат</div><p>Точность оценки кандидата — 95%. Готовый MVP с пилотной моделью B2G/B2B, поданный на грантовую поддержку и в предпринимательский конкурс.</p></div>
       </div>
       <div class="grant"><span class="gi">🏛</span><div class="gt"><b>Подан на грант «Старт-1»</b> (Фонд содействия инновациям) и в конкурс <b>«Я в деле»</b>. <span class="st">Стадия — MVP + пилот, EdTech B2G/B2B. Проект целиком: продукт, финмодель и защита.</span></div></div>
-      <div class="case-shot"><img src="case-simulator.webp" alt="Лендинг симулятора VirtualPedagogue" loading="lazy" width="1200" height="769"><div class="cap"><span class="live-dot"></span>Лендинг продукта: 3D-класс с AI-учениками и психологическим ко-пилотом</div></div>
+      <div class="case-shot"><img src="case-simulator.webp" alt="Лендинг продукта: 3D-класс с AI-учениками и психологическим ко-пилотом" loading="lazy" width="1200" height="769"><div class="cap"><span class="live-dot"></span>Лендинг продукта: 3D-класс с AI-учениками и психологическим ко-пилотом</div></div>
       <div class="case-stack"><span class="tag live">OpenAI</span><span class="tag">Firebase</span><span class="tag">Node.js</span><span class="tag">Vercel</span><span class="tag">Грант «Старт-1»</span><span class="tag">Финмодель</span></div>
-    </div>
-
-    <!-- 08 -->
-    <div class="case reveal">
-      <div class="case-id">CASE_08</div>
-      <div class="case-top">
-        <div><h3>Аналитика звонков и Zoom без прослушивания</h3><div class="where">EcoFamilySchool · контроль качества</div></div>
-        <div class="badge">часы → минуты</div>
-      </div>
-      <div class="prs">
-        <div class="col pr"><div class="t">Проблема</div><p>Руководитель не мог физически прослушать все звонки и Zoom-встречи. Качество продаж и уроков оставалось «на ощупь».</p></div>
-        <div class="col so"><div class="t">Решение</div><p>Настроил выгрузку записей, транскрибацию и AI-разбор диалогов: ключевые моменты, ошибки, оценка по критериям — без ручного прослушивания каждого.</p></div>
-        <div class="col re"><div class="t">Результат</div><p>Разбор звонка — минуты вместо часов. Руководитель видит картину качества в цифрах, а не по выборке.</p></div>
-      </div>
-      <div class="case-stack"><span class="tag">Zoom API</span><span class="tag">STT</span><span class="tag">LLM-анализ</span><span class="tag">Python</span></div>
     </div>
   </div>
 </section>
@@ -526,27 +601,109 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="sec-kicker">// ещё из портфолио</div>
-      <h2>А также <span class="em">~26 проектов</span> в проде и разработке</h2>
-      <p>Боты, интеграции, виджеты, аналитика и инфраструктура — часть работает на VPS и в CRM прямо сейчас.</p>
+      <h2>А также <span class="em">45+ проектов</span> в проде и разработке</h2>
+      <p>Боты, интеграции, виджеты, аналитика и инфраструктура. Ниже — то, что работает или доведено до рабочего состояния.</p>
     </div>
     <div class="pgrid">
-      <div class="pcard reveal"><div class="ph"><div class="pt">MAX-бот × amoCRM</div><span class="ps prod">prod</span></div><div class="pd">Python + FastAPI бот для мессенджера MAX: рассылки сотрудникам по CRM-событиям через webhook.</div></div>
-      <div class="pcard reveal d1"><div class="ph"><div class="pt">Sheets ↔ amoCRM sync</div><span class="ps prod">prod</span></div><div class="pd">Node.js сервис на VPS (PM2): по вебхуку из amoCRM обновляет справочники в Google Sheets.</div></div>
-      <div class="pcard reveal d2"><div class="ph"><div class="pt">AIVA — голос → расходы</div><span class="ps prod">prod</span></div><div class="pd">Telegram-бот: голосовое сообщение → учёт расходов. RU / UZ / EN, Google Speech-to-Text.</div></div>
-      <div class="pcard reveal"><div class="ph"><div class="pt">School Calendar</div><span class="ps prod">active</span></div><div class="pd">React 19 + Vite: школьный календарь с автоматическим подбором замен учителей.</div></div>
-      <div class="pcard reveal d1"><div class="ph"><div class="pt">Настройка amoCRM по макету</div><span class="ps">active</span></div><div class="pd">Скрипты развёртывания amoCRM «под ключ» для нескольких компаний: воронки, поля, роботы.</div></div>
-      <div class="pcard reveal d2"><div class="ph"><div class="pt">Автокран · FastAPI×amoCRM</div><span class="ps">svc</span></div><div class="pd">Микросервис-интеграция FastAPI ↔ amoCRM для компании спецтехники.</div></div>
-      <div class="pcard reveal"><div class="ph"><div class="pt">«Мир Знаний»</div><span class="ps">MVP</span></div><div class="pd">Next.js RPG-приложение для 5 класса: обучение через игру, брендбук, геймификация.</div></div>
-      <div class="pcard reveal d1"><div class="ph"><div class="pt">Свой VPN + клиенты</div><span class="ps prod">active</span></div><div class="pd">VLESS-Reality / WireGuard: скрипты управления, ~30 выданных конфигов пользователям.</div></div>
-      <div class="pcard reveal d2"><div class="ph"><div class="pt">Mattermost для компании</div><span class="ps prod">deployed</span></div><div class="pd">Self-hosted корпоративный мессенджер на docker-compose для внутреннего общения.</div></div>
-      <div class="pcard reveal"><div class="ph"><div class="pt">graph-pilot</div><span class="ps">product</span></div><div class="pd">Скилл-автопилот к Graphify: упаковал 40+ команд в понятный интерфейс-лид-магнит.</div></div>
-      <div class="pcard reveal d1"><div class="ph"><div class="pt">Генератор КП / ТЗ</div><span class="ps">done</span></div><div class="pd">Python-инструмент: автоматическая сборка коммерческих предложений и техзаданий.</div></div>
-      <div class="pcard reveal d2"><div class="ph"><div class="pt">Салонный бот · Temploy</div><span class="ps">dev</span></div><div class="pd">FastAPI + Alembic + Docker: бот записи для салона с админкой и миграциями.</div></div>
+      <div class="pcard reveal"><div class="ph"><div class="pt">amoCRM «под ключ» × 5</div><span class="ps prod">prod</span></div><div class="pd">Воронки, поля, права и роботы для 5 компаний — через API, а не руками в интерфейсе.</div></div>
+      <div class="pcard reveal d1"><div class="ph"><div class="pt">Разбор Zoom-встреч</div><span class="ps prod">prod</span></div><div class="pd">Веб-сервис: запись → транскрипт → оценка по рубрике → PDF. Работает на прод-сервере.</div></div>
+      <div class="pcard reveal d2"><div class="ph"><div class="pt">Бот замеров «Маркиза»</div><span class="ps prod">prod</span></div><div class="pd">MAX-мессенджер × amoCRM: карточки замеров дизайнерам с кнопками решения.</div></div>
+      <div class="pcard reveal"><div class="ph"><div class="pt">Напоминания родителям</div><span class="ps prod">prod</span></div><div class="pd">n8n: Google Sheets → Wazzup → WhatsApp / Telegram / MAX по расписанию занятий.</div></div>
+      <div class="pcard reveal d1"><div class="ph"><div class="pt">Копилка сообщений Wazzup</div><span class="ps prod">prod</span></div><div class="pd">Приёмник вебхуков на сервере: собирает переписку для последующей аналитики.</div></div>
+      <div class="pcard reveal d2"><div class="ph"><div class="pt">Каналы общения в Bitrix24</div><span class="ps prod">prod</span></div><div class="pd">Форвардер вебхуков: пишет в карточку последний канал и аккаунт связи с клиентом.</div></div>
+      <div class="pcard reveal"><div class="ph"><div class="pt">Sheets ↔ amoCRM sync</div><span class="ps prod">prod</span></div><div class="pd">Node.js на VPS под PM2: по вебхуку из amoCRM обновляет справочники в Google Sheets.</div></div>
+      <div class="pcard reveal d1"><div class="ph"><div class="pt">Туннель к базе аналитики</div><span class="ps prod">prod</span></div><div class="pd">autossh под systemd: постоянный доступ к базе на 123 таблицы и ~3 млн строк.</div></div>
+      <div class="pcard reveal d2"><div class="ph"><div class="pt">Монитор вакансий hh.ru</div><span class="ps prod">prod</span></div><div class="pd">RSS-ленты hh → Telegram: новые подходящие вакансии без риска бана аккаунта.</div></div>
+      <div class="pcard reveal"><div class="ph"><div class="pt">Свой VPN-парк</div><span class="ps prod">prod</span></div><div class="pd">xray Reality + WireGuard, 38 выданных ключей, скрипты управления и диагностики.</div></div>
+      <div class="pcard reveal d1"><div class="ph"><div class="pt">Сканер вилок arbscan</div><span class="ps prod">prod</span></div><div class="pd">Сбор котировок с нескольких источников, замер времени жизни расхождения.</div></div>
+      <div class="pcard reveal d2"><div class="ph"><div class="pt">Виджеты amoCRM</div><span class="ps prod">prod</span></div><div class="pd">Анкета кандидата, учёт аренды с OAuth и автообновлением токенов, трекер финансов.</div></div>
+      <div class="pcard reveal"><div class="ph"><div class="pt">Конвертер УПД / Инвойс</div><span class="ps">done</span></div><div class="pd">Загрузил бланк — скачал готовую таблицу. Логика сверена 1-в-1 на эталонных документах.</div></div>
+      <div class="pcard reveal d1"><div class="ph"><div class="pt">Корпоративный GPT</div><span class="ps">MVP</span></div><div class="pd">Чат с папками и «правилами общения» (системные промпты), учёт расхода по токенам.</div></div>
+      <div class="pcard reveal d2"><div class="ph"><div class="pt">Генератор тренажёров</div><span class="ps">MVP</span></div><div class="pd">Форма → LLM → интерактивный тренажёр на страницу школьного сайта.</div></div>
+      <div class="pcard reveal"><div class="ph"><div class="pt">ИИ-монтаж видео</div><span class="ps">MVP</span></div><div class="pd">whisper → LLM → монтажный лист → FFmpeg: нарезка, субтитры, подложка под речь.</div></div>
+      <div class="pcard reveal d1"><div class="ph"><div class="pt">HR-callbot Bitrix24</div><span class="ps">dev</span></div><div class="pd">Ядро дозвона, REST-клиент и вебхуки. 48 тестов зелёные, телефония на очереди.</div></div>
+      <div class="pcard reveal d2"><div class="ph"><div class="pt">Библиотека ИИ-агентов</div><span class="ps">tool</span></div><div class="pd">Свой набор: 100+ агентов по доменам и 55+ Python-инструментов под рутинные задачи.</div></div>
     </div>
   </div>
 </section>
 
 <!-- STACK -->
+<section id="tech">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kicker">// инженерная часть</div>
+      <h2>Что <span class="em">под капотом</span></h2>
+      <p>Разные проекты, один скелет. Меняются источники и способ доставки — принцип остаётся.</p>
+    </div>
+    <div class="arch reveal">
+      <svg viewBox="0 0 980 250" role="img" aria-label="Схема потока: источники данных, приём, обработка, хранение, доставка">
+  <defs>
+    <marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+      <path d="M0,0 L7,3.2 L0,6.4 Z" fill="#2FD0A8" opacity=".75"/>
+    </marker>
+  </defs>
+  <g font-family="'JetBrains Mono',monospace">
+    <text x="8" y="16" font-size="11" fill="#5c6d6e">// один и тот же поток за каждым моим сервисом</text>
+  </g>
+  <g>
+    <!-- 1 -->
+    <rect x="8" y="34" width="176" height="176" rx="12" fill="#141d29" stroke="rgba(255,255,255,.12)"/>
+    <text x="24" y="60" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#2FD0A8">01 · ИСТОЧНИК</text>
+    <text x="24" y="90" font-family="Inter,sans-serif" font-size="13" fill="#e9f1ef">amoCRM · Bitrix24</text>
+    <text x="24" y="114" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">Zoom · LiveDigital</text>
+    <text x="24" y="138" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">Google Sheets</text>
+    <text x="24" y="162" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">Wazzup · hh.ru</text>
+    <text x="24" y="186" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">Excel заказчика</text>
+    <!-- 2 -->
+    <rect x="208" y="34" width="176" height="176" rx="12" fill="#141d29" stroke="rgba(255,255,255,.12)"/>
+    <text x="224" y="60" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#2FD0A8">02 · ПРИЁМ</text>
+    <text x="224" y="90" font-family="Inter,sans-serif" font-size="13" fill="#e9f1ef">вебхуки</text>
+    <text x="224" y="114" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">REST API + OAuth</text>
+    <text x="224" y="138" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">iCal-ленты</text>
+    <text x="224" y="162" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">SSH-туннель к БД</text>
+    <text x="224" y="186" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">парсинг файлов</text>
+    <!-- 3 -->
+    <rect x="408" y="34" width="176" height="176" rx="12" fill="#141d29" stroke="rgba(47,208,168,.32)"/>
+    <text x="424" y="60" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#2FD0A8">03 · ОБРАБОТКА</text>
+    <text x="424" y="90" font-family="Inter,sans-serif" font-size="13" fill="#e9f1ef">Python · Node.js</text>
+    <text x="424" y="114" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">правила и расчёты</text>
+    <text x="424" y="138" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">LLM + STT</text>
+    <text x="424" y="162" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">воркфлоу n8n</text>
+    <text x="424" y="186" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">очереди и повторы</text>
+    <!-- 4 -->
+    <rect x="608" y="34" width="176" height="176" rx="12" fill="#141d29" stroke="rgba(255,255,255,.12)"/>
+    <text x="624" y="60" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#2FD0A8">04 · ХРАНЕНИЕ</text>
+    <text x="624" y="90" font-family="Inter,sans-serif" font-size="13" fill="#e9f1ef">PostgreSQL</text>
+    <text x="624" y="114" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">поля и сделки CRM</text>
+    <text x="624" y="138" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">Google Sheets</text>
+    <text x="624" y="162" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">файлы отчётов</text>
+    <text x="624" y="186" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">логи прогонов</text>
+    <!-- 5 -->
+    <rect x="808" y="34" width="164" height="176" rx="12" fill="#141d29" stroke="rgba(255,255,255,.12)"/>
+    <text x="824" y="60" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#2FD0A8">05 · ДОСТАВКА</text>
+    <text x="824" y="90" font-family="Inter,sans-serif" font-size="13" fill="#e9f1ef">Telegram · MAX</text>
+    <text x="824" y="114" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">WhatsApp</text>
+    <text x="824" y="138" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">веб-интерфейс</text>
+    <text x="824" y="162" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">PDF-отчёт</text>
+    <text x="824" y="186" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">карточка сделки</text>
+    <!-- arrows -->
+    <line x1="188" y1="122" x2="203" y2="122" stroke="#2FD0A8" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+    <line x1="388" y1="122" x2="403" y2="122" stroke="#2FD0A8" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+    <line x1="588" y1="122" x2="603" y2="122" stroke="#2FD0A8" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+    <line x1="788" y1="122" x2="803" y2="122" stroke="#2FD0A8" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
+  </g>
+</svg>
+      <div class="archcap">источник → приём → обработка → хранение → доставка</div>
+    </div>
+    <div class="techgrid">
+      <div class="tcard reveal"><div class="th">инфраструктура</div><div class="tb">Свои серверы на <b>Ubuntu</b>: деплой по одному паттерну — <b>/opt/&lt;проект&gt; + systemd-юнит + nginx + TLS</b> от certbot. Плюс Docker, PM2 и Vercel там, где сервер избыточен.</div></div>
+      <div class="tcard reveal d1"><div class="th">данные</div><div class="tb"><b>PostgreSQL</b> и SQL, выгрузки из CRM, iCal-ленты, Google Sheets API. Держу постоянный SSH-туннель к аналитической базе на <b>~3 млн строк</b> — служба под systemd, а не ручной запуск.</div></div>
+      <div class="tcard reveal d2"><div class="th">LLM-контур</div><div class="tb">Транскрибация → разбор по рубрике → готовый отчёт. У каждого сервиса есть <b>демо-режим без ключа</b>: показать работу можно, не тратя деньги на прогон.</div></div>
+      <div class="tcard reveal d3"><div class="th">качество</div><div class="tb"><b>pytest</b> на ядре ботов, внешнее ревью кода вторым ИИ перед сдачей, проверка запуском. Формулировка «должно работать» результатом не считается.</div></div>
+    </div>
+  </div>
+</section>
+
 <section id="stack">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -554,12 +711,12 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
       <h2>Чем <span class="em">решаю задачи</span></h2>
     </div>
     <div class="stackgrid">
-      <div class="scol reveal"><div class="h">Автоматизация / AI</div><span class="tag">n8n</span><span class="tag">ИИ-агенты</span><span class="tag">LLM / OpenAI</span><span class="tag">Telegram Bot API</span><span class="tag">STT</span></div>
-      <div class="scol reveal d1"><div class="h">CRM</div><span class="tag">amoCRM</span><span class="tag">Bitrix24</span><span class="tag">amoCRM Widgets</span><span class="tag">Digital Pipeline</span></div>
-      <div class="scol reveal d2"><div class="h">Разработка</div><span class="tag">Python</span><span class="tag">JavaScript / TS</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">FastAPI</span><span class="tag">Next.js</span></div>
-      <div class="scol reveal"><div class="h">Интеграции / данные</div><span class="tag">REST API</span><span class="tag">OAuth</span><span class="tag">Google Sheets API</span><span class="tag">Zoom API</span><span class="tag">Supabase</span><span class="tag">Firebase</span><span class="tag">SQL</span><span class="tag">«Мой склад»</span></div>
-      <div class="scol reveal d1"><div class="h">Инфраструктура</div><span class="tag">VPS</span><span class="tag">PM2</span><span class="tag">Docker</span><span class="tag">Vercel</span><span class="tag">VLESS / WireGuard</span></div>
-      <div class="scol reveal d2"><div class="h">Телефония / операции</div><span class="tag">Sipuni</span><span class="tag">Mango Office</span><span class="tag">iiko</span><span class="tag">Финконтроль</span><span class="tag">Найм / онбординг</span></div>
+      <div class="scol reveal"><div class="h">Автоматизация / AI</div><span class="tag">n8n</span><span class="tag">ИИ-агенты</span><span class="tag">LLM / OpenAI</span><span class="tag">STT / Whisper</span><span class="tag">Telegram Bot API</span><span class="tag">MAX Bot API</span><span class="tag">промпт-инжиниринг</span></div>
+      <div class="scol reveal d1"><div class="h">CRM</div><span class="tag">amoCRM API v4</span><span class="tag">виджеты amoCRM</span><span class="tag">Bitrix24 REST</span><span class="tag">вебхуки</span><span class="tag">Wazzup</span><span class="tag">Digital Pipeline</span></div>
+      <div class="scol reveal d2"><div class="h">Разработка</div><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">JavaScript / TS</span><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">Node.js</span><span class="tag">pytest</span></div>
+      <div class="scol reveal"><div class="h">Данные и интеграции</div><span class="tag">PostgreSQL</span><span class="tag">SQL</span><span class="tag">REST API</span><span class="tag">OAuth</span><span class="tag">Google Sheets API</span><span class="tag">Zoom API</span><span class="tag">iCal</span><span class="tag">Supabase</span><span class="tag">Firebase</span><span class="tag">«Мой склад»</span></div>
+      <div class="scol reveal d1"><div class="h">Инфраструктура</div><span class="tag">Ubuntu / VPS</span><span class="tag">systemd</span><span class="tag">nginx</span><span class="tag">certbot / TLS</span><span class="tag">Docker</span><span class="tag">PM2</span><span class="tag">Vercel</span><span class="tag">xray / WireGuard</span></div>
+      <div class="scol reveal d2"><div class="h">Операции</div><span class="tag">финконтроль</span><span class="tag">найм / онбординг</span><span class="tag">регламенты</span><span class="tag">Sipuni</span><span class="tag">Mango Office</span><span class="tag">iiko</span></div>
     </div>
   </div>
 </section>
@@ -574,12 +731,22 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
     <div class="tl">
       <div class="item reveal">
         <div class="when">Июль 2025 — настоящее время</div>
-        <div class="role">Бизнес-ассистент <span>· EcoFamilySchool (онлайн-школа, EdTech)</span></div>
+        <div class="role">Бизнес-ассистент / инженер автоматизации <span>· EcoFamilySchool (онлайн-школа, EdTech)</span></div>
         <ul>
           <li>Внедрил ИИ-агентов: расходы на подрядчиков <b>60к → 5к ₽/мес</b></li>
-          <li>Автопостинг в соцсети и журнал: <b>3 часа → 2 минуты</b></li>
-          <li>Автоматизация выплат ЗП: <b>5 часов → 30 минут</b></li>
-          <li>Аналитический борд для HR, робот обзвона на Bitrix24, разбор Zoom и звонков</li>
+          <li>Собрал сервис разбора уроков и Zoom-встреч: talk-time, оценка по рубрике, PDF-отчёт</li>
+          <li>Автопостинг <b>3 ч → 2 мин</b>, выплаты ЗП <b>5 ч → 30 мин</b>, напоминания родителям на n8n</li>
+          <li>Развернул контур аналитики чатов и туннель к базе на <b>~3 млн строк</b></li>
+          <li>Замерил нагрузку на лицензии видеосвязи и нашёл, как срезать пик <b>с 8 до 6</b> вместо докупки</li>
+        </ul>
+      </div>
+      <div class="item reveal">
+        <div class="when">2024 — настоящее время · проектно</div>
+        <div class="role">Разработка и внедрения <span>· 5+ компаний (CRM, веб-сервисы, инфраструктура)</span></div>
+        <ul>
+          <li>Внедрения amoCRM «под ключ» для 5 компаний: воронки, поля, права, роботы — через API</li>
+          <li>Веб-сервисы под задачу: сметы и документы, расписание школы, дашборд проектов, календарь броней</li>
+          <li>Своя инфраструктура: серверы под systemd + nginx + TLS, VPN-парк, восстановление после взлома</li>
         </ul>
       </div>
       <div class="item reveal">
@@ -611,7 +778,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
       </div>
       <div class="item reveal">
         <div class="when">2022 — 2025 · проектно</div>
-        <div class="role">Проектная разработка <span>· Автоюрист №1, Кафе «Канта», FlowerSystemGroup</span></div>
+        <div class="role">Ранние проекты <span>· Автоюрист №1, Кафе «Канта», FlowerSystemGroup</span></div>
         <ul>
           <li>Автоюрист №1: внедрил amoCRM + Mango Office с нуля, автоотчётность</li>
           <li>Кафе «Канта»: агрегаторы доставки (+60% к скорости заказов), iiko</li>
@@ -641,7 +808,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
 
 <footer>
   <div class="wrap foot-in">
-    <div>© 2026 Влад Тарасьев · Бизнес-ассистент &amp; специалист по автоматизации</div>
+    <div>© 2026 Влад Тарасьев · Инженер автоматизации и интеграций</div>
     <div><a href="https://t.me/absoLute_ages">@absoLute_ages</a> · <a href="mailto:vladtar2001@gmail.com">vladtar2001@gmail.com</a> · +7 910 119-36-59</div>
   </div>
 </footer>

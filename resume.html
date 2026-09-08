@@ -7,16 +7,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap&subset=cyrillic,latin');
 
 :root{
-  --bg:#0a0e14;
-  --surface:#121826;
-  --surface2:#171f30;
+  --bg:#080b0f;
+  --surface:#0f1620;
+  --surface2:#141d29;
   --line:rgba(255,255,255,.08);
   --line2:rgba(255,255,255,.12);
-  --text:#e8eef6;
-  --muted:#8a98ab;
-  --dim:#5d6b7e;
-  --accent:#22d3ee;
-  --accent-soft:rgba(34,211,238,.12);
+  --text:#e9f1ef;
+  --muted:#8ea0a0;
+  --dim:#5c6d6e;
+  --accent:#2FD0A8;
+  --accent-soft:rgba(47,208,168,.12);
 }
 
 *{margin:0;padding:0;box-sizing:border-box}
@@ -35,14 +35,15 @@ html,body{
   height:297mm;
   overflow:hidden;
   background:
-    radial-gradient(900px 500px at 88% -8%, rgba(34,211,238,.10), transparent 60%),
-    radial-gradient(700px 500px at -10% 110%, rgba(34,211,238,.06), transparent 60%),
+    radial-gradient(900px 500px at 88% -8%, rgba(47,208,168,.10), transparent 60%),
+    radial-gradient(700px 500px at -10% 110%, rgba(47,208,168,.06), transparent 60%),
     var(--bg);
-  padding:11mm 13mm 9mm;
+  padding:10mm 13mm 8mm;
   display:flex;
   flex-direction:column;
-  gap:4.5mm;
+  gap:3.2mm;
 }
+.page + .page{page-break-before:always}
 
 /* ---------- HEADER ---------- */
 .header{display:flex;justify-content:space-between;align-items:flex-start;gap:10mm}
@@ -55,7 +56,7 @@ html,body{
 }
 .role span{color:var(--accent)}
 .tagline{
-  margin-top:2.5mm;font-size:9pt;line-height:1.5;color:var(--muted);max-width:108mm;
+  margin-top:2.2mm;font-size:8.6pt;line-height:1.45;color:var(--muted);max-width:108mm;
 }
 .contact{
   flex-shrink:0;display:flex;flex-direction:column;gap:1.6mm;align-items:flex-end;
@@ -64,7 +65,7 @@ html,body{
 .contact .v{color:var(--text);font-weight:500}
 .cta{
   margin-top:3mm;display:inline-flex;align-items:center;gap:2mm;
-  background:var(--accent);color:#04222b;font-weight:800;font-size:9pt;
+  background:var(--accent);color:#04221b;font-weight:800;font-size:9pt;
   padding:3mm 5mm;border-radius:2.4mm;text-decoration:none;letter-spacing:.2px;
 }
 
@@ -74,13 +75,13 @@ html,body{
 }
 .metric{
   background:var(--surface);border:1px solid var(--line);border-radius:3mm;
-  padding:3.2mm 4mm;position:relative;overflow:hidden;
+  padding:2.6mm 3.4mm;position:relative;overflow:hidden;
 }
 .metric::before{
   content:"";position:absolute;left:0;top:0;bottom:0;width:1mm;background:var(--accent);
 }
-.metric .num{font-size:17pt;font-weight:800;color:var(--accent);line-height:1;font-family:'JetBrains Mono',monospace;letter-spacing:-1px}
-.metric .lbl{margin-top:2mm;font-size:8.2pt;color:var(--muted);line-height:1.35}
+.metric .num{font-size:15pt;font-weight:800;color:var(--accent);line-height:1;font-family:'JetBrains Mono',monospace;letter-spacing:-1px}
+.metric .lbl{margin-top:1.5mm;font-size:7.8pt;color:var(--muted);line-height:1.3}
 
 /* ---------- BODY GRID ---------- */
 .body{display:grid;grid-template-columns:1.45fr 1fr;gap:7mm;flex:1}
@@ -90,37 +91,37 @@ html,body{
 }
 .sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
 
-.block{margin-bottom:4mm}
+.block{margin-bottom:3mm}
 
 /* experience */
-.job{margin-bottom:3.2mm}
+.job{margin-bottom:2.4mm}
 .job .top{display:flex;justify-content:space-between;align-items:baseline;gap:4mm}
 .job .co{font-size:10pt;font-weight:700}
 .job .date{font-size:8pt;color:var(--dim);font-family:'JetBrains Mono',monospace;flex-shrink:0}
 .job .pos{font-size:8.6pt;color:var(--accent);font-weight:600;margin-top:.5mm}
-.job .desc{font-size:8.4pt;color:var(--muted);line-height:1.45;margin-top:1.5mm}
-.proj-line{font-size:8.2pt;color:var(--muted);line-height:1.55}
+.job .desc{font-size:8.1pt;color:var(--muted);line-height:1.38;margin-top:1.2mm}
+.proj-line{font-size:8pt;color:var(--muted);line-height:1.45}
 .proj-line b{color:var(--text);font-weight:600}
 
 /* right column cards */
 .card{
   background:var(--surface);border:1px solid var(--line);border-radius:3mm;
-  padding:3.8mm;margin-bottom:3.2mm;
+  padding:3.4mm;margin-bottom:2.6mm;
 }
 .tags{display:flex;flex-wrap:wrap;gap:1.8mm}
 .tag{
   font-size:8pt;background:var(--surface2);border:1px solid var(--line2);
   color:var(--text);padding:1.6mm 2.8mm;border-radius:1.8mm;
 }
-.tag.k{border-color:rgba(34,211,238,.35);color:var(--accent);background:var(--accent-soft)}
+.tag.k{border-color:rgba(47,208,168,.35);color:var(--accent);background:var(--accent-soft)}
 .kv{font-size:8.6pt;line-height:1.5}
 .kv .k{color:var(--dim)}
 .kv .val{color:var(--text);font-weight:600}
 .edu .d{font-size:9.4pt;font-weight:700}
 .edu .s{font-size:8.4pt;color:var(--muted);margin-top:1mm;line-height:1.4}
 
-.expertise{display:flex;flex-direction:column;gap:2.4mm}
-.exp-item{font-size:8.6pt;color:var(--muted);line-height:1.4;padding-left:5mm;position:relative}
+.expertise{display:flex;flex-direction:column;gap:1.9mm}
+.exp-item{font-size:8.3pt;color:var(--muted);line-height:1.38;padding-left:5mm;position:relative}
 .exp-item::before{content:"▹";position:absolute;left:0;color:var(--accent);font-weight:700}
 .exp-item b{color:var(--text);font-weight:600}
 
@@ -129,17 +130,52 @@ html,body{
   border-top:1px solid var(--line);padding-top:2.5mm;font-size:8pt;color:var(--dim);
 }
 .foot a{color:var(--accent);text-decoration:none;font-weight:600}
+
+/* ---------- СТРАНИЦА 2: КЕЙСЫ ---------- */
+.p2head{display:flex;justify-content:space-between;align-items:baseline;gap:8mm;border-bottom:1px solid var(--line);padding-bottom:3mm}
+.p2head .t{font-size:17pt;font-weight:800;letter-spacing:-.3px}
+.p2head .t b{color:var(--accent)}
+.p2head .s{font-size:8.4pt;color:var(--dim);text-align:right;line-height:1.4}
+
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm}
+.ccard{
+  background:var(--surface);border:1px solid var(--line);border-radius:3mm;
+  padding:2.8mm 3.4mm;display:flex;flex-direction:column;gap:1.3mm;
+}
+.ccard .ct{font-size:9.2pt;font-weight:700;line-height:1.22}
+.ccard .cw{font-size:7.8pt;color:var(--dim);font-family:'JetBrains Mono',monospace}
+.ccard .cb{font-size:7.9pt;color:var(--muted);line-height:1.38}
+.ccard .cb b{color:var(--text);font-weight:600}
+.ccard .cr{font-size:8.1pt;color:var(--accent);font-weight:700;line-height:1.35}
+.ccard .cl{font-size:7.8pt;color:var(--muted);font-family:'JetBrains Mono',monospace;word-break:break-all}
+.ccard .cl span{color:var(--accent)}
+
+.flow{
+  display:flex;align-items:stretch;gap:0;background:var(--surface);
+  border:1px solid var(--line);border-radius:3mm;padding:2.8mm 3.4mm;
+}
+.flow .st{flex:1;padding-right:3mm}
+.flow .st + .st{border-left:1px solid var(--line);padding-left:3mm}
+.flow .sh{font-size:7.4pt;font-family:'JetBrains Mono',monospace;color:var(--accent);letter-spacing:.4px}
+.flow .sv{margin-top:1.2mm;font-size:7.6pt;color:var(--muted);line-height:1.35}
+.flow .sv b{color:var(--text);font-weight:600}
+
+.plist{display:grid;grid-template-columns:1fr 1fr;gap:1.3mm 6mm}
+.pitem{font-size:7.9pt;color:var(--muted);line-height:1.35;padding-left:4.4mm;position:relative}
+.pitem::before{content:"▪";position:absolute;left:0;color:var(--accent)}
+.pitem b{color:var(--text);font-weight:600}
 </style>
 </head>
 <body>
+
+<!-- ============ СТРАНИЦА 1 ============ -->
 <div class="page">
 
-  <!-- HEADER -->
   <div class="header">
     <div>
       <div class="name">Влад <b>Тарасьев</b></div>
-      <div class="role">Бизнес-ассистент · <span>специалист по автоматизации</span> (AI, CRM, no-code)</div>
-      <div class="tagline">Строю ИИ-агентов и код-решения, которые снимают рутину и освобождают время руководителя. 4+ года: от финконтроля и найма до разработки ботов, виджетов и интеграций.</div>
+      <div class="role">Инженер автоматизации · <span>интеграции, ИИ-агенты, разработка</span></div>
+      <div class="tagline">Собираю ИИ-агентов, интеграции CRM, ботов и веб-сервисы — от идеи до продакшена на своём сервере. 4+ года: от финконтроля и найма до полного цикла разработки. Результат считаю в часах и рублях.</div>
     </div>
     <div class="contact">
       <div><span class="v">+7 910 119-36-59</span></div>
@@ -150,26 +186,24 @@ html,body{
     </div>
   </div>
 
-  <!-- METRICS -->
   <div class="metrics">
     <div class="metric"><div class="num">60к → 5к</div><div class="lbl">расходы ₽/мес после внедрения ИИ-агентов</div></div>
     <div class="metric"><div class="num">1,9 млн ₽</div><div class="lbl">возвращённой дебиторки (из 2 млн)</div></div>
-    <div class="metric"><div class="num">−65%</div><div class="lbl">ручного труда: связал CRM и Google Sheets</div></div>
+    <div class="metric"><div class="num">45+</div><div class="lbl">проектов за 4 года, 15+ систем в проде</div></div>
     <div class="metric"><div class="num">−90%</div><div class="lbl">ошибок расчёта ЗП через Telegram-бота</div></div>
     <div class="metric"><div class="num">600+ ч</div><div class="lbl">высвобождено времени у первых лиц</div></div>
-    <div class="metric"><div class="num">48 ✓</div><div class="lbl">зелёных тестов у робота обзвона (Bitrix24)</div></div>
+    <div class="metric"><div class="num">5</div><div class="lbl">внедрений amoCRM «под ключ» через API</div></div>
   </div>
 
-  <!-- BODY -->
   <div class="body">
-    <!-- LEFT -->
     <div>
       <div class="block">
         <div class="sec-title">Чем полезен</div>
         <div class="expertise">
-          <div class="exp-item"><b>ИИ-агенты и автоматизация</b> процессов на n8n, замена подрядчиков</div>
-          <div class="exp-item"><b>Разработка:</b> Telegram-боты, виджеты amoCRM, роботы обзвона на Bitrix24</div>
-          <div class="exp-item"><b>Интеграции:</b> REST API, «Мой склад», Zoom-аналитика, SQL-серверы</div>
+          <div class="exp-item"><b>ИИ-агенты и автоматизация:</b> воркфлоу на n8n, LLM-разбор звонков и уроков, замена подрядчиков</div>
+          <div class="exp-item"><b>Разработка:</b> веб-сервисы на Python/FastAPI и Next.js, Telegram- и MAX-боты, виджеты amoCRM</div>
+          <div class="exp-item"><b>Интеграции:</b> amoCRM API v4, Bitrix24 REST, вебхуки, OAuth, Google Sheets, Zoom, iCal, SQL</div>
+          <div class="exp-item"><b>Инфраструктура:</b> свои серверы на Ubuntu под systemd + nginx + TLS, Docker, Vercel</div>
           <div class="exp-item"><b>Операционка:</b> финконтроль и дебиторка, найм и онбординг, регламенты</div>
         </div>
       </div>
@@ -179,8 +213,14 @@ html,body{
 
         <div class="job">
           <div class="top"><div class="co">EcoFamilySchool</div><div class="date">Июль 2025 — н.в.</div></div>
-          <div class="pos">Бизнес-ассистент · онлайн-школа (EdTech)</div>
-          <div class="desc">Внедрил ИИ-агентов (60к→5к ₽/мес), автоматизировал постинг, выплаты ЗП и HR-аналитику, собрал лендинги-инструменты, настроил робота обзвона и разбор Zoom/звонков.</div>
+          <div class="pos">Бизнес-ассистент / инженер автоматизации · онлайн-школа (EdTech)</div>
+          <div class="desc">Внедрил ИИ-агентов (60к→5к ₽/мес). Собрал сервис разбора уроков и Zoom-встреч: talk-time, оценка по рубрике, PDF-отчёт. Автопостинг 3 ч → 2 мин, выплаты ЗП 5 ч → 30 мин, напоминания родителям на n8n. Туннель к базе аналитики на ~3 млн строк.</div>
+        </div>
+
+        <div class="job">
+          <div class="top"><div class="co">Разработка и внедрения</div><div class="date">2024 — н.в. · проектно</div></div>
+          <div class="pos">5+ компаний: CRM, веб-сервисы, инфраструктура</div>
+          <div class="desc">Внедрения amoCRM «под ключ» через API (воронки, поля, права, роботы). Веб-сервисы под задачу: сметы и документы, расписание школы, дашборд проектов, календарь броней. Свои серверы, VPN-парк, восстановление сервера после взлома.</div>
         </div>
 
         <div class="job">
@@ -196,28 +236,41 @@ html,body{
         </div>
 
         <div class="job">
-          <div class="top"><div class="co">Проектная разработка</div><div class="date">2022 — 2025</div></div>
-          <div class="proj-line"><b>Виджеты amoCRM:</b> «Анкета кандидата» и виджет учёта аренды (OAuth, токены) · <b>Автоюрист №1:</b> внедрил amoCRM + Mango Office · <b>Кафе «Канта»:</b> агрегаторы доставки, iiko · <b>FlowerSystemGroup:</b> аналитика, «Мой склад» по API, SQL.</div>
+          <div class="top"><div class="co">Ранние проекты</div><div class="date">2021 — 2024</div></div>
+          <div class="proj-line"><b>ИП Долгошеев:</b> вернул товар на ≈200 000 ₽ через аналитику логистики · <b>Автоюрист №1:</b> внедрил amoCRM + Mango Office · <b>Кафе «Канта»:</b> агрегаторы доставки, iiko · <b>FlowerSystemGroup:</b> аналитика, «Мой склад» по API, SQL.</div>
         </div>
       </div>
     </div>
 
-    <!-- RIGHT -->
     <div>
       <div class="card">
         <div class="sec-title">Стек</div>
         <div class="tags">
-          <span class="tag k">amoCRM</span>
-          <span class="tag k">Bitrix24</span>
+          <span class="tag k">Python</span>
+          <span class="tag k">FastAPI</span>
+          <span class="tag k">amoCRM API</span>
+          <span class="tag k">Bitrix24 REST</span>
           <span class="tag k">n8n</span>
-          <span class="tag k">AI-агенты</span>
-          <span class="tag">Telegram Bot API</span>
-          <span class="tag">REST API</span>
+          <span class="tag k">LLM / OpenAI</span>
+          <span class="tag">JavaScript / TS</span>
+          <span class="tag">React</span>
+          <span class="tag">Next.js</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">pytest</span>
+          <span class="tag">PostgreSQL</span>
           <span class="tag">SQL</span>
-          <span class="tag">Google Sheets</span>
-          <span class="tag">Excel</span>
-          <span class="tag">JavaScript</span>
-          <span class="tag">«Мой склад»</span>
+          <span class="tag">REST API</span>
+          <span class="tag">OAuth</span>
+          <span class="tag">Telegram Bot API</span>
+          <span class="tag">MAX Bot API</span>
+          <span class="tag">Google Sheets API</span>
+          <span class="tag">Zoom API</span>
+          <span class="tag">STT / Whisper</span>
+          <span class="tag">Ubuntu / VPS</span>
+          <span class="tag">systemd</span>
+          <span class="tag">nginx</span>
+          <span class="tag">Docker</span>
+          <span class="tag">Vercel</span>
           <span class="tag">iiko</span>
           <span class="tag">Sipuni</span>
         </div>
@@ -239,12 +292,133 @@ html,body{
     </div>
   </div>
 
-  <!-- FOOTER -->
   <div class="foot">
-    <div>Портфолио с разбором кейсов «проблема → решение → результат»:</div>
+    <div>Разбор кейсов «проблема → решение → результат», живые ссылки и скриншоты:</div>
     <div><a href="https://dufubi12.github.io/vladtar/">dufubi12.github.io/vladtar</a></div>
   </div>
 
 </div>
+
+<!-- ============ СТРАНИЦА 2 ============ -->
+<div class="page">
+
+  <div class="p2head">
+    <div class="t">Избранные <b>кейсы</b></div>
+    <div class="s">Влад Тарасьев · +7 910 119-36-59<br>полный разбор: dufubi12.github.io/vladtar</div>
+  </div>
+
+  <div class="cgrid">
+
+    <div class="ccard">
+      <div>
+        <div class="ct">ИИ-агенты вместо подрядчиков</div>
+        <div class="cw">EcoFamilySchool · EdTech</div>
+      </div>
+      <div class="cb">60 000 ₽/мес уходило подрядчикам на контент, обработку данных и типовые ответы. Собрал связку ИИ-агентов на <b>n8n + LLM</b>: модульные воркфлоу с обработкой ошибок.</div>
+      <div class="cr">→ расходы 60к → 5к ₽/мес</div>
+    </div>
+
+    <div class="ccard">
+      <div>
+        <div class="ct">Разбор уроков и звонков без прослушивания</div>
+        <div class="cw">EcoFamilySchool · контроль качества</div>
+      </div>
+      <div class="cb">Сервис на <b>FastAPI</b>: запись по API (LiveDigital, Zoom) → транскрипт по ролям → talk-time педагога и ученика → оценка по рубрике через LLM → <b>PDF-отчёт</b>. Есть демо-режим без ключа.</div>
+      <div class="cr">→ разбор урока: час → минуты</div>
+    </div>
+
+    <div class="ccard">
+      <div>
+        <div class="ct">Конструктор школьного расписания</div>
+        <div class="cw">Школа · планирование учебного года</div>
+      </div>
+      <div class="cb">Импорт из Excel вскрыл <b>12 сеток звонков вместо 2–3</b>. Приложение на React: сетки по сменам, назначения «класс + предмет → учитель», перенос урока мышью, пересчёт конфликтов.</div>
+      <div class="cr">→ 579 уроков, 51 конфликт виден списком</div>
+      <div class="cl"><span>▸</span> schedule-constructor.vercel.app</div>
+    </div>
+
+    <div class="ccard">
+      <div>
+        <div class="ct">Калькулятор смет и документов</div>
+        <div class="cw">Производство навесов · amoCRM</div>
+      </div>
+      <div class="cb">Справочник материалов, расчёт сметы по параметрам конструкции и генерация пакета документов с реальным юридическим текстом. Открывается <b>из карточки сделки amoCRM</b>.</div>
+      <div class="cr">→ смета и договор из одного источника цен</div>
+      <div class="cl"><span>▸</span> naves-smeta.vercel.app</div>
+    </div>
+
+    <div class="ccard">
+      <div>
+        <div class="ct">Дашборд проектов вместо Excel</div>
+        <div class="cw">Собственный портфель внедрений</div>
+      </div>
+      <div class="cb">Канбан и таблица одним переключателем, карточка проекта с чек-листом сдачи из 8 пунктов, деньги и просрочки в шапке, импорт из <b>.xlsx</b>.</div>
+      <div class="cr">→ 47 проектов, просрочка видна сразу</div>
+      <div class="cl"><span>▸</span> projects-dashboard-chi-self.vercel.app</div>
+    </div>
+
+    <div class="ccard">
+      <div>
+        <div class="ct">Расследование взлома прод-сервера</div>
+        <div class="cw">Собственная инфраструктура · инцидент</div>
+      </div>
+      <div class="cb">Майнер приехал через docker-compose, выставивший <b>PostgreSQL наружу</b> с дефолтным паролем. Вычистил заражение, закрыл порты, восстановил доступы и поднял сервисы.</div>
+      <div class="cr">→ сервисы восстановлены за день</div>
+    </div>
+
+    <div class="ccard">
+      <div>
+        <div class="ct">Робот обзвона кандидатов</div>
+        <div class="cw">HR-автоматизация · Bitrix24</div>
+      </div>
+      <div class="cb">Ядро дозвона, REST-клиент к Bitrix24, обработка вебхуков, ведение кандидата по воронке сделок. Телефония вынесена за интерфейс — подключается без переписывания ядра.</div>
+      <div class="cr">→ 48 зелёных тестов (pytest)</div>
+    </div>
+
+    <div class="ccard">
+      <div>
+        <div class="ct">Возврат дебиторки и финконтроль</div>
+        <div class="cw">instans.in · страхование</div>
+      </div>
+      <div class="cb">Зависли ~2 млн ₽ без системного контроля возврата. Внедрил финконтроль и процесс работы с должниками, связал amoCRM ↔ Google Sheets.</div>
+      <div class="cr">→ вернул 1,9 млн ₽, отчётность −65% ручного труда</div>
+    </div>
+
+  </div>
+
+  <div>
+    <div class="sec-title">Как устроены мои решения</div>
+    <div class="flow">
+      <div class="st"><div class="sh">01 · ИСТОЧНИК</div><div class="sv"><b>amoCRM, Bitrix24</b>, Zoom и LiveDigital, Google Sheets, Wazzup, Excel заказчика</div></div>
+      <div class="st"><div class="sh">02 · ПРИЁМ</div><div class="sv"><b>вебхуки</b>, REST API с OAuth, iCal-ленты, SSH-туннель к базе, парсинг файлов</div></div>
+      <div class="st"><div class="sh">03 · ОБРАБОТКА</div><div class="sv"><b>Python и Node.js</b>, правила и расчёты, LLM + STT, воркфлоу n8n, повторы при сбое</div></div>
+      <div class="st"><div class="sh">04 · ХРАНЕНИЕ</div><div class="sv"><b>PostgreSQL</b>, поля и сделки CRM, Google Sheets, файлы отчётов, логи прогонов</div></div>
+      <div class="st"><div class="sh">05 · ДОСТАВКА</div><div class="sv"><b>Telegram, MAX, WhatsApp</b>, веб-интерфейс, PDF-отчёт, карточка сделки</div></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="sec-title">Ещё в работе и в проде</div>
+    <div class="plist">
+      <div class="pitem"><b>amoCRM «под ключ» × 5 компаний</b> — воронки, поля, права и роботы через API</div>
+      <div class="pitem"><b>Бот замеров «Маркиза»</b> — MAX-мессенджер × amoCRM, карточки замеров дизайнерам</div>
+      <div class="pitem"><b>Напоминания родителям</b> — n8n: Sheets → Wazzup → WhatsApp / Telegram / MAX</div>
+      <div class="pitem"><b>Единый календарь броней</b> — синхронизация занятости по iCal, Next.js + PostgreSQL</div>
+      <div class="pitem"><b>Туннель к базе аналитики</b> — autossh под systemd, 123 таблицы и ~3 млн строк</div>
+      <div class="pitem"><b>Монитор вакансий hh.ru</b> — RSS-ленты → Telegram, без риска бана аккаунта</div>
+      <div class="pitem"><b>Виджеты amoCRM</b> — анкета кандидата, учёт аренды с OAuth, трекер финансов</div>
+      <div class="pitem"><b>Свой VPN-парк</b> — xray Reality + WireGuard, 38 выданных ключей</div>
+      <div class="pitem"><b>«Виртуальный Педагог»</b> — AI-симулятор класса, подан на грант «Старт-1»</div>
+      <div class="pitem"><b>Библиотека ИИ-агентов</b> — 100+ агентов и 55+ Python-инструментов под рутину</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>Живые ссылки, скриншоты и полный разбор каждого кейса:</div>
+    <div><a href="https://dufubi12.github.io/vladtar/">dufubi12.github.io/vladtar</a></div>
+  </div>
+
+</div>
+
 </body>
 </html>
