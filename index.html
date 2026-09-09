@@ -493,6 +493,23 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
     <div class="case reveal">
       <div class="case-id">CASE_06</div>
       <div class="case-top">
+        <div><h3>Веб-приложение для проката авто</h3><div class="where">Автопрокат · ~50 машин, amoCRM</div></div>
+        <div class="badge">5 экранов · демо</div>
+      </div>
+      <div class="prs">
+        <div class="col pr"><div class="t">Проблема</div><p>Автопарк на полсотни машин жил в amoCRM и в голове: заявки, активные аренды, сроки ОСАГО и замены ГРМ. Менеджер держал всё это в памяти и в переписке.</p></div>
+        <div class="col so"><div class="t">Решение</div><p>Next.js-приложение: аренда, автопарк, задачи, лента уведомлений по срокам. Авторизация с ролями (JWT через jose). Ключевое решение — <b>слой адаптеров данных</b>: Mock → Google Sheets → amoCRM. Интерфейс собран и проверен до получения доступов заказчика, переключение источника — замена адаптера, а не переписывание.</p></div>
+        <div class="col re"><div class="t">Результат</div><p>Приложение сдано и работает. Продление аренды и счёт на оплату — из одного окна, просроченный ОСАГО виден сразу.</p></div>
+      </div>
+      <div class="case-shot"><img src="case-avto.webp" alt="Экран «Аренда»: активные аренды и лента уведомлений" loading="lazy" width="1200" height="685"><div class="cap"><span class="live-dot"></span>Экран «Аренда»: активные договоры, освобождение сегодня, срочные уведомления</div></div>
+      <div class="note">Демо намеренно работает на вымышленных данных: реальные ФИО арендаторов и госномера в публичный доступ не выносятся.</div>
+      <div class="case-stack"><span class="tag live">Next.js</span><span class="tag">TypeScript</span><span class="tag">JWT / jose</span><span class="tag">amoCRM API</span><span class="tag">Google Sheets API</span><span class="tag">Prisma</span></div>
+      <a class="livelink" href="https://avto-arenda.vercel.app" target="_blank" rel="noopener">▸ Открыть демо (artem / demo1234)</a>
+    </div>
+
+    <div class="case reveal">
+      <div class="case-id">CASE_07</div>
+      <div class="case-top">
         <div><h3>Единый календарь броней</h3><div class="where">Посуточная аренда · 3 площадки</div></div>
         <div class="badge">iCal-синхронизация</div>
       </div>
@@ -506,7 +523,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
     </div>
 
     <div class="case reveal">
-      <div class="case-id">CASE_07</div>
+      <div class="case-id">CASE_08</div>
       <div class="case-top">
         <div><h3>Расследование взлома прод-сервера</h3><div class="where">Собственная инфраструктура · инцидент</div></div>
         <div class="badge">восстановлен за день</div>
@@ -521,7 +538,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
     </div>
 
     <div class="case reveal">
-      <div class="case-id">CASE_08</div>
+      <div class="case-id">CASE_09</div>
       <div class="case-top">
         <div><h3>Робот обзвона кандидатов на Bitrix24</h3><div class="where">HR-автоматизация · EdTech</div></div>
         <div class="badge">48 ✓ тестов</div>
@@ -536,7 +553,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
     </div>
 
     <div class="case reveal">
-      <div class="case-id">CASE_09</div>
+      <div class="case-id">CASE_10</div>
       <div class="case-top">
         <div><h3>Возврат дебиторки и финконтроль</h3><div class="where">instans.in · страхование</div></div>
         <div class="badge">1,9 млн ₽</div>
@@ -550,7 +567,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
     </div>
 
     <div class="case reveal">
-      <div class="case-id">CASE_10</div>
+      <div class="case-id">CASE_11</div>
       <div class="case-top">
         <div><h3>Telegram-бот расчёта ЗП</h3><div class="where">EcoFamilySchool / instans.in</div></div>
         <div class="badge">5 ч → 30 мин</div>
@@ -564,7 +581,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
     </div>
 
     <div class="case reveal">
-      <div class="case-id">CASE_11</div>
+      <div class="case-id">CASE_12</div>
       <div class="case-top">
         <div><h3>Автоворонка на n8n для онлайн-школы</h3><div class="where">NeuroCapital · лендинг + автоматизация продаж</div></div>
         <div class="badge">7 воркфлоу · Vercel</div>
@@ -579,7 +596,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
     </div>
 
     <div class="case reveal">
-      <div class="case-id">CASE_12</div>
+      <div class="case-id">CASE_13</div>
       <div class="case-top">
         <div><h3>AI-симулятор для тренировки учителей</h3><div class="where">«Виртуальный Педагог» · собственный EdTech-стартап</div></div>
         <div class="badge">грант «Старт-1»</div>
