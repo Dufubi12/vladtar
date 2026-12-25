@@ -3,443 +3,312 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Влад Тарасьев — инженер автоматизации и интеграций</title>
+<title>Влад Тарасьев, инженер автоматизации и интеграций</title>
 <meta name="description" content="Настраиваю amoCRM, Kommo и Битрикс24, связываю их с сайтом, телефонией и мессенджерами, делаю ботов, дашборды и ИИ-помощников. 45+ проектов, кейсы с цифрами.">
-<meta property="og:title" content="Влад Тарасьев — инженер автоматизации и интеграций">
-<meta property="og:description" content="ИИ-агенты, интеграции CRM, боты и веб-сервисы — от идеи до продакшена. Кейсы с цифрами.">
+<meta property="og:title" content="Влад Тарасьев, инженер автоматизации и интеграций">
+<meta property="og:description" content="ИИ-агенты, интеграции CRM, боты и веб-сервисы: от идеи до продакшена. Кейсы с цифрами.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dufubi12.github.io/vladtar/">
-<meta property="og:image" content="https://dufubi12.github.io/vladtar/og.jpg">
+<meta property="og:image" content="https://dufubi12.github.io/vladtar/og.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f4f6">
+<link rel="preload" href="onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap&subset=cyrillic,latin');
+@font-face{font-family:Onest;src:url(onest-cyrillic.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;src:url(onest-latin.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
+/* Цвета взяты с портрета: тёмно-красный фон и его же светлый край */
 :root{
-  --bg:#080b0f;
-  --bg2:#0b1015;
-  --surface:#0f1620;
-  --surface2:#141d29;
-  --line:rgba(255,255,255,.07);
-  --line2:rgba(255,255,255,.12);
-  --text:#e9f1ef;
-  --muted:#8ea0a0;
-  --dim:#5c6d6e;
-  --emerald:#0E7C66;
-  --emerald-lit:#159e80;
-  --mint:#2FD0A8;
-  --mint-soft:rgba(47,208,168,.12);
-  --mint-line:rgba(47,208,168,.32);
-  --radius:16px;
-  --ease:cubic-bezier(.22,1,.36,1);
+  --page:#f3f4f6;--card:#fff;--tint:#e7e9ed;--line:#d8dbe1;
+  --ink:#17181c;--muted:#565a64;
+  --red:#b02c28;--red-dark:#8e211f;--wine:#34140f;
+  --wine-bg:radial-gradient(120% 130% at 12% 108%,#b23a30 0%,#7c2621 34%,transparent 70%),linear-gradient(115deg,#4a1c16,#24110d 78%);
+  --r:20px;--r-in:12px;--ease:cubic-bezier(.2,.8,.2,1);
 }
-
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  font-family:'Inter','Segoe UI',sans-serif;background:var(--bg);color:var(--text);
-  line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
-}
-::selection{background:var(--mint);color:#04221b}
-a{color:var(--mint);text-decoration:none}
-.serif{font-family:'Lora',Georgia,serif}
-.mono{font-family:'JetBrains Mono',monospace}
-.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.55 Onest,"Segoe UI",system-ui,sans-serif;background:var(--page);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.1;text-wrap:balance}
+p{text-wrap:pretty}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+section{padding:104px 0 0}
+h2{font-size:clamp(32px,4.2vw,52px)}
+.head{margin-bottom:44px}
+.head p{margin-top:16px;max-width:60ch;color:var(--muted)}
+.ic{width:20px;height:20px;fill:currentColor;flex:none}
 
-/* ===== NAV ===== */
-.nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  backdrop-filter:blur(14px);background:rgba(8,11,15,.72);
-  border-bottom:1px solid transparent;transition:border-color .3s,background .3s;
-}
-.nav.scrolled{border-bottom-color:var(--line);background:rgba(8,11,15,.9)}
-.nav-in{max-width:1060px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:-.2px}
-.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px var(--mint-soft)}
-.nav-links{display:flex;gap:26px;align-items:center}
-.nav-links a{color:var(--muted);font-size:14px;font-weight:500;transition:color .2s}
-.nav-links a:hover{color:var(--text)}
-.nav-cta{background:var(--mint);color:#04221b !important;font-weight:700;padding:8px 16px;border-radius:999px;font-size:13.5px;transition:transform .2s,box-shadow .2s}
-.nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 24px -8px var(--mint)}
-@media(max-width:720px){.nav-links a:not(.nav-cta){display:none}}
+/* навигация */
+.nav{position:sticky;top:0;z-index:10;background:rgba(243,244,246,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.nav .wrap{height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-weight:600;font-size:18px;letter-spacing:-.02em;white-space:nowrap}
+.links{display:flex;align-items:center;gap:28px;font-size:16px}
+.links a:not(.btn){padding:10px 0;color:var(--muted);transition:color .2s}
+.links a:not(.btn):hover{color:var(--ink)}
 
-/* ===== HERO ===== */
-.hero{position:relative;padding:150px 0 90px;overflow:hidden}
-.hero::before{
-  content:"";position:absolute;inset:0;z-index:0;
-  background:
-    radial-gradient(760px 520px at 82% -6%, rgba(47,208,168,.13), transparent 62%),
-    radial-gradient(620px 480px at -8% 108%, rgba(14,124,102,.15), transparent 60%);
-}
-.grid-bg{
-  position:absolute;inset:0;z-index:0;opacity:.5;
-  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:54px 54px;
-  mask-image:radial-gradient(680px 460px at 70% 8%,#000,transparent 75%);
-  -webkit-mask-image:radial-gradient(680px 460px at 70% 8%,#000,transparent 75%);
-}
-.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1.35fr .85fr;gap:48px;align-items:center}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:9px;font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;
-  color:var(--mint);font-weight:700;margin-bottom:22px;
-  border:1px solid var(--mint-line);padding:7px 14px;border-radius:999px;background:var(--mint-soft);
-}
-.eyebrow .pulse{width:7px;height:7px;border-radius:50%;background:var(--mint);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 var(--mint-soft)}50%{opacity:.6;box-shadow:0 0 0 6px transparent}}
-.hero h1{font-size:clamp(36px,5.4vw,56px);line-height:1.02;font-weight:800;letter-spacing:-2px}
-.hero h1 .em{font-family:'Lora',serif;font-weight:600;font-style:italic;color:var(--mint);letter-spacing:-1px}
-.hero .lede{font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:520px;margin-top:24px}
-.hero .lede b{color:var(--text);font-weight:600}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
-.btn{
-  display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;
-  padding:14px 24px;border-radius:12px;transition:transform .2s var(--ease),box-shadow .25s;
-}
-.btn-primary{background:var(--mint);color:#04221b}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px -12px var(--mint)}
-.btn-ghost{border:1px solid var(--line2);color:var(--text)}
-.btn-ghost:hover{border-color:var(--mint-line);background:var(--mint-soft);transform:translateY(-2px)}
-.hero-meta{margin-top:30px;display:flex;gap:22px;flex-wrap:wrap;font-size:13.5px;color:var(--dim)}
-.hero-meta span{display:inline-flex;align-items:center;gap:7px}
-.hero-meta b{color:var(--muted);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:500;font-size:17px;white-space:nowrap;transition:background-color .2s,color .2s,transform .15s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.small{min-height:44px;padding:0 20px;font-size:16px}
+.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:var(--red-dark)}
+.btn.line{box-shadow:inset 0 0 0 1.5px var(--ink)}.btn.line:hover{background:var(--ink);color:#fff}
+.btn.white{background:#fff;color:var(--wine)}.btn.white:hover{background:#f6dfdc}
+.btn.wline{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}.btn.wline:hover{background:rgba(255,255,255,.14)}
 
-/* photo */
-.portrait{position:relative;justify-self:end}
-.portrait .frame{
-  position:relative;width:270px;aspect-ratio:334/500;border-radius:20px;overflow:hidden;
-  border:1px solid var(--line2);box-shadow:0 40px 80px -30px rgba(0,0,0,.8);
+/* первый экран */
+.hero{padding-top:44px}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.03;letter-spacing:-.04em}
+.hero-row{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:48px;margin-top:40px}
+.hero-text{display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.hero-text p{font-size:19px;line-height:1.5;color:var(--muted)}
+.hero-act{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.pdf{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--muted);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px;transition:color .2s}
+.pdf:hover{color:var(--ink)}
+
+/* схема: каналы, автор, результат */
+.stage{position:relative;display:grid;grid-template-columns:auto minmax(0,224px) auto;justify-content:space-between;align-items:center;min-height:432px;padding:36px;border-radius:var(--r);background:var(--wine-bg),var(--wine);overflow:hidden}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage path.rail{fill:none;stroke:rgba(255,255,255,.26);stroke-width:1.5}
+.stage path.beam{fill:none;stroke:#ffd9d2;stroke-width:3;stroke-linecap:round;stroke-dasharray:.16 2;stroke-dashoffset:.16;opacity:0}
+.stage.run path.beam{animation:beam 3.6s cubic-bezier(.45,.05,.55,.95) infinite;animation-delay:var(--d)}
+@keyframes beam{0%{stroke-dashoffset:.16;opacity:1}62%{stroke-dashoffset:-1;opacity:1}63%,100%{stroke-dashoffset:-1;opacity:0}}
+.stage img{position:relative;width:100%;height:auto;aspect-ratio:224/344;object-fit:cover;object-position:50% 20%;border-radius:var(--r-in);box-shadow:0 24px 48px -16px rgba(20,4,2,.7)}
+.ends{position:relative;display:grid;gap:14px;list-style:none}
+.ends li{display:flex;align-items:center;gap:10px;height:48px;padding:0 16px 0 12px;border-radius:var(--r-in);background:#fff;font-size:16px;font-weight:500;white-space:nowrap}
+.ends svg{width:24px;height:24px;flex:none}
+.ends .ic{color:var(--red)}
+
+/* цифры */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;padding-top:64px}
+.nums b{display:block;font-weight:600;font-size:clamp(30px,3.5vw,44px);line-height:1.1;letter-spacing:-.035em;white-space:nowrap}
+.nums span{display:block;margin-top:8px;max-width:24ch;font-size:16px;line-height:1.4;color:var(--muted)}
+
+/* услуги */
+.serv{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.s{grid-column:span 2;display:flex;flex-direction:column;padding:28px;border-radius:var(--r);background:var(--card);overflow:hidden}
+.s.w4{grid-column:span 4}.s.w3{grid-column:span 3}
+.s h3{font-size:26px}
+.s .need{margin-top:12px;font-weight:500;line-height:1.45}
+.s .what{margin:10px 0 20px;color:var(--muted);font-size:16px;line-height:1.5}
+.s .go{margin-top:auto}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:44px;align-self:flex-start;font-weight:500;color:var(--red)}
+.go .ic{transition:transform .2s var(--ease)}.go:hover .ic{transform:translateX(4px)}
+.s.dark{background:var(--wine-bg),var(--wine);color:#fff}
+.s.dark .what{color:#f0d3cf}.s.dark .go{color:#fff}
+.s.tint{background:var(--tint)}
+.s.split{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.s.split>div:first-child{display:flex;flex-direction:column}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:center;list-style:none}
+.apps li{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;border-radius:var(--r-in);background:var(--page);font-size:16px;font-weight:500}
+.apps svg{width:24px;height:24px;flex:none}
+.apps .ic{color:var(--red)}
+.peek{margin:0 -28px -28px 0;border-radius:var(--r-in) 0 0 0;overflow:hidden;box-shadow:0 0 0 1px var(--line);min-height:240px}
+.peek img{width:100%;height:100%;object-fit:cover;object-position:0 0}
+
+/* кейсы */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chip{font:500 16px/1 Onest,"Segoe UI",sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--tint);color:var(--ink);cursor:pointer;transition:background-color .2s,color .2s}
+.chip:hover{background:var(--line)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.case{display:flex;flex-direction:column;border-radius:var(--r);background:var(--card);overflow:hidden}
+.media{display:flex;align-items:center;justify-content:center;height:272px;background:var(--tint);overflow:hidden}
+.media.shot{align-items:flex-start;padding:28px 28px 0}
+.media.shot img{width:100%;height:auto;border-radius:var(--r-in);box-shadow:0 12px 32px -8px rgba(23,24,28,.28)}
+.media.shot.strip{align-items:center;padding-bottom:28px}
+.media.fig{background:var(--wine-bg),var(--wine);color:#fff;font-size:clamp(34px,4.4vw,56px);font-weight:600;letter-spacing:-.04em;line-height:1.05;text-align:center;padding:24px;text-wrap:balance}
+.flow{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr;align-items:center;width:100%;padding:24px}
+.fnode{padding:18px 12px;border-radius:var(--r-in);background:var(--card);align-self:stretch}
+.fnode b{display:block;font-weight:600;font-size:16px;line-height:1.25;letter-spacing:-.01em;overflow-wrap:anywhere}
+.fnode span{display:block;margin-top:6px;font-size:14px;line-height:1.4;color:var(--muted)}
+.fnode.mid{background:var(--red);color:#fff}.fnode.mid span{color:#fde4e1}
+.farr{height:2px;background:var(--red)}
+.body{display:flex;flex-direction:column;flex:1;padding:26px 28px 28px}
+.cap{margin-bottom:14px;font-size:14px;line-height:1.4;color:var(--muted)}
+.case h3{font-size:25px;line-height:1.18}
+.where{margin-top:8px;font-size:16px;color:var(--muted)}
+.fact{margin-top:18px;font-size:19px;font-weight:600;letter-spacing:-.015em;color:var(--red)}
+.res{margin-top:6px;line-height:1.5}
+.fact+.res{margin-top:6px}.where+.res{margin-top:18px}
+.extra{margin-top:12px;font-size:16px;line-height:1.45;color:var(--muted)}
+.more-d{padding-top:14px}
+.more-d summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500;cursor:pointer;list-style:none}
+.more-d summary::-webkit-details-marker{display:none}
+.more-d summary .ic{transition:transform .2s var(--ease)}
+.more-d[open] summary .ic{transform:rotate(180deg)}
+.more-d summary:hover{color:var(--red)}
+.more-d h4{margin-top:12px;font-size:16px;font-weight:600}
+.more-d p{margin-top:4px;font-size:16px;line-height:1.5;color:var(--muted)}
+.more-d .flow{margin-top:18px;padding:16px;border-radius:var(--r-in);background:var(--tint)}
+.more-d .tags{margin-top:16px;font-size:15px;line-height:1.5;color:var(--muted)}
+@media(min-width:901px){
+  .case.wide{grid-column:1/-1;display:grid;grid-template-columns:1.35fr 1fr}
+  .case.wide .media{height:auto;min-height:380px}
+  .case.wide .media .flow{padding:36px;grid-template-columns:1fr 36px 1fr 36px 1fr}
+  .case.wide .media .fnode{padding:28px 20px}
+  .case.wide .media .fnode b{font-size:19px}.case.wide .media .fnode span{font-size:16px}
+  .case.wide .body{padding:36px}
+  .case.wide h3{font-size:32px}
 }
-.portrait .frame img{width:100%;height:100%;object-fit:cover;display:block}
-.portrait .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(8,11,15,.55))}
-.portrait .tagpill{
-  position:absolute;bottom:16px;left:16px;right:16px;z-index:2;
-  background:rgba(8,11,15,.72);backdrop-filter:blur(8px);border:1px solid var(--mint-line);
-  border-radius:12px;padding:11px 14px;font-size:12.5px;color:var(--text);
+
+/* интерфейсы */
+.vis{display:grid;grid-template-columns:7fr 5fr;gap:36px 20px}
+.vis img{width:100%;height:380px;object-fit:cover;object-position:50% 0;border-radius:var(--r)}
+.vis .r2 img{object-position:50% 50%}
+.vis figcaption{margin-top:14px;max-width:52ch;font-size:16px;line-height:1.45;color:var(--muted)}
+.vis b{display:block;font-weight:600;font-size:19px;color:var(--ink);letter-spacing:-.015em}
+.vis .swap{display:grid;grid-column:1/-1;grid-template-columns:5fr 7fr;gap:20px}
+
+/* обо мне */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.about .lead{font-size:24px;line-height:1.4;letter-spacing:-.015em;font-weight:500}
+.about .lead~p{margin-top:18px;color:var(--muted)}
+.about .lead~p b{color:var(--ink);font-weight:500}
+.vals{display:grid;gap:28px;align-content:start}
+.vals h3{font-size:21px;letter-spacing:-.015em}
+.vals p{margin-top:6px;color:var(--muted);font-size:16px}
+
+/* шаги */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;counter-reset:s}
+.steps li{position:relative;padding:36px 28px 0 0;counter-increment:s}
+.steps li::before{content:"";position:absolute;top:7px;left:0;right:0;height:2px;background:var(--red)}
+.steps li:last-child::before{right:auto;width:16px}
+.steps li::after{content:"";position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:var(--red)}
+.steps h3{font-size:21px;letter-spacing:-.015em}
+.steps p{margin-top:8px;font-size:16px;line-height:1.5;color:var(--muted)}
+
+/* малые проекты */
+.small{columns:3;column-gap:44px}
+.small div{break-inside:avoid;padding-bottom:26px}
+.small h3{font-size:18px;line-height:1.3;letter-spacing:-.01em}
+.small p{margin-top:4px;font-size:16px;line-height:1.45;color:var(--muted)}
+.small i{font-style:normal;font-weight:500;font-size:15px;color:var(--red);margin-left:6px}
+
+/* инженерная часть */
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);border-radius:var(--r);background:var(--wine-bg),var(--wine);color:#fff;padding:32px 12px}
+.pipe div{padding:0 20px}
+.pipe div+div{border-left:1px solid rgba(255,255,255,.22)}
+.pipe h3{display:flex;align-items:center;justify-content:space-between;font-size:20px;letter-spacing:-.015em}
+.pipe ul{margin-top:14px;list-style:none;font-size:16px;line-height:1.75;color:#f0d3cf}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:32px 64px;margin-top:44px}
+.facts h3,.skills h3{font-size:19px;letter-spacing:-.01em}
+.facts p{margin-top:6px;font-size:16px;color:var(--muted)}
+.facts b{font-weight:500;color:var(--ink)}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 44px}
+.skills p{margin-top:8px;color:var(--muted);font-size:16px;line-height:1.6}
+
+/* опыт */
+.job{display:grid;grid-template-columns:260px 1fr;gap:8px 44px;padding:28px 0;border-top:1px solid var(--line)}
+.job:first-child{border-top:0;padding-top:0}
+.job time{color:var(--muted);font-size:16px;padding-top:3px}
+.job h3{font-size:22px;line-height:1.25}
+.job h3 span{display:block;margin-top:4px;font-size:16px;font-weight:400;letter-spacing:0;color:var(--muted)}
+.job ul{margin:14px 0 0 18px;max-width:72ch;font-size:16px;color:var(--muted)}
+.job li{margin-top:6px}.job li::marker{color:var(--red)}
+.job li b{font-weight:600;color:var(--ink)}
+
+/* контакт */
+.cta{margin-top:112px;padding:72px 64px;border-radius:var(--r);background:var(--wine-bg),var(--wine);color:#fff}
+.cta h2{font-size:clamp(36px,5.4vw,68px);letter-spacing:-.04em}
+.cta p{margin-top:20px;max-width:54ch;font-size:19px;line-height:1.5;color:#f0d3cf}
+.cta div{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+footer{padding:40px 0 48px;font-size:16px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+footer a:hover{color:var(--ink)}
+
+/* появление: только если есть JS и движение разрешено */
+@media(prefers-reduced-motion:no-preference){
+  .js .rise{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+  .js .rise.in{opacity:1;transform:none}
 }
-.portrait .tagpill b{color:var(--mint);font-family:'JetBrains Mono',monospace}
-.portrait .glow{position:absolute;inset:-24px;z-index:-1;background:radial-gradient(circle at 60% 55%,rgba(47,208,168,.12),transparent 68%);filter:blur(34px)}
-@media(max-width:840px){
-  .hero-in{grid-template-columns:1fr;gap:36px}
-  .portrait{justify-self:start;order:-1}
-  .portrait .frame{width:180px}
-}
-
-/* ===== METRICS STRIP ===== */
-.metrics{position:relative;z-index:2;margin-top:-30px}
-.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.mcard{
-  background:linear-gradient(180deg,var(--surface),var(--bg2));
-  border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;position:relative;overflow:hidden;
-  transition:transform .3s var(--ease),border-color .3s;
-}
-.mcard:hover{transform:translateY(-4px);border-color:var(--mint-line)}
-.mcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--mint),var(--emerald))}
-.mcard .n{font-family:'JetBrains Mono',monospace;font-size:27px;font-weight:700;color:var(--mint);letter-spacing:-1px;line-height:1}
-.mcard .l{margin-top:11px;font-size:13px;color:var(--muted);line-height:1.4}
-@media(max-width:820px){.metrics-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:460px){.metrics-grid{grid-template-columns:1fr}}
-
-/* ===== SECTIONS ===== */
-section{padding:88px 0}
-.sec-head{margin-bottom:44px}
-.sec-kicker{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--mint);font-weight:500;letter-spacing:.5px}
-.sec-head h2{font-size:clamp(28px,4.4vw,42px);font-weight:800;letter-spacing:-1px;margin-top:10px;max-width:720px;line-height:1.1}
-.sec-head h2 .em{font-family:'Lora',serif;font-style:italic;font-weight:600;color:var(--mint)}
-.sec-head p{color:var(--muted);margin-top:16px;max-width:600px;font-size:16px}
-
-/* ===== ABOUT ===== */
-.about{background:linear-gradient(180deg,transparent,var(--bg2),transparent)}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
-.about-lead{font-family:'Lora',serif;font-size:clamp(19px,2.4vw,25px);line-height:1.5;font-weight:500;letter-spacing:-.3px}
-.about-lead .hl{color:var(--mint)}
-.about-body p{color:var(--muted);font-size:15.5px;margin-bottom:15px}
-.about-body p b{color:var(--text);font-weight:600}
-.values{display:grid;gap:12px;margin-top:8px}
-.value{display:flex;gap:14px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;transition:border-color .25s,transform .25s}
-.value:hover{border-color:var(--mint-line);transform:translateX(4px)}
-.value .vn{font-family:'JetBrains Mono',monospace;color:var(--mint);font-size:13px;font-weight:700;flex-shrink:0;padding-top:2px}
-.value .vt{font-weight:700;font-size:15px}
-.value .vd{color:var(--muted);font-size:13.5px;margin-top:3px;line-height:1.45}
-@media(max-width:820px){.about-grid{grid-template-columns:1fr;gap:32px}}
-
-/* ===== PROCESS ===== */
-.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:step}
-.pstep{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 22px;position:relative;transition:border-color .3s,transform .3s var(--ease)}
-.pstep:hover{border-color:var(--mint-line);transform:translateY(-4px)}
-.pstep::before{counter-increment:step;content:"0" counter(step);font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--mint);font-weight:700;display:block;margin-bottom:14px}
-.pstep .pt{font-weight:700;font-size:16px;letter-spacing:-.3px;margin-bottom:8px}
-.pstep .pd{color:var(--muted);font-size:13.5px;line-height:1.5}
-.pstep .conn{position:absolute;top:34px;right:-9px;color:var(--dim);z-index:2;font-size:14px}
-@media(max-width:820px){.process-grid{grid-template-columns:1fr 1fr}.pstep .conn{display:none}}
-@media(max-width:460px){.process-grid{grid-template-columns:1fr}}
-
-/* ===== CASES ===== */
-.case{
-  background:linear-gradient(180deg,var(--surface),var(--bg2));
-  border:1px solid var(--line);border-radius:20px;padding:32px;margin-bottom:20px;
-  position:relative;overflow:hidden;transition:border-color .3s,transform .3s var(--ease);
-}
-.case:hover{border-color:var(--line2);transform:translateY(-3px)}
-.case::after{content:"";position:absolute;top:0;right:0;width:220px;height:220px;background:radial-gradient(circle at 100% 0%,var(--mint-soft),transparent 70%);opacity:0;transition:opacity .4s;pointer-events:none}
-.case:hover::after{opacity:1}
-.case-top{display:flex;justify-content:space-between;align-items:flex-start;gap:22px;flex-wrap:wrap}
-.case-id{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--dim);margin-bottom:12px}
-.case h3{font-size:22px;font-weight:700;letter-spacing:-.4px;line-height:1.2}
-.case .where{font-size:13.5px;color:var(--dim);margin-top:6px}
-.case .badge{
-  flex-shrink:0;font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--mint);
-  background:var(--mint-soft);border:1px solid var(--mint-line);padding:9px 16px;border-radius:999px;white-space:nowrap;
-}
-.prs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
-.prs .col .t{font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;margin-bottom:9px}
-.prs .col.pr .t{color:#e78a8a}
-.prs .col.so .t{color:var(--mint)}
-.prs .col.re .t{color:#eab34c}
-.prs .col p{font-size:14px;color:var(--muted);line-height:1.55}
-.prs .col.re p{color:var(--text)}
-.case-stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
-.tag{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--surface2);border:1px solid var(--line);color:var(--muted);padding:5px 11px;border-radius:7px;transition:.2s}
-.tag:hover{border-color:var(--mint-line);color:var(--mint)}
-.tag.live{color:var(--mint);border-color:var(--mint-line);background:var(--mint-soft)}
-.case-shot{margin-top:24px;border-radius:12px;overflow:hidden;border:1px solid var(--line2);position:relative;background:var(--surface2)}
-.case-shot img{width:100%;height:auto;display:block;transition:transform .5s var(--ease)}
-.case:hover .case-shot img{transform:scale(1.02)}
-.case-shot .cap{position:absolute;bottom:0;left:0;right:0;padding:16px 16px 12px;font-size:12px;color:var(--text);background:linear-gradient(transparent,rgba(8,11,15,.85));display:flex;align-items:center;gap:8px}
-.case-shot .cap .live-dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px var(--mint-soft);flex-shrink:0}
-.grant{display:flex;align-items:center;gap:12px;margin-top:22px;padding:14px 18px;border-radius:12px;background:linear-gradient(135deg,rgba(47,208,168,.1),rgba(14,124,102,.06));border:1px solid var(--mint-line)}
-.grant .gi{font-size:20px;flex-shrink:0}
-.grant .gt{font-size:13.5px;color:var(--text);line-height:1.5}
-.grant .gt b{color:var(--mint);font-weight:700}
-.grant .gt .st{color:var(--muted)}
-@media(max-width:720px){.prs{grid-template-columns:1fr;gap:16px}.case{padding:24px}}
-
-/* ===== MORE PROJECTS GRID ===== */
-.more{background:linear-gradient(180deg,transparent,var(--bg2),transparent)}
-.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.pcard{
-  background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:18px;
-  transition:border-color .25s,transform .25s,background .25s;
-}
-.pcard{position:relative;overflow:hidden}
-.pcard::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--mint),transparent);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
-.pcard:hover::before{transform:scaleX(1)}
-.pcard:hover{border-color:var(--mint-line);transform:translateY(-4px);background:var(--surface2);box-shadow:0 18px 40px -24px rgba(0,0,0,.7)}
-.pcard .ph{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.pcard .pt{font-weight:700;font-size:15px;letter-spacing:-.2px;transition:color .25s}
-.pcard:hover .pt{color:var(--mint)}
-.pcard .ps{font-family:'JetBrains Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--dim);border:1px solid var(--line);padding:3px 7px;border-radius:6px;flex-shrink:0}
-.pcard .ps.prod{color:var(--mint);border-color:var(--mint-line)}
-.pcard .pd{color:var(--muted);font-size:13px;margin-top:9px;line-height:1.45}
-@media(max-width:820px){.pgrid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.pgrid{grid-template-columns:1fr}}
-
-/* ===== STACK ===== */
-.stackgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
-.scol{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;transition:border-color .25s}
-.scol:hover{border-color:var(--mint-line)}
-.scol .h{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--mint);font-weight:500;margin-bottom:16px;display:flex;align-items:center;gap:8px}
-.scol .h::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mint)}
-.scol .tag{display:inline-block;margin:0 6px 6px 0}
-
-/* ===== TIMELINE ===== */
-.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:30px;max-width:760px}
-.tl .item{position:relative;padding-bottom:34px}
-.tl .item:last-child{padding-bottom:0}
-.tl .item::before{content:"";position:absolute;left:-38px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--mint-soft)}
-.tl .when{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--dim)}
-.tl .role{font-size:19px;font-weight:700;margin-top:4px;letter-spacing:-.3px}
-.tl .role span{color:var(--mint);font-weight:600;font-size:14.5px;font-family:'Inter',sans-serif}
-.tl ul{margin-top:12px;list-style:none}
-.tl li{font-size:14.5px;color:var(--muted);padding-left:20px;position:relative;margin-bottom:7px;line-height:1.5}
-.tl li::before{content:"▹";position:absolute;left:0;color:var(--mint)}
-.tl li b{color:var(--text);font-weight:600}
-
-/* ===== CTA ===== */
-.cta-sec{padding:70px 0 96px}
-.cta-box{
-  position:relative;overflow:hidden;
-  background:linear-gradient(135deg,var(--emerald),#0a5c4c);
-  border-radius:26px;padding:60px 48px;text-align:center;
-}
-.cta-box::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 80% -20%,rgba(47,208,168,.35),transparent 60%);pointer-events:none}
-.cta-box::after{content:"";position:absolute;inset:0;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.4) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.4) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(400px 260px at 20% 120%,#000,transparent 70%);-webkit-mask-image:radial-gradient(400px 260px at 20% 120%,#000,transparent 70%)}
-.cta-box .in{position:relative;z-index:1}
-.cta-box h2{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-1px;color:#eafff8}
-.cta-box h2 .em{font-family:'Lora',serif;font-style:italic;font-weight:600}
-.cta-box p{color:rgba(234,255,248,.82);max-width:500px;margin:16px auto 0;font-size:16px}
-.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
-.cta-row .btn-primary{background:#04221b;color:#eafff8}
-.cta-row .btn-primary:hover{box-shadow:0 14px 34px -12px rgba(0,0,0,.6)}
-.cta-row .btn-ghost{border-color:rgba(255,255,255,.35);color:#eafff8}
-.cta-row .btn-ghost:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.6)}
-.slogan{margin-top:34px;text-align:center;font-family:'Lora',serif;font-style:italic;font-size:19px;color:var(--muted)}
-.slogan b{color:var(--mint);font-style:normal}
-
-footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-size:13px}
-.foot-in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
-.foot-in a{color:var(--muted)}
-.foot-in a:hover{color:var(--mint)}
-
-/* ===== REVEAL ANIMATION ===== */
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.reveal.in{opacity:1;transform:none}
-.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
 @media(prefers-reduced-motion:reduce){
-  .reveal{opacity:1;transform:none;transition:none}
-  .pulse,.eyebrow .pulse{animation:none}
   html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
 }
 
-/* ===== TECH / ARCHITECTURE ===== */
-.arch{margin-top:34px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;overflow-x:auto}
-.arch svg{display:block;min-width:820px;width:100%;height:auto}
-.arch .archcap{margin-top:14px;font-size:12.5px;color:var(--dim);font-family:'JetBrains Mono',monospace}
-.techgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
-.tcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 16px;transition:border-color .25s,transform .25s var(--ease)}
-.tcard:hover{border-color:var(--mint-line);transform:translateY(-3px)}
-.tcard .th{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--mint)}
-.tcard .tb{margin-top:10px;font-size:13.5px;color:var(--muted);line-height:1.55}
-.tcard .tb b{color:var(--text);font-weight:600}
-@media(max-width:900px){.techgrid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.techgrid{grid-template-columns:1fr}}
-.livelink{display:inline-flex;align-items:center;gap:7px;margin-top:15px;font-size:13.5px;font-weight:600;color:var(--mint);border-bottom:1px dashed var(--mint-line);padding-bottom:2px;transition:color .2s}
-.livelink:hover{color:var(--text)}
-.note{margin-top:13px;font-size:12.5px;color:var(--dim);border-left:2px solid var(--line2);padding-left:11px;line-height:1.5}
-
-/* ===== SERVICES ===== */
-.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.scard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;transition:border-color .25s}
-.scard:hover{border-color:var(--mint-line)}
-.scard h3{font-size:18px;font-weight:700;letter-spacing:-.3px;line-height:1.25}
-.scard .when-need{margin-top:10px;font-size:14px;color:var(--text);line-height:1.5}
-.scard .what{margin:10px 0 18px;font-size:14px;color:var(--muted);line-height:1.55}
-.scard a{margin-top:auto;font-size:14px;font-weight:600;padding:6px 0}
-.scard a:hover{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:900px){.sgrid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.sgrid{grid-template-columns:1fr}}
-
-/* ===== CASE FILTER ===== */
-.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
-.filters[hidden],.case[hidden]{display:none}
-.chip{font:600 14px 'Inter','Segoe UI',sans-serif;color:var(--muted);background:var(--surface);border:1px solid var(--line2);border-radius:999px;padding:11px 18px;cursor:pointer;transition:color .2s,border-color .2s}
-.chip:hover{color:var(--text);border-color:var(--mint-line)}
-.chip[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#04221b}
-a:focus-visible,.chip:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
-
-/* ===== FLOW: схема интеграции ===== */
-.flow{display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr;align-items:stretch;margin-top:24px;padding:20px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
-.fnode{background:var(--surface2);border:1px solid var(--line2);border-radius:10px;padding:15px 16px}
-.fnode.mid{border-color:var(--mint-line);background:linear-gradient(180deg,var(--mint-soft),transparent),var(--surface2)}
-.fnode b{display:block;font-size:14.5px;line-height:1.3}
-.fnode.mid b{color:var(--mint)}
-.fnode span{display:block;margin-top:6px;font-size:13px;color:var(--muted);line-height:1.45}
-.farr{position:relative;align-self:center;height:2px;background:var(--mint-line)}
-.farr::after{content:"";position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:var(--mint);animation:flowx 2.4s linear infinite}
-@keyframes flowx{0%{transform:translateX(0);opacity:0}15%,85%{opacity:1}100%{transform:translateX(36px);opacity:0}}
-@media(max-width:720px){
-  .flow{grid-template-columns:1fr;padding:14px}
-  .farr{width:2px;height:26px;justify-self:center}
-  .farr::after{top:0;left:-3px;animation-name:flowy}
+@media(max-width:1100px){
+  .hero-row{grid-template-columns:1fr;gap:32px}
+  .hero-text p{max-width:56ch}
+  .hero-act{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px 20px}
+  .s,.s.w3{grid-column:span 3}.s.w4{grid-column:span 6}
+  .serv .s:nth-child(2),.serv .s:nth-child(3){grid-column:span 3}
 }
-@keyframes flowy{0%{transform:translateY(0);opacity:0}15%,85%{opacity:1}100%{transform:translateY(18px);opacity:0}}
-@media(prefers-reduced-motion:reduce){.farr::after{animation:none;left:calc(50% - 4px)}}
-
-/* ===== VISUAL ===== */
-.vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.vcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .25s}
-.vcard:hover{border-color:var(--mint-line)}
-.vcard img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;object-position:top}
-.vcard figcaption{padding:16px 18px 18px;font-size:14px;color:var(--muted);line-height:1.5}
-.vcard b{display:block;color:var(--text);font-size:16px;margin-bottom:4px}
-@media(max-width:640px){.vgrid{grid-template-columns:1fr}}
+@media(max-width:900px){
+  section{padding-top:80px}
+  .links a:not(.btn){display:none}
+  .nums{grid-template-columns:1fr 1fr}
+  .cases,.about{grid-template-columns:1fr}
+  .about{gap:44px}
+  .steps{grid-template-columns:1fr 1fr;row-gap:36px}
+  .small{columns:2}
+  .pipe{grid-template-columns:1fr 1fr;gap:28px 0;padding:28px 8px}
+  .pipe div+div{border-left:0}.pipe h3 .ic{display:none}
+  .skills{grid-template-columns:1fr 1fr}
+  .vis,.vis .swap{grid-template-columns:1fr}.vis img{height:auto;aspect-ratio:8/5}
+  .job{grid-template-columns:1fr}
+  .cta{padding:52px 36px}
+}
+@media(max-width:640px){
+  .wrap{width:calc(100% - 32px)}
+  .hero{padding-top:24px}
+  .stage{min-height:0;padding:20px 14px;grid-template-columns:auto minmax(0,96px) auto}
+  .stage img{aspect-ratio:96/200}
+  .ends{gap:10px}
+  .ends li{flex-direction:column;justify-content:center;gap:4px;width:80px;height:62px;padding:0 4px;font-size:14px;line-height:1.1}
+  .ends svg{width:22px;height:22px}
+  .nums{gap:28px 20px;padding-top:44px}
+  .serv{grid-template-columns:1fr}
+  .serv .s.s{grid-column:auto;padding:24px}
+  .s.split{grid-template-columns:1fr}
+  .peek{margin:0 -24px -24px 0;min-height:200px;height:200px}
+  .media{height:auto;min-height:200px}
+  .media.shot{min-height:0;max-height:220px;padding:18px 18px 0}.media.shot.strip{height:auto;min-height:0;padding-bottom:18px}
+  .flow{grid-template-columns:1fr;padding:18px}
+  .farr{width:2px;height:18px;justify-self:center}
+  .body{padding:22px}
+  .steps,.facts,.skills{grid-template-columns:1fr}
+  .small{columns:1}
+  .steps{row-gap:0}
+  .steps li{padding:0 0 32px 36px}
+  .steps li::before,.steps li:last-child::before{top:8px;bottom:-8px;left:7px;right:auto;width:2px;height:auto}
+  .steps li:last-child::before{display:none}
+  .steps li::after{top:6px}
+  .cta{padding:40px 24px;margin-top:80px}
+  .cta .btn{width:100%;padding:0 16px}
+}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-
-<!-- NAV -->
-<nav class="nav" id="nav">
-  <div class="nav-in">
-    <a class="brand" href="#top"><span class="dot"></span>Влад&nbsp;Тарасьев</a>
-    <div class="nav-links">
-      <a href="#services">Услуги</a>
-      <a href="#cases">Кейсы</a>
-      <a href="#visual">Интерфейсы</a>
-      <a href="#about">Обо мне</a>
-      <a href="#experience">Опыт</a>
-      <a class="nav-cta" href="https://t.me/absoLute_ages">Написать →</a>
-    </div>
-  </div>
-</nav>
-
-<!-- HERO -->
-<header class="hero" id="top">
-  <div class="grid-bg"></div>
-  <div class="wrap hero-in">
-    <div>
-      <div class="eyebrow reveal"><span class="pulse"></span>CRM · интеграции · боты · ИИ</div>
-      <h1 class="reveal d1">Проектирую и пишу<br>системы, которые<br><span class="em">закрывают рутину</span></h1>
-      <p class="lede reveal d2">Собираю <b>ИИ-агентов, интеграции CRM, ботов и веб-сервисы</b> — от идеи до продакшена на своём сервере. <b>4+ года</b>, 45+ проектов, 15+ систем работают прямо сейчас. Результат считаю в часах и рублях.</p>
-
-      <div class="hero-actions reveal d2">
-        <a class="btn btn-primary" href="#cases">Смотреть кейсы</a>
-        <a class="btn btn-ghost" href="https://t.me/absoLute_ages">Telegram</a>
-        <a class="btn btn-ghost" href="resume.pdf" download="Влад_Тарасьев_резюме.pdf">↓ Резюме PDF</a>
-      </div>
-      <div class="hero-meta reveal d3">
-        <span><b>📍</b> Брянск · удалённо</span>
-        <span><b>✉</b> vladtar2001@gmail.com</span>
-        <span><b>☎</b> +7 910 119-36-59</span>
-      </div>
-    </div>
-    <div class="portrait reveal d1">
-      <div class="glow"></div>
-      <div class="frame">
-        <img src="data:image/jpeg;base64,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" alt="Влад Тарасьев" width="270" height="404" loading="eager">
-        <div class="tagpill">25 лет · БГУ, компьютерные технологии<br><b>45+ проектов</b> за 4 года</div>
-      </div>
-    </div>
-  </div>
-</header>
-
-<!-- METRICS -->
-<div class="wrap metrics">
-  <div class="metrics-grid">
-    <div class="mcard reveal"><div class="n" data-to="5" data-pre="60к→" data-suf="к">60к→5к</div><div class="l">расходы ₽/мес после внедрения ИИ-агентов</div></div>
-    <div class="mcard reveal d1"><div class="n" data-to="1.9" data-dec="1" data-suf=" млн ₽">1,9 млн ₽</div><div class="l">возвращённой дебиторки из 2 млн</div></div>
-    <div class="mcard reveal d2"><div class="n" data-to="45" data-suf="+">45+</div><div class="l">проектов за 4 года · 15+ систем в проде</div></div>
-    <div class="mcard reveal d3"><div class="n" data-to="600" data-suf="+ ч">600+ ч</div><div class="l">высвобождено у первых лиц</div></div>
-
-  </div>
+<header class="nav"><div class="wrap">
+<a class="brand" href="#top">Влад Тарасьев</a>
+<nav class="links" aria-label="Разделы"><a href="#services">Услуги</a><a href="#cases">Кейсы</a><a href="#visual">Интерфейсы</a><a href="#about">Обо мне</a><a href="#experience">Опыт</a><a class="btn small red" href="https://t.me/absoLute_ages">Написать</a></nav>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+<h1>Проектирую и пишу системы, которые закрывают рутину</h1>
+<div class="hero-row">
+<div class="hero-text"><p>Собираю ИИ-агентов, интеграции CRM, ботов и веб-сервисы. Веду от идеи до запуска на своём сервере.</p>
+<div class="hero-act"><a class="btn red" href="https://t.me/absoLute_ages">Написать в Telegram</a><a class="btn line" href="#cases">Смотреть кейсы</a><a class="pdf" href="resume.pdf" download="Влад_Тарасьев_резюме.pdf"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>Резюме в PDF</a></div></div>
+<div class="stage" id="stage"><ul class="ends" aria-label="Откуда приходят данные"><li><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm88,104a87.61,87.61,0,0,1-3.33,24H174.16a157.44,157.44,0,0,0,0-48h38.51A87.61,87.61,0,0,1,216,128ZM102,168H154a115.11,115.11,0,0,1-26,45A115.27,115.27,0,0,1,102,168Zm-3.9-16a140.84,140.84,0,0,1,0-48h59.88a140.84,140.84,0,0,1,0,48ZM40,128a87.61,87.61,0,0,1,3.33-24H81.84a157.44,157.44,0,0,0,0,48H43.33A87.61,87.61,0,0,1,40,128ZM154,88H102a115.11,115.11,0,0,1,26-45A115.27,115.27,0,0,1,154,88Zm52.33,0H170.71a135.28,135.28,0,0,0-22.3-45.6A88.29,88.29,0,0,1,206.37,88ZM107.59,42.4A135.28,135.28,0,0,0,85.29,88H49.63A88.29,88.29,0,0,1,107.59,42.4ZM49.63,168H85.29a135.28,135.28,0,0,0,22.3,45.6A88.29,88.29,0,0,1,49.63,168Zm98.78,45.6a135.28,135.28,0,0,0,22.3-45.6h35.66A88.29,88.29,0,0,1,148.41,213.6Z"/></svg>Сайт</li><li><svg viewBox="0 0 360 362" aria-hidden="true"><path fill="#25D366" fill-rule="evenodd" d="M307.546 52.566C273.709 18.684 228.706.017 180.756 0 81.951 0 1.538 80.404 1.504 179.235c-.017 31.594 8.242 62.432 23.928 89.609L0 361.736l95.024-24.925c26.179 14.285 55.659 21.805 85.655 21.814h.077c98.788 0 179.21-80.413 179.244-179.244.017-47.898-18.608-92.926-52.454-126.807v-.008Zm-126.79 275.788h-.06c-26.73-.008-52.952-7.194-75.831-20.765l-5.44-3.231-56.391 14.791 15.05-54.981-3.542-5.638c-14.912-23.721-22.793-51.139-22.776-79.286.035-82.14 66.867-148.973 149.051-148.973 39.793.017 77.198 15.53 105.328 43.695 28.131 28.157 43.61 65.596 43.593 105.398-.035 82.149-66.867 148.982-148.982 148.982v.008Zm81.719-111.577c-4.478-2.243-26.497-13.073-30.606-14.568-4.108-1.496-7.09-2.243-10.073 2.243-2.982 4.487-11.568 14.577-14.181 17.559-2.613 2.991-5.226 3.361-9.704 1.117-4.477-2.243-18.908-6.97-36.02-22.226-13.313-11.878-22.304-26.54-24.916-31.027-2.613-4.486-.275-6.91 1.959-9.136 2.011-2.011 4.478-5.234 6.721-7.847 2.244-2.613 2.983-4.486 4.478-7.469 1.496-2.991.748-5.603-.369-7.847-1.118-2.243-10.073-24.289-13.812-33.253-3.636-8.732-7.331-7.546-10.073-7.692-2.613-.13-5.595-.155-8.586-.155-2.991 0-7.839 1.118-11.947 5.604-4.108 4.486-15.677 15.324-15.677 37.361s16.047 43.344 18.29 46.335c2.243 2.991 31.585 48.225 76.51 67.632 10.684 4.615 19.029 7.374 25.535 9.437 10.727 3.412 20.49 2.931 28.208 1.779 8.604-1.289 26.498-10.838 30.228-21.298 3.73-10.46 3.73-19.433 2.613-21.298-1.117-1.865-4.108-2.991-8.586-5.234l.008-.017Z" clip-rule="evenodd"/></svg>WhatsApp</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="128" fill="#27a5e4"/><path fill="#FFF" d="M57.94 126.648c37.32-16.256 62.2-26.974 74.64-32.152 35.56-14.786 42.94-17.354 47.76-17.441 1.06-.017 3.42.245 4.96 1.49 1.28 1.05 1.64 2.47 1.82 3.467.16.996.38 3.266.2 5.038-1.92 20.24-10.26 69.356-14.5 92.026-1.78 9.592-5.32 12.808-8.74 13.122-7.44.684-13.08-4.912-20.28-9.63-11.26-7.386-17.62-11.982-28.56-19.188-12.64-8.328-4.44-12.906 2.76-20.386 1.88-1.958 34.64-31.748 35.26-34.45.08-.338.16-1.598-.6-2.262-.74-.666-1.84-.438-2.64-.258-1.14.256-19.12 12.152-54 35.686-5.1 3.508-9.72 5.218-13.88 5.128-4.56-.098-13.36-2.584-19.9-4.708-8-2.606-14.38-3.984-13.82-8.41.28-2.304 3.46-4.662 9.52-7.072Z"/></svg>Telegram</li><li><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M144.27,45.93a8,8,0,0,1,9.8-5.66,86.22,86.22,0,0,1,61.66,61.66,8,8,0,0,1-5.66,9.8A8.23,8.23,0,0,1,208,112a8,8,0,0,1-7.73-5.94,70.35,70.35,0,0,0-50.33-50.33A8,8,0,0,1,144.27,45.93Zm-2.33,41.8c13.79,3.68,22.65,12.54,26.33,26.33A8,8,0,0,0,176,120a8.23,8.23,0,0,0,2.07-.27,8,8,0,0,0,5.66-9.8c-5.12-19.16-18.5-32.54-37.66-37.66a8,8,0,1,0-4.13,15.46Zm81.94,95.35A56.26,56.26,0,0,1,168,232C88.6,232,24,167.4,24,88A56.26,56.26,0,0,1,72.92,32.12a16,16,0,0,1,16.62,9.52l21.12,47.15,0,.12A16,16,0,0,1,109.39,104c-.18.27-.37.52-.57.77L88,129.45c7.49,15.22,23.41,31,38.83,38.51l24.34-20.71a8.12,8.12,0,0,1,.75-.56,16,16,0,0,1,15.17-1.4l.13.06,47.11,21.11A16,16,0,0,1,223.88,183.08Zm-15.88-2s-.07,0-.11,0h0l-47-21.05-24.35,20.71a8.44,8.44,0,0,1-.74.56,16,16,0,0,1-15.75,1.14c-18.73-9.05-37.4-27.58-46.46-46.11a16,16,0,0,1,1-15.7,6.13,6.13,0,0,1,.57-.77L96,95.15l-21-47a.61.61,0,0,1,0-.12A40.2,40.2,0,0,0,40,88,128.14,128.14,0,0,0,168,216,40.21,40.21,0,0,0,208,181.07Z"/></svg>Звонки</li><li><svg viewBox="0 24 192 144" aria-hidden="true"><rect x="24" y="32" width="160" height="128" rx="20" fill="#0ebc5f"/><rect x="8" y="45" width="120" height="102" rx="20" fill="#009954"/><path fill="none" stroke="#fff" stroke-linecap="round" stroke-width="12" d="M80 121h84m-20 19V76"/></svg>Таблицы</li></ul><img src="photo.jpg" alt="Влад Тарасьев" width="534" height="800"><ul class="ends" aria-label="Что получает команда"><li><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M216,48H40a8,8,0,0,0-8,8V208a16,16,0,0,0,16,16H88a16,16,0,0,0,16-16V160h48v16a16,16,0,0,0,16,16h40a16,16,0,0,0,16-16V56A8,8,0,0,0,216,48ZM88,208H48V128H88Zm0-96H48V64H88Zm64,32H104V64h48Zm56,32H168V128h40Zm0-64H168V64h40Z"/></svg>CRM</li><li><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M224,48V208a16,16,0,0,1-16,16H136a8,8,0,0,1,0-16h72V48H48v96a8,8,0,0,1-16,0V48A16,16,0,0,1,48,32H208A16,16,0,0,1,224,48ZM125.66,154.34a8,8,0,0,0-11.32,0L64,204.69,45.66,186.34a8,8,0,0,0-11.32,11.32l24,24a8,8,0,0,0,11.32,0l56-56A8,8,0,0,0,125.66,154.34Z"/></svg>Задача</li><li><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M168,112a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,112Zm-8,24H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm72-8A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z"/></svg>Ответ</li><li><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></svg>Отчёт</li></ul></div>
 </div>
+<div class="nums"><div><b>60к→5к</b><span>расходы ₽/мес после внедрения ИИ-агентов</span></div><div><b>1,9 млн ₽</b><span>возвращённой дебиторки из 2 млн</span></div><div><b>45+</b><span>проектов за 4 года · 15+ систем в проде</span></div><div><b>600+ ч</b><span>высвобождено у первых лиц</span></div></div>
+</div></section>
 
-<!-- SERVICES -->
-<section id="services">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="sec-kicker">// услуги</div>
-      <h2>С чем ко мне <span class="em">приходят</span></h2>
-      <p>Найдите свою ситуацию. У каждой есть примеры из реальных проектов.</p>
-    </div>
-    <div class="sgrid">
-      <div class="scard reveal"><h3>Настройка CRM</h3><p class="when-need">Заявки теряются, а клиентов ведут в таблицах и личных чатах.</p><p class="what">Настраиваю amoCRM, Kommo и Битрикс24: воронки, поля, права, задачи и роботов.</p><a href="#cases" data-filter="crm">Смотреть примеры</a></div>
-      <div class="scard reveal"><h3>Интеграции</h3><p class="when-need">Сотрудники переносят данные из одной программы в другую руками.</p><p class="what">Связываю CRM с сайтом, телефонией, WhatsApp, Telegram, MAX, Altegio, hh.ru и Google Таблицами.</p><a href="#cases" data-filter="crm">Смотреть примеры</a></div>
-      <div class="scard reveal"><h3>Боты и уведомления</h3><p class="when-need">Клиент ждёт ответа, а руководитель узнаёт об этом последним.</p><p class="what">Делаю ботов для сотрудников и клиентов: заявки, напоминания, согласования, контроль ответов.</p><a href="#cases" data-filter="bot">Смотреть примеры</a></div>
-      <div class="scard reveal"><h3>ИИ для рутины</h3><p class="when-need">Люди часами слушают звонки, читают резюме и пишут однотипные ответы.</p><p class="what">Подключаю ИИ к разбору записей, резюме и переписок. На выходе готовый отчёт или черновик.</p><a href="#cases" data-filter="ai">Смотреть примеры</a></div>
-      <div class="scard reveal"><h3>Дашборды и веб-сервисы</h3><p class="when-need">Отчёт собирают вручную, а сметы и документы считают в Excel.</p><p class="what">Делаю страницы с цифрами из CRM и базы, калькуляторы, кабинеты и генераторы документов.</p><a href="#cases" data-filter="web">Смотреть примеры</a></div>
-      <div class="scard reveal"><h3>Порядок в готовой системе</h3><p class="when-need">CRM уже есть, но в ней дубли, зависшие сделки и неверные отчёты.</p><p class="what">Нахожу причину замером, чищу с файлом отката и ставлю защиту от повторения.</p><a href="#cases" data-filter="crm">Смотреть примеры</a></div>
-    </div>
-  </div>
-</section>
+<section id="services"><div class="wrap"><div class="head rise"><h2>С чем ко мне приходят</h2><p>Найдите свою ситуацию. У каждой есть примеры из реальных проектов.</p></div>
+<div class="serv"><div class="s w4 split"><div><h3>Интеграции</h3><p class="need">Сотрудники переносят данные из одной программы в другую руками.</p><p class="what">Связываю CRM с сайтом, телефонией, WhatsApp, Telegram, MAX, Altegio, hh.ru и Google Таблицами.</p><a class="go" href="#cases" data-filter="crm">Смотреть примеры<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a></div><ul class="apps"><li><svg viewBox="0 0 360 362" aria-hidden="true"><path fill="#25D366" fill-rule="evenodd" d="M307.546 52.566C273.709 18.684 228.706.017 180.756 0 81.951 0 1.538 80.404 1.504 179.235c-.017 31.594 8.242 62.432 23.928 89.609L0 361.736l95.024-24.925c26.179 14.285 55.659 21.805 85.655 21.814h.077c98.788 0 179.21-80.413 179.244-179.244.017-47.898-18.608-92.926-52.454-126.807v-.008Zm-126.79 275.788h-.06c-26.73-.008-52.952-7.194-75.831-20.765l-5.44-3.231-56.391 14.791 15.05-54.981-3.542-5.638c-14.912-23.721-22.793-51.139-22.776-79.286.035-82.14 66.867-148.973 149.051-148.973 39.793.017 77.198 15.53 105.328 43.695 28.131 28.157 43.61 65.596 43.593 105.398-.035 82.149-66.867 148.982-148.982 148.982v.008Zm81.719-111.577c-4.478-2.243-26.497-13.073-30.606-14.568-4.108-1.496-7.09-2.243-10.073 2.243-2.982 4.487-11.568 14.577-14.181 17.559-2.613 2.991-5.226 3.361-9.704 1.117-4.477-2.243-18.908-6.97-36.02-22.226-13.313-11.878-22.304-26.54-24.916-31.027-2.613-4.486-.275-6.91 1.959-9.136 2.011-2.011 4.478-5.234 6.721-7.847 2.244-2.613 2.983-4.486 4.478-7.469 1.496-2.991.748-5.603-.369-7.847-1.118-2.243-10.073-24.289-13.812-33.253-3.636-8.732-7.331-7.546-10.073-7.692-2.613-.13-5.595-.155-8.586-.155-2.991 0-7.839 1.118-11.947 5.604-4.108 4.486-15.677 15.324-15.677 37.361s16.047 43.344 18.29 46.335c2.243 2.991 31.585 48.225 76.51 67.632 10.684 4.615 19.029 7.374 25.535 9.437 10.727 3.412 20.49 2.931 28.208 1.779 8.604-1.289 26.498-10.838 30.228-21.298 3.73-10.46 3.73-19.433 2.613-21.298-1.117-1.865-4.108-2.991-8.586-5.234l.008-.017Z" clip-rule="evenodd"/></svg>WhatsApp</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="128" fill="#27a5e4"/><path fill="#FFF" d="M57.94 126.648c37.32-16.256 62.2-26.974 74.64-32.152 35.56-14.786 42.94-17.354 47.76-17.441 1.06-.017 3.42.245 4.96 1.49 1.28 1.05 1.64 2.47 1.82 3.467.16.996.38 3.266.2 5.038-1.92 20.24-10.26 69.356-14.5 92.026-1.78 9.592-5.32 12.808-8.74 13.122-7.44.684-13.08-4.912-20.28-9.63-11.26-7.386-17.62-11.982-28.56-19.188-12.64-8.328-4.44-12.906 2.76-20.386 1.88-1.958 34.64-31.748 35.26-34.45.08-.338.16-1.598-.6-2.262-.74-.666-1.84-.438-2.64-.258-1.14.256-19.12 12.152-54 35.686-5.1 3.508-9.72 5.218-13.88 5.128-4.56-.098-13.36-2.584-19.9-4.708-8-2.606-14.38-3.984-13.82-8.41.28-2.304 3.46-4.662 9.52-7.072Z"/></svg>Telegram</li><li><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm88,104a87.61,87.61,0,0,1-3.33,24H174.16a157.44,157.44,0,0,0,0-48h38.51A87.61,87.61,0,0,1,216,128ZM102,168H154a115.11,115.11,0,0,1-26,45A115.27,115.27,0,0,1,102,168Zm-3.9-16a140.84,140.84,0,0,1,0-48h59.88a140.84,140.84,0,0,1,0,48ZM40,128a87.61,87.61,0,0,1,3.33-24H81.84a157.44,157.44,0,0,0,0,48H43.33A87.61,87.61,0,0,1,40,128ZM154,88H102a115.11,115.11,0,0,1,26-45A115.27,115.27,0,0,1,154,88Zm52.33,0H170.71a135.28,135.28,0,0,0-22.3-45.6A88.29,88.29,0,0,1,206.37,88ZM107.59,42.4A135.28,135.28,0,0,0,85.29,88H49.63A88.29,88.29,0,0,1,107.59,42.4ZM49.63,168H85.29a135.28,135.28,0,0,0,22.3,45.6A88.29,88.29,0,0,1,49.63,168Zm98.78,45.6a135.28,135.28,0,0,0,22.3-45.6h35.66A88.29,88.29,0,0,1,148.41,213.6Z"/></svg>Сайт</li><li><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M144.27,45.93a8,8,0,0,1,9.8-5.66,86.22,86.22,0,0,1,61.66,61.66,8,8,0,0,1-5.66,9.8A8.23,8.23,0,0,1,208,112a8,8,0,0,1-7.73-5.94,70.35,70.35,0,0,0-50.33-50.33A8,8,0,0,1,144.27,45.93Zm-2.33,41.8c13.79,3.68,22.65,12.54,26.33,26.33A8,8,0,0,0,176,120a8.23,8.23,0,0,0,2.07-.27,8,8,0,0,0,5.66-9.8c-5.12-19.16-18.5-32.54-37.66-37.66a8,8,0,1,0-4.13,15.46Zm81.94,95.35A56.26,56.26,0,0,1,168,232C88.6,232,24,167.4,24,88A56.26,56.26,0,0,1,72.92,32.12a16,16,0,0,1,16.62,9.52l21.12,47.15,0,.12A16,16,0,0,1,109.39,104c-.18.27-.37.52-.57.77L88,129.45c7.49,15.22,23.41,31,38.83,38.51l24.34-20.71a8.12,8.12,0,0,1,.75-.56,16,16,0,0,1,15.17-1.4l.13.06,47.11,21.11A16,16,0,0,1,223.88,183.08Zm-15.88-2s-.07,0-.11,0h0l-47-21.05-24.35,20.71a8.44,8.44,0,0,1-.74.56,16,16,0,0,1-15.75,1.14c-18.73-9.05-37.4-27.58-46.46-46.11a16,16,0,0,1,1-15.7,6.13,6.13,0,0,1,.57-.77L96,95.15l-21-47a.61.61,0,0,1,0-.12A40.2,40.2,0,0,0,40,88,128.14,128.14,0,0,0,168,216,40.21,40.21,0,0,0,208,181.07Z"/></svg>Телефония</li><li><svg viewBox="0 24 192 144" aria-hidden="true"><rect x="24" y="32" width="160" height="128" rx="20" fill="#0ebc5f"/><rect x="8" y="45" width="120" height="102" rx="20" fill="#009954"/><path fill="none" stroke="#fff" stroke-linecap="round" stroke-width="12" d="M80 121h84m-20 19V76"/></svg>Таблицы</li><li><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M216,48H40a8,8,0,0,0-8,8V208a16,16,0,0,0,16,16H88a16,16,0,0,0,16-16V160h48v16a16,16,0,0,0,16,16h40a16,16,0,0,0,16-16V56A8,8,0,0,0,216,48ZM88,208H48V128H88Zm0-96H48V64H88Zm64,32H104V64h48Zm56,32H168V128h40Zm0-64H168V64h40Z"/></svg>CRM</li></ul></div>
+<div class="s dark"><h3>Настройка CRM</h3><p class="need">Заявки теряются, а клиентов ведут в таблицах и личных чатах.</p><p class="what">Настраиваю amoCRM, Kommo и Битрикс24: воронки, поля, права, задачи и роботов.</p><a class="go" href="#cases" data-filter="crm">Смотреть примеры<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a></div>
+<div class="s tint"><h3>Боты и уведомления</h3><p class="need">Клиент ждёт ответа, а руководитель узнаёт об этом последним.</p><p class="what">Делаю ботов для сотрудников и клиентов: заявки, напоминания, согласования, контроль ответов.</p><a class="go" href="#cases" data-filter="bot">Смотреть примеры<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a></div>
+<div class="s w4 split"><div><h3>Дашборды и веб-сервисы</h3><p class="need">Отчёт собирают вручную, а сметы и документы считают в Excel.</p><p class="what">Делаю страницы с цифрами из CRM и базы, калькуляторы, кабинеты и генераторы документов.</p><a class="go" href="#cases" data-filter="web">Смотреть примеры<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a></div><div class="peek"><img src="case-analytics.webp" alt="Дашборд учебного отдела, цифры вымышленные" loading="lazy" width="1200" height="720"></div></div>
+<div class="s w3"><h3>ИИ для рутины</h3><p class="need">Люди часами слушают звонки, читают резюме и пишут однотипные ответы.</p><p class="what">Подключаю ИИ к разбору записей, резюме и переписок. На выходе готовый отчёт или черновик.</p><a class="go" href="#cases" data-filter="ai">Смотреть примеры<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a></div>
+<div class="s w3"><h3>Порядок в готовой системе</h3><p class="need">CRM уже есть, но в ней дубли, зависшие сделки и неверные отчёты.</p><p class="what">Нахожу причину замером, чищу с файлом отката и ставлю защиту от повторения.</p><a class="go" href="#cases" data-filter="crm">Смотреть примеры<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a></div></div></div></section>
 
-<!-- CASES -->
-<section id="cases">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="sec-kicker">// избранные кейсы</div>
-      <h2>Проблема → решение → <span class="em">результат</span></h2>
-      <p>Реальные проекты. Названия части компаний не указываю, это их данные. Где можно, оставил живую ссылку.</p>
-    </div>
-
-    <div class="filters" id="filters" role="group" aria-label="Тип кейса" hidden>
+<section id="cases"><div class="wrap"><div class="head rise"><h2>Кейсы</h2><p>Реальные проекты. Названия части компаний не указываю, это их данные. Где можно, оставил живую ссылку.</p></div>
+<div class="filters" id="filters" role="group" aria-label="Тип кейса" hidden>
       <button class="chip" type="button" data-filter="key" aria-pressed="false">Главное</button>
       <button class="chip" type="button" data-filter="crm" aria-pressed="false">CRM и интеграции</button>
       <button class="chip" type="button" data-filter="bot" aria-pressed="false">Боты</button>
@@ -447,645 +316,196 @@ a:focus-visible,.chip:focus-visible{outline:2px solid var(--mint);outline-offset
       <button class="chip" type="button" data-filter="web" aria-pressed="false">Сервисы и дашборды</button>
       <button class="chip" type="button" data-filter="all" aria-pressed="false">Все 21</button>
     </div>
+<div class="cases" id="caselist">
+<article class="case" data-cat="key crm"><div class="media"><div class="flow"><div class="fnode"><b>Altegio</b><span>Запись, визит, отмена, предоплата</span></div><div class="farr" aria-hidden="true"></div><div class="fnode mid"><b>Мой сервис</b><span>Проверка, защита от повторов, журнал</span></div><div class="farr" aria-hidden="true"></div><div class="fnode"><b>Kommo</b><span>Сделка, этап, услуга, сумма</span></div></div></div>
+<div class="body"><h3>Запись в салон сама попадает в CRM</h3><p class="where">Сеть салонов красоты и клиника · Дубай</p>
+<p class="fact">~900 событий в сутки</p><p class="res">Перед запуском сверил 282 записи с виджетом: ошибок у моего сервиса не нашёл. Сервис включён в октябре 2026 года.</p>
 
-    <div class="case reveal" data-cat="key crm">
-      <div class="case-id">01</div>
-      <div class="case-top">
-        <div><h3>Запись в салон сама попадает в CRM</h3><div class="where">Сеть салонов красоты и клиника · Дубай</div></div>
-        <div class="badge">~900 событий в сутки</div>
-      </div>
-      <div class="flow"><div class="fnode"><b>Altegio</b><span>Запись, визит, отмена, предоплата</span></div><div class="farr" aria-hidden="true"></div><div class="fnode mid"><b>Мой сервис</b><span>Проверка, защита от повторов, журнал</span></div><div class="farr" aria-hidden="true"></div><div class="fnode"><b>Kommo</b><span>Сделка, этап, услуга, сумма</span></div></div>
-      <div class="prs">
-        <div class="col pr"><div class="t">Проблема</div><p>Записи из Altegio переносил в Kommo платный виджет. Он пропускал часть записей и предоплат, а связка с ботом однажды создала 1818 лишних сделок.</p></div>
-        <div class="col so"><div class="t">Решение</div><p>Написал свой сервис вместо виджета. Он принимает событие, проверяет его на повтор и обновляет сделку. Сначала сервис работал в режиме наблюдения, без записи в CRM.</p></div>
-        <div class="col re"><div class="t">Результат</div><p>Перед запуском сверил 282 записи с виджетом: ошибок у моего сервиса не нашёл. Сервис включён в октябре 2026 года.</p></div>
-      </div>
-      <div class="case-stack"><span class="tag live">Altegio API</span><span class="tag">Kommo API</span><span class="tag">Python</span><span class="tag">Вебхуки</span><span class="tag">20 тестов</span></div>
-    </div>
+<details class="more-d"><summary>Что было и что я сделал<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary><h4>Проблема</h4><p>Записи из Altegio переносил в Kommo платный виджет. Он пропускал часть записей и предоплат, а связка с ботом однажды создала 1818 лишних сделок.</p><h4>Решение</h4><p>Написал свой сервис вместо виджета. Он принимает событие, проверяет его на повтор и обновляет сделку. Сначала сервис работал в режиме наблюдения, без записи в CRM.</p><p class="tags">Altegio API, Kommo API, Python, Вебхуки, 20 тестов</p></details></div></article>
+<article class="case" data-cat="key crm"><div class="media"><div class="flow"><div class="fnode"><b>Calltouch</b><span>Звонок, номер, рекламный канал</span></div><div class="farr" aria-hidden="true"></div><div class="fnode mid"><b>Моя служба</b><span>Поиск сделки по номеру и времени</span></div><div class="farr" aria-hidden="true"></div><div class="fnode"><b>amoCRM</b><span>Источник и метки в карточке</span></div></div></div>
+<div class="body"><h3>Вернул звонкам источник рекламы</h3><p class="where">Клиника эстетической медицины · Россия</p>
+<p class="fact">197 сделок с источником</p><p class="res">За первый проход источник получили 197 сделок. Клиника снова видит, какая реклама приводит звонки.</p>
 
-    <div class="case reveal" data-cat="key crm">
-      <div class="case-id">02</div>
-      <div class="case-top">
-        <div><h3>Вернул звонкам источник рекламы</h3><div class="where">Клиника эстетической медицины · Россия</div></div>
-        <div class="badge">197 сделок с источником</div>
-      </div>
-      <div class="flow"><div class="fnode"><b>Calltouch</b><span>Звонок, номер, рекламный канал</span></div><div class="farr" aria-hidden="true"></div><div class="fnode mid"><b>Моя служба</b><span>Поиск сделки по номеру и времени</span></div><div class="farr" aria-hidden="true"></div><div class="fnode"><b>amoCRM</b><span>Источник и метки в карточке</span></div></div>
-      <div class="prs">
-        <div class="col pr"><div class="t">Проблема</div><p>Связка Calltouch и amoCRM перестала передавать источник: метка осталась у 1 сделки из 15. В отчёте 2ГИС и Директ выглядели так, будто не приводят клиентов.</p></div>
-        <div class="col so"><div class="t">Решение</div><p>Сделал службу, которая каждые 15 минут берёт звонки из Calltouch, находит сделку по номеру и времени и заполняет только пустые поля.</p></div>
-        <div class="col re"><div class="t">Результат</div><p>За первый проход источник получили 197 сделок. Клиника снова видит, какая реклама приводит звонки.</p></div>
-      </div>
-      <div class="case-stack"><span class="tag live">Calltouch API</span><span class="tag">amoCRM API</span><span class="tag">Node.js</span><span class="tag">Docker</span></div>
-    </div>
+<details class="more-d"><summary>Что было и что я сделал<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary><h4>Проблема</h4><p>Связка Calltouch и amoCRM перестала передавать источник: метка осталась у 1 сделки из 15. В отчёте 2ГИС и Директ выглядели так, будто не приводят клиентов.</p><h4>Решение</h4><p>Сделал службу, которая каждые 15 минут берёт звонки из Calltouch, находит сделку по номеру и времени и заполняет только пустые поля.</p><p class="tags">Calltouch API, amoCRM API, Node.js, Docker</p></details></div></article>
+<article class="case" data-cat="key bot crm"><div class="media"><div class="flow"><div class="fnode"><b>WhatsApp и Instagram</b><span>11 каналов трёх филиалов</span></div><div class="farr" aria-hidden="true"></div><div class="fnode mid"><b>Сторож</b><span>Проверка раз в минуту</span></div><div class="farr" aria-hidden="true"></div><div class="fnode"><b>Администраторы</b><span>Сообщение в группу и метка в Kommo</span></div></div></div>
+<div class="body"><h3>Сторож: клиент ждёт ответа больше 15 минут</h3><p class="where">Сеть салонов красоты и клиника · Дубай</p>
+<p class="fact">11 каналов под контролем</p><p class="res">Все филиалы под одним контролем. Администратор получает сообщение там, где уже работает: в рабочей группе WhatsApp.</p>
 
-    <div class="case reveal" data-cat="key bot crm">
-      <div class="case-id">03</div>
-      <div class="case-top">
-        <div><h3>Сторож: клиент ждёт ответа больше 15 минут</h3><div class="where">Сеть салонов красоты и клиника · Дубай</div></div>
-        <div class="badge">11 каналов под контролем</div>
-      </div>
-      <div class="flow"><div class="fnode"><b>WhatsApp и Instagram</b><span>11 каналов трёх филиалов</span></div><div class="farr" aria-hidden="true"></div><div class="fnode mid"><b>Сторож</b><span>Проверка раз в минуту</span></div><div class="farr" aria-hidden="true"></div><div class="fnode"><b>Администраторы</b><span>Сообщение в группу и метка в Kommo</span></div></div>
-      <div class="prs">
-        <div class="col pr"><div class="t">Проблема</div><p>Контроль ответов работал только в одном филиале из трёх. Остальные чаты под наблюдение не попадали. Клиентов из Instagram нельзя было проверить по номеру телефона.</p></div>
-        <div class="col so"><div class="t">Решение</div><p>Сделал службу, которая раз в минуту читает свежие сообщения всех каналов. Если клиент ждёт дольше 15 минут, она пишет администраторам и ставит метку в CRM.</p></div>
-        <div class="col re"><div class="t">Результат</div><p>Все филиалы под одним контролем. Администратор получает сообщение там, где уже работает: в рабочей группе WhatsApp.</p></div>
-      </div>
-      <div class="case-stack"><span class="tag live">WhatsApp</span><span class="tag">Kommo API</span><span class="tag">Python</span><span class="tag">Node.js</span></div>
-    </div>
+<details class="more-d"><summary>Что было и что я сделал<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary><h4>Проблема</h4><p>Контроль ответов работал только в одном филиале из трёх. Остальные чаты под наблюдение не попадали. Клиентов из Instagram нельзя было проверить по номеру телефона.</p><h4>Решение</h4><p>Сделал службу, которая раз в минуту читает свежие сообщения всех каналов. Если клиент ждёт дольше 15 минут, она пишет администраторам и ставит метку в CRM.</p><p class="tags">WhatsApp, Kommo API, Python, Node.js</p></details></div></article>
+<article class="case" data-cat="key crm web"><div class="media shot"><img src="case-naves.webp" alt="Справочник материалов и работ — единый источник цен для сметы" loading="lazy" width="1200" height="559"></div>
+<div class="body"><p class="cap">Справочник материалов и работ — единый источник цен для сметы</p><h3>Калькулятор смет и документов для навесов</h3><p class="where">Производство навесов · amoCRM</p>
+<p class="fact">смета → договор</p><p class="res">Смета и документы собираются из одного источника цен. Менеджер не покидает карточку сделки.</p>
+<a class="go" href="https://naves-smeta.vercel.app" target="_blank" rel="noopener">Открыть демо калькулятора<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
+<details class="more-d"><summary>Что было и что я сделал<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary><h4>Проблема</h4><p>Менеджеры считали навесы в Excel, затем вручную собирали КП и договор. Цены разъезжались между файлами, документы приходилось перепроверять.</p><h4>Решение</h4><p>Веб-калькулятор: справочник материалов и работ, расчёт сметы по параметрам конструкции, генерация пакета документов с реальным юридическим текстом организации. Открывается прямо из карточки сделки amoCRM — id сделки подставляется по ссылке. Задеплоен дважды: на Vercel и на свой сервер под systemd + nginx + TLS.</p><p class="tags">amoCRM API, Python, JavaScript, systemd / nginx, Vercel</p></details></div></article>
+<article class="case" data-cat="key web"><div class="media shot"><img src="case-analytics.webp" alt="Дашборд учебного отдела: очередь на проверку, сроки и доля проверенных работ" loading="lazy" width="1200" height="720"></div>
+<div class="body"><p class="cap">Макет дашборда. Цифры и имена вымышленные</p><h3>Аналитика школы на одном портале</h3><p class="where">Онлайн-школа · учебный отдел и кураторы</p>
+<p class="fact">класс → ученик → работа</p><p class="res">Сотрудник выбирает класс и период и сразу видит отчёт. Определения показателей согласованы со школой, поэтому цифры у всех одинаковые.</p>
 
-    <div class="case reveal" data-cat="key crm web">
-      <div class="case-id">04</div>
-      <div class="case-top">
-        <div><h3>Калькулятор смет и документов для навесов</h3><div class="where">Производство навесов · amoCRM</div></div>
-        <div class="badge">смета → договор</div>
-      </div>
-      <div class="prs">
-        <div class="col pr"><div class="t">Проблема</div><p>Менеджеры считали навесы в Excel, затем вручную собирали КП и договор. Цены разъезжались между файлами, документы приходилось перепроверять.</p></div>
-        <div class="col so"><div class="t">Решение</div><p>Веб-калькулятор: справочник материалов и работ, расчёт сметы по параметрам конструкции, генерация пакета документов с реальным юридическим текстом организации. Открывается прямо из карточки сделки amoCRM — id сделки подставляется по ссылке. Задеплоен дважды: на Vercel и на свой сервер под systemd + nginx + TLS.</p></div>
-        <div class="col re"><div class="t">Результат</div><p>Смета и документы собираются из одного источника цен. Менеджер не покидает карточку сделки.</p></div>
-      </div>
-      <div class="case-shot"><img src="case-naves.webp" alt="Справочник материалов и работ — единый источник цен для сметы" loading="lazy" width="1200" height="559"><div class="cap"><span class="live-dot"></span>Справочник материалов и работ — единый источник цен для сметы</div></div>
-      <div class="case-stack"><span class="tag live">amoCRM API</span><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">systemd / nginx</span><span class="tag">Vercel</span></div>
-      <a class="livelink" href="https://naves-smeta.vercel.app" target="_blank" rel="noopener">▸ Открыть демо калькулятора</a>
-    </div>
+<details class="more-d"><summary>Что было и что я сделал<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary><h4>Проблема</h4><p>Куратор собирал отчёт по ученику вручную из платформы. Учебному отделу нужна была общая картина по проверкам, посещаемости и успеваемости.</p><h4>Решение</h4><p>Сделал портал, который берёт данные из базы школы. На нём есть страница ученика, проверки педагогов, график контрольных, итоги и выгрузка в CSV.</p><div class="flow"><div class="fnode"><b>База платформы</b><span>Уроки, работы, оценки</span></div><div class="farr" aria-hidden="true"></div><div class="fnode mid"><b>Портал</b><span>Расчёт по согласованным правилам</span></div><div class="farr" aria-hidden="true"></div><div class="fnode"><b>Сотрудники</b><span>Отчёт, список работ, CSV</span></div></div><p class="tags">FastAPI, PostgreSQL, Python, Дашборды</p></details></div></article>
+<article class="case" data-cat="key ai"><div class="media shot strip"><img src="proof-n8n.webp" alt="Реальный n8n-воркфлоу: 14 нод от заявки до брони слота" loading="lazy" width="1100" height="252"></div>
+<div class="body"><p class="cap">Реальный n8n-воркфлоу: 14 нод от заявки до брони слота</p><h3>ИИ-агенты вместо подрядчиков</h3><p class="where">EcoFamilySchool · онлайн-школа (EdTech)</p>
+<p class="fact">−55 000 ₽/мес</p><p class="res">Расходы упали с 60 000 до 5 000 ₽/мес. Скорость и предсказуемость выросли, зависимость от внешних людей ушла.</p>
 
-    <div class="case reveal" data-cat="key web">
-      <div class="case-id">05</div>
-      <div class="case-top">
-        <div><h3>Аналитика школы на одном портале</h3><div class="where">Онлайн-школа · учебный отдел и кураторы</div></div>
-        <div class="badge">класс → ученик → работа</div>
-      </div>
-      <div class="flow"><div class="fnode"><b>База платформы</b><span>Уроки, работы, оценки</span></div><div class="farr" aria-hidden="true"></div><div class="fnode mid"><b>Портал</b><span>Расчёт по согласованным правилам</span></div><div class="farr" aria-hidden="true"></div><div class="fnode"><b>Сотрудники</b><span>Отчёт, список работ, CSV</span></div></div>
-      <div class="prs">
-        <div class="col pr"><div class="t">Проблема</div><p>Куратор собирал отчёт по ученику вручную из платформы. Учебному отделу нужна была общая картина по проверкам, посещаемости и успеваемости.</p></div>
-        <div class="col so"><div class="t">Решение</div><p>Сделал портал, который берёт данные из базы школы. На нём есть страница ученика, проверки педагогов, график контрольных, итоги и выгрузка в CSV.</p></div>
-        <div class="col re"><div class="t">Результат</div><p>Сотрудник выбирает класс и период и сразу видит отчёт. Определения показателей согласованы со школой, поэтому цифры у всех одинаковые.</p></div>
-      </div>
-      <div class="case-shot"><img src="case-analytics.webp" alt="Дашборд учебного отдела: очередь на проверку, сроки и доля проверенных работ" loading="lazy" width="1200" height="720"><div class="cap"><span class="live-dot"></span>Макет дашборда. Цифры и имена вымышленные</div></div>
-      <div class="case-stack"><span class="tag live">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Python</span><span class="tag">Дашборды</span></div>
-    </div>
+<details class="more-d"><summary>Что было и что я сделал<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary><h4>Проблема</h4><p>~60 000 ₽/мес уходило внешним подрядчикам на рутину: контент, обработка данных, типовые ответы. Дорого, медленно, зависимо от людей.</p><h4>Решение</h4><p>Спроектировал связку ИИ-агентов на n8n + LLM: генерация и постинг контента, обработка заявок, типовые ответы. Воркфлоу разбиты на модули, с обработкой ошибок и повторами.</p><p class="tags">n8n, ИИ-агенты, LLM, REST API</p></details></div></article>
+<article class="case" data-cat="key crm"><div class="media"><div class="flow"><div class="fnode"><b>9 воронок</b><span>Дубли и зависшие сделки</span></div><div class="farr" aria-hidden="true"></div><div class="fnode mid"><b>Замер и чистка</b><span>Причина, правила, файл отката</span></div><div class="farr" aria-hidden="true"></div><div class="fnode"><b>2 воронки</b><span>Общий порядок для всех филиалов</span></div></div></div>
+<div class="body"><h3>Навёл порядок в CRM: 9 воронок стали двумя</h3><p class="where">Сеть салонов красоты · Дубай</p>
+<p class="fact">1517 сделок перенесено</p><p class="res">Перенёс 1517 сделок. Для каждого шага сохранил файл отката, чтобы любое изменение можно было вернуть.</p>
 
-    <div class="case reveal" data-cat="key ai">
-      <div class="case-id">06</div>
-      <div class="case-top">
-        <div><h3>ИИ-агенты вместо подрядчиков</h3><div class="where">EcoFamilySchool · онлайн-школа (EdTech)</div></div>
-        <div class="badge">−55 000 ₽/мес</div>
-      </div>
-      <div class="prs">
-        <div class="col pr"><div class="t">Проблема</div><p>~60 000 ₽/мес уходило внешним подрядчикам на рутину: контент, обработка данных, типовые ответы. Дорого, медленно, зависимо от людей.</p></div>
-        <div class="col so"><div class="t">Решение</div><p>Спроектировал связку ИИ-агентов на n8n + LLM: генерация и постинг контента, обработка заявок, типовые ответы. Воркфлоу разбиты на модули, с обработкой ошибок и повторами.</p></div>
-        <div class="col re"><div class="t">Результат</div><p>Расходы упали с 60 000 до 5 000 ₽/мес. Скорость и предсказуемость выросли, зависимость от внешних людей ушла.</p></div>
-      </div>
-      <div class="case-shot"><img src="proof-n8n.webp" alt="Реальный n8n-воркфлоу: 14 нод от заявки до брони слота" loading="lazy" width="1100" height="252"><div class="cap"><span class="live-dot"></span>Реальный n8n-воркфлоу: 14 нод от заявки до брони слота</div></div>
-      <div class="case-stack"><span class="tag live">n8n</span><span class="tag">ИИ-агенты</span><span class="tag">LLM</span><span class="tag">REST API</span></div>
-    </div>
+<details class="more-d"><summary>Что было и что я сделал<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary><h4>Проблема</h4><p>36% сделок октября оказались дублями: 2398 из 6645. Каждое новое сообщение клиента создавало ещё одну сделку, а филиалы вели девять отдельных воронок.</p><h4>Решение</h4><p>Нашёл причину в одной настройке и переключил её. Написал чистку, которая закрывает только пустые дубли. Свёл открытые сделки в две общие воронки.</p><p class="tags">Kommo API, Python, Аудит CRM</p></details></div></article>
+<article class="case" data-cat="key bot"><div class="media"><div class="flow"><div class="fnode"><b>Мини-приложение</b><span>Текст объявления и выбор классов</span></div><div class="farr" aria-hidden="true"></div><div class="fnode mid"><b>Битрикс24</b><span>Согласование руководителем</span></div><div class="farr" aria-hidden="true"></div><div class="fnode"><b>Telegram и MAX</b><span>Публикация в каналы классов</span></div></div></div>
+<div class="body"><h3>Объявления в каналы всех классов с согласованием</h3><p class="where">Онлайн-школа · Telegram и MAX</p>
+<p class="fact">22 канала</p><p class="res">К сервису подключены 22 Telegram-канала. Каналы MAX подключаются сами, когда школа добавляет бота.</p>
 
-    <div class="case reveal" data-cat="key crm">
-      <div class="case-id">07</div>
-      <div class="case-top">
-        <div><h3>Навёл порядок в CRM: 9 воронок стали двумя</h3><div class="where">Сеть салонов красоты · Дубай</div></div>
-        <div class="badge">1517 сделок перенесено</div>
-      </div>
-      <div class="flow"><div class="fnode"><b>9 воронок</b><span>Дубли и зависшие сделки</span></div><div class="farr" aria-hidden="true"></div><div class="fnode mid"><b>Замер и чистка</b><span>Причина, правила, файл отката</span></div><div class="farr" aria-hidden="true"></div><div class="fnode"><b>2 воронки</b><span>Общий порядок для всех филиалов</span></div></div>
-      <div class="prs">
-        <div class="col pr"><div class="t">Проблема</div><p>36% сделок октября оказались дублями: 2398 из 6645. Каждое новое сообщение клиента создавало ещё одну сделку, а филиалы вели девять отдельных воронок.</p></div>
-        <div class="col so"><div class="t">Решение</div><p>Нашёл причину в одной настройке и переключил её. Написал чистку, которая закрывает только пустые дубли. Свёл открытые сделки в две общие воронки.</p></div>
-        <div class="col re"><div class="t">Результат</div><p>Перенёс 1517 сделок. Для каждого шага сохранил файл отката, чтобы любое изменение можно было вернуть.</p></div>
-      </div>
-      <div class="case-stack"><span class="tag live">Kommo API</span><span class="tag">Python</span><span class="tag">Аудит CRM</span></div>
-    </div>
+<details class="more-d"><summary>Что было и что я сделал<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary><h4>Проблема</h4><p>Сотрудники отправляли объявления в каждый канал вручную. Перед публикацией текст должен одобрить руководитель.</p><h4>Решение</h4><p>Сделал мини-приложение в Telegram. Сотрудник пишет объявление и выбирает классы, руководитель согласует его в Битрикс24, а сервис публикует.</p><p class="tags">Telegram Mini App, MAX Bot API, Bitrix24 REST, Python</p></details></div></article>
+<article class="case" data-cat="ai web"><div class="media fig">час → минуты</div>
+<div class="body"><h3>Разбор уроков и звонков без прослушивания</h3><p class="where">EcoFamilySchool · контроль качества</p>
+<p class="res">Разбор урока — минуты вместо часа. Руководитель видит качество в цифрах, а не по выборке. Проверено end-to-end на боевых записях, а не на синтетических примерах.</p>
 
-    <div class="case reveal" data-cat="key bot">
-      <div class="case-id">08</div>
-      <div class="case-top">
-        <div><h3>Объявления в каналы всех классов с согласованием</h3><div class="where">Онлайн-школа · Telegram и MAX</div></div>
-        <div class="badge">22 канала</div>
-      </div>
-      <div class="flow"><div class="fnode"><b>Мини-приложение</b><span>Текст объявления и выбор классов</span></div><div class="farr" aria-hidden="true"></div><div class="fnode mid"><b>Битрикс24</b><span>Согласование руководителем</span></div><div class="farr" aria-hidden="true"></div><div class="fnode"><b>Telegram и MAX</b><span>Публикация в каналы классов</span></div></div>
-      <div class="prs">
-        <div class="col pr"><div class="t">Проблема</div><p>Сотрудники отправляли объявления в каждый канал вручную. Перед публикацией текст должен одобрить руководитель.</p></div>
-        <div class="col so"><div class="t">Решение</div><p>Сделал мини-приложение в Telegram. Сотрудник пишет объявление и выбирает классы, руководитель согласует его в Битрикс24, а сервис публикует.</p></div>
-        <div class="col re"><div class="t">Результат</div><p>К сервису подключены 22 Telegram-канала. Каналы MAX подключаются сами, когда школа добавляет бота.</p></div>
-      </div>
-      <div class="case-stack"><span class="tag live">Telegram Mini App</span><span class="tag">MAX Bot API</span><span class="tag">Bitrix24 REST</span><span class="tag">Python</span></div>
-    </div>
+<details class="more-d"><summary>Что было и что я сделал<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary><h4>Проблема</h4><p>Методист физически не мог слушать все уроки и звонки. Выборка в 5% — и качество оценивается «на ощупь», а претензии родителей прилетают постфактум.</p><h4>Решение</h4><p>Собрал сервис на FastAPI: забирает запись по API (LiveDigital, Zoom), достаёт транскрипт с разделением по ролям, считает talk-time — сколько говорит педагог, сколько ученик, — прогоняет диалог по рубрике оценки через LLM и печатает PDF-отчёт в фирменном стиле школы. Есть демо-режим без ключа LLM: систему можно показать заказчику, не тратя деньги на прогон.</p><p class="tags">FastAPI, LiveDigital API, Zoom API, STT, LLM, fpdf2, Python</p></details></div></article>
+<article class="case" data-cat="crm ai"><div class="media"><div class="flow"><div class="fnode"><b>hh.ru</b><span>Отклик и резюме</span></div><div class="farr" aria-hidden="true"></div><div class="fnode mid"><b>Интеграция и ИИ</b><span>Карточка, правила, оценка</span></div><div class="farr" aria-hidden="true"></div><div class="fnode"><b>Битрикс24</b><span>Кандидат на нужном этапе</span></div></div></div>
+<div class="body"><h3>Отклики с hh.ru сразу в Битрикс24</h3><p class="where">Онлайн-школа · подбор сотрудников</p>
+<p class="fact">699 резюме за $1,90</p><p class="res">ИИ разложил 699 кандидатов по четырём группам за $1,90. Решение о найме остаётся за человеком.</p>
 
-    <div class="case reveal" data-cat="ai web">
-      <div class="case-id">09</div>
-      <div class="case-top">
-        <div><h3>Разбор уроков и звонков без прослушивания</h3><div class="where">EcoFamilySchool · контроль качества</div></div>
-        <div class="badge">час → минуты</div>
-      </div>
-      <div class="prs">
-        <div class="col pr"><div class="t">Проблема</div><p>Методист физически не мог слушать все уроки и звонки. Выборка в 5% — и качество оценивается «на ощупь», а претензии родителей прилетают постфактум.</p></div>
-        <div class="col so"><div class="t">Решение</div><p>Собрал сервис на FastAPI: забирает запись по API (LiveDigital, Zoom), достаёт транскрипт с разделением по ролям, считает talk-time — сколько говорит педагог, сколько ученик, — прогоняет диалог по рубрике оценки через LLM и печатает PDF-отчёт в фирменном стиле школы. Есть демо-режим без ключа LLM: систему можно показать заказчику, не тратя деньги на прогон.</p></div>
-        <div class="col re"><div class="t">Результат</div><p>Разбор урока — минуты вместо часа. Руководитель видит качество в цифрах, а не по выборке. Проверено end-to-end на боевых записях, а не на синтетических примерах.</p></div>
-      </div>
-      <div class="case-stack"><span class="tag live">FastAPI</span><span class="tag">LiveDigital API</span><span class="tag">Zoom API</span><span class="tag">STT</span><span class="tag">LLM</span><span class="tag">fpdf2</span><span class="tag">Python</span></div>
-    </div>
+<details class="more-d"><summary>Что было и что я сделал<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary><h4>Проблема</h4><p>Готовая связка hh.ru и Битрикс24 требовала платной подписки. В базе накопилось около 700 кандидатов, а оценки в карточках оказались демонстрационными.</p><h4>Решение</h4><p>Сделал свою интеграцию вместо платной подписки: отклик создаёт карточку кандидата. Отдельно прогнал резюме через ИИ с жёсткими правилами оценки.</p><p class="tags">hh.ru API, Bitrix24 REST, OpenAI, FastAPI, 28 тестов</p></details></div></article>
+<article class="case" data-cat="bot crm web"><div class="media"><div class="flow"><div class="fnode"><b>amoCRM</b><span>Назначен рейс и водитель</span></div><div class="farr" aria-hidden="true"></div><div class="fnode mid"><b>Бот в MAX</b><span>Маршрут и кнопки шагов</span></div><div class="farr" aria-hidden="true"></div><div class="fnode"><b>Дашборд и сделка</b><span>Текущий статус рейса</span></div></div></div>
+<div class="body"><h3>Рейсы: заявка из CRM уходит водителю в мессенджер</h3><p class="where">Грузоперевозки · amoCRM и MAX</p>
+<p class="fact">заявка → рейс → статус</p><p class="res">Статус рейса возвращается в сделку. Если прошлая заявка не закрыта, бот называет её номер и маршрут.</p>
 
-    <div class="case reveal" data-cat="crm ai">
-      <div class="case-id">10</div>
-      <div class="case-top">
-        <div><h3>Отклики с hh.ru сразу в Битрикс24</h3><div class="where">Онлайн-школа · подбор сотрудников</div></div>
-        <div class="badge">699 резюме за $1,90</div>
-      </div>
-      <div class="flow"><div class="fnode"><b>hh.ru</b><span>Отклик и резюме</span></div><div class="farr" aria-hidden="true"></div><div class="fnode mid"><b>Интеграция и ИИ</b><span>Карточка, правила, оценка</span></div><div class="farr" aria-hidden="true"></div><div class="fnode"><b>Битрикс24</b><span>Кандидат на нужном этапе</span></div></div>
-      <div class="prs">
-        <div class="col pr"><div class="t">Проблема</div><p>Готовая связка hh.ru и Битрикс24 требовала платной подписки. В базе накопилось около 700 кандидатов, а оценки в карточках оказались демонстрационными.</p></div>
-        <div class="col so"><div class="t">Решение</div><p>Сделал свою интеграцию вместо платной подписки: отклик создаёт карточку кандидата. Отдельно прогнал резюме через ИИ с жёсткими правилами оценки.</p></div>
-        <div class="col re"><div class="t">Результат</div><p>ИИ разложил 699 кандидатов по четырём группам за $1,90. Решение о найме остаётся за человеком.</p></div>
-      </div>
-      <div class="case-stack"><span class="tag live">hh.ru API</span><span class="tag">Bitrix24 REST</span><span class="tag">OpenAI</span><span class="tag">FastAPI</span><span class="tag">28 тестов</span></div>
-    </div>
+<details class="more-d"><summary>Что было и что я сделал<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary><h4>Проблема</h4><p>Перевозчику нужно было отправлять заявки водителям прямо из CRM и видеть там же, на каком шаге рейс.</p><h4>Решение</h4><p>Сделал бота для водителей в MAX и дашборд рейсов. Заявка уходит водителю с нужного этапа сделки, а он отмечает шаги кнопками.</p><p class="tags">MAX Bot API, amoCRM API, FastAPI, Python</p></details></div></article>
+<article class="case" data-cat="web"><div class="media shot"><img src="case-schedule.webp" alt="Живой прототип: 12 сеток звонков, найденных импортом вместо ожидаемых 2–3" loading="lazy" width="1200" height="684"></div>
+<div class="body"><p class="cap">Живой прототип: 12 сеток звонков, найденных импортом вместо ожидаемых 2–3</p><h3>Конструктор школьного расписания</h3><p class="where">Школа · планирование учебного года</p>
+<p class="fact">579 уроков · 51 конфликт</p><p class="res">579 уроков под контролем, 51 конфликт виден списком, а не всплывает на первой неделе. Код прошёл 3 раунда внешнего ревью.</p>
+<a class="go" href="https://schedule-constructor.vercel.app" target="_blank" rel="noopener">Открыть конструктор<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
+<details class="more-d"><summary>Что было и что я сделал<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary><h4>Проблема</h4><p>Расписание школы жило в Excel. Импорт вскрыл 12 разных сеток звонков вместо двух-трёх — следы копирования между параллелями. Конфликты учителей находили вручную, часто уже в сентябре.</p><h4>Решение</h4><p>React-приложение: импорт из Excel, сетки звонков по сменам (включая 30-минутные уроки у первых классов), назначения «класс + предмет → учитель», перенос урока мышью с подсветкой свободных слотов, автоматический пересчёт конфликтов и совмещений.</p><p class="tags">React, Vite, TypeScript, Excel-импорт, Vercel</p></details></div></article>
+<article class="case" data-cat="web crm"><div class="media shot"><img src="case-avto.webp" alt="Экран «Аренда»: активные аренды и лента уведомлений" loading="lazy" width="1200" height="685"></div>
+<div class="body"><p class="cap">Экран «Аренда»: активные договоры, освобождение сегодня, срочные уведомления</p><h3>Веб-приложение для проката авто</h3><p class="where">Автопрокат · ~50 машин, amoCRM</p>
+<p class="fact">5 экранов · демо</p><p class="res">Приложение сдано и работает. Продление аренды и счёт на оплату — из одного окна, просроченный ОСАГО виден сразу.</p><p class="extra">Демо намеренно работает на вымышленных данных: реальные ФИО арендаторов и госномера в публичный доступ не выносятся.</p>
+<a class="go" href="https://avto-arenda.vercel.app" target="_blank" rel="noopener">Открыть демо (artem / demo1234)<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
+<details class="more-d"><summary>Что было и что я сделал<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary><h4>Проблема</h4><p>Автопарк на полсотни машин жил в amoCRM и в голове: заявки, активные аренды, сроки ОСАГО и замены ГРМ. Менеджер держал всё это в памяти и в переписке.</p><h4>Решение</h4><p>Next.js-приложение: аренда, автопарк, задачи, лента уведомлений по срокам. Авторизация с ролями (JWT через jose). Ключевое решение — <b>слой адаптеров данных</b>: Mock → Google Sheets → amoCRM. Интерфейс собран и проверен до получения доступов заказчика, переключение источника — замена адаптера, а не переписывание.</p><p class="tags">Next.js, TypeScript, JWT / jose, amoCRM API, Google Sheets API, Prisma</p></details></div></article>
+<article class="case" data-cat="bot crm web"><div class="media shot"><img src="case-neurocapital.webp" alt="Живой лендинг проекта: hero, видео-презентация, УТП-блоки" loading="lazy" width="1200" height="769"></div>
+<div class="body"><p class="cap">Живой лендинг проекта: hero, видео-презентация, УТП-блоки</p><h3>Автоворонка на n8n для онлайн-школы</h3><p class="where">NeuroCapital · лендинг + автоматизация продаж</p>
+<p class="fact">7 воркфлоу · Vercel</p><p class="res">Полностью автоматический путь клиента от клика до оплаты. Менеджер подключается только там, где нужен человек. Проект в продакшене.</p>
 
-    <div class="case reveal" data-cat="bot crm web">
-      <div class="case-id">11</div>
-      <div class="case-top">
-        <div><h3>Рейсы: заявка из CRM уходит водителю в мессенджер</h3><div class="where">Грузоперевозки · amoCRM и MAX</div></div>
-        <div class="badge">заявка → рейс → статус</div>
-      </div>
-      <div class="flow"><div class="fnode"><b>amoCRM</b><span>Назначен рейс и водитель</span></div><div class="farr" aria-hidden="true"></div><div class="fnode mid"><b>Бот в MAX</b><span>Маршрут и кнопки шагов</span></div><div class="farr" aria-hidden="true"></div><div class="fnode"><b>Дашборд и сделка</b><span>Текущий статус рейса</span></div></div>
-      <div class="prs">
-        <div class="col pr"><div class="t">Проблема</div><p>Перевозчику нужно было отправлять заявки водителям прямо из CRM и видеть там же, на каком шаге рейс.</p></div>
-        <div class="col so"><div class="t">Решение</div><p>Сделал бота для водителей в MAX и дашборд рейсов. Заявка уходит водителю с нужного этапа сделки, а он отмечает шаги кнопками.</p></div>
-        <div class="col re"><div class="t">Результат</div><p>Статус рейса возвращается в сделку. Если прошлая заявка не закрыта, бот называет её номер и маршрут.</p></div>
-      </div>
-      <div class="case-stack"><span class="tag live">MAX Bot API</span><span class="tag">amoCRM API</span><span class="tag">FastAPI</span><span class="tag">Python</span></div>
-    </div>
+<details class="more-d"><summary>Что было и что я сделал<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary><h4>Проблема</h4><p>Нужна была цельная воронка: лендинг → запись на вебинар → напоминания → дожим → оплата. Всё вручную — лиды теряются на каждом стыке.</p><h4>Решение</h4><p>Собрал лендинг с экзит-попапами и лид-формами + 7 сценариев n8n (lead, book, slots, schedule, show-up, purchase, кнопки менеджера). Бэкенд-API на Vercel, CRM-страница, cookie-баннер.</p><p class="tags">n8n, Vercel, Serverless API, Landing, CRM</p></details></div></article>
+<article class="case" data-cat="ai web"><div class="media shot"><img src="case-simulator.webp" alt="Лендинг продукта: 3D-класс с AI-учениками и психологическим ко-пилотом" loading="lazy" width="1200" height="769"></div>
+<div class="body"><p class="cap">Лендинг продукта: 3D-класс с AI-учениками и психологическим ко-пилотом</p><h3>AI-симулятор для тренировки учителей</h3><p class="where">«Виртуальный Педагог» · собственный EdTech-стартап</p>
+<p class="fact">заявка на грант «Старт-1»</p><p class="res">Точность оценки кандидата — 95%. Готовый MVP с пилотной моделью B2G/B2B, поданный на грантовую поддержку и в предпринимательский конкурс.</p><p class="extra">Подан на грант «Старт-1» (Фонд содействия инновациям) и в конкурс «Я в деле». Стадия — MVP + пилот, EdTech B2G/B2B. Проект целиком: продукт, финмодель и защита.</p>
 
-    <div class="case reveal" data-cat="web">
-      <div class="case-id">12</div>
-      <div class="case-top">
-        <div><h3>Конструктор школьного расписания</h3><div class="where">Школа · планирование учебного года</div></div>
-        <div class="badge">579 уроков · 51 конфликт</div>
-      </div>
-      <div class="prs">
-        <div class="col pr"><div class="t">Проблема</div><p>Расписание школы жило в Excel. Импорт вскрыл 12 разных сеток звонков вместо двух-трёх — следы копирования между параллелями. Конфликты учителей находили вручную, часто уже в сентябре.</p></div>
-        <div class="col so"><div class="t">Решение</div><p>React-приложение: импорт из Excel, сетки звонков по сменам (включая 30-минутные уроки у первых классов), назначения «класс + предмет → учитель», перенос урока мышью с подсветкой свободных слотов, автоматический пересчёт конфликтов и совмещений.</p></div>
-        <div class="col re"><div class="t">Результат</div><p>579 уроков под контролем, 51 конфликт виден списком, а не всплывает на первой неделе. Код прошёл 3 раунда внешнего ревью.</p></div>
-      </div>
-      <div class="case-shot"><img src="case-schedule.webp" alt="Живой прототип: 12 сеток звонков, найденных импортом вместо ожидаемых 2–3" loading="lazy" width="1200" height="684"><div class="cap"><span class="live-dot"></span>Живой прототип: 12 сеток звонков, найденных импортом вместо ожидаемых 2–3</div></div>
-      <div class="case-stack"><span class="tag live">React</span><span class="tag">Vite</span><span class="tag">TypeScript</span><span class="tag">Excel-импорт</span><span class="tag">Vercel</span></div>
-      <a class="livelink" href="https://schedule-constructor.vercel.app" target="_blank" rel="noopener">▸ Открыть конструктор</a>
-    </div>
+<details class="more-d"><summary>Что было и что я сделал<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary><h4>Проблема</h4><p>HR не мог быстро и объективно оценивать новых учителей, а тренировать их «на живых учениках» — рискованно.</p><h4>Решение</h4><p>Спроектировал и собрал продукт с нуля: 3D-класс с AI-учениками (провокатор, апатичный, лидер, шут), психологический ко-пилот с паузой и разбором ошибок. Фронт на статике, бэкенд serverless (OpenAI), auth на Firebase, деплой Vercel. Подготовил защиту, финмодель и презентацию.</p><p class="tags">OpenAI, Firebase, Node.js, Vercel, Грант «Старт-1», Финмодель</p></details></div></article>
+<article class="case" data-cat="web"><div class="media shot strip"><img src="case-dashboard.webp" alt="Шапка трекера: деньги, просрочка и готовность активных проектов" loading="lazy" width="1200" height="267"></div>
+<div class="body"><p class="cap">Шапка трекера: деньги, просрочка и готовность активных проектов</p><h3>Дашборд проектов вместо Excel</h3><p class="where">Собственный портфель внедрений</p>
+<p class="fact">47 проектов</p><p class="res">47 проектов в одном месте. Остаток к оплате и просроченные проекты видны сразу при открытии, без ручной сверки.</p>
 
-    <div class="case reveal" data-cat="web crm">
-      <div class="case-id">13</div>
-      <div class="case-top">
-        <div><h3>Веб-приложение для проката авто</h3><div class="where">Автопрокат · ~50 машин, amoCRM</div></div>
-        <div class="badge">5 экранов · демо</div>
-      </div>
-      <div class="prs">
-        <div class="col pr"><div class="t">Проблема</div><p>Автопарк на полсотни машин жил в amoCRM и в голове: заявки, активные аренды, сроки ОСАГО и замены ГРМ. Менеджер держал всё это в памяти и в переписке.</p></div>
-        <div class="col so"><div class="t">Решение</div><p>Next.js-приложение: аренда, автопарк, задачи, лента уведомлений по срокам. Авторизация с ролями (JWT через jose). Ключевое решение — <b>слой адаптеров данных</b>: Mock → Google Sheets → amoCRM. Интерфейс собран и проверен до получения доступов заказчика, переключение источника — замена адаптера, а не переписывание.</p></div>
-        <div class="col re"><div class="t">Результат</div><p>Приложение сдано и работает. Продление аренды и счёт на оплату — из одного окна, просроченный ОСАГО виден сразу.</p></div>
-      </div>
-      <div class="case-shot"><img src="case-avto.webp" alt="Экран «Аренда»: активные аренды и лента уведомлений" loading="lazy" width="1200" height="685"><div class="cap"><span class="live-dot"></span>Экран «Аренда»: активные договоры, освобождение сегодня, срочные уведомления</div></div>
-      <div class="note">Демо намеренно работает на вымышленных данных: реальные ФИО арендаторов и госномера в публичный доступ не выносятся.</div>
-      <div class="case-stack"><span class="tag live">Next.js</span><span class="tag">TypeScript</span><span class="tag">JWT / jose</span><span class="tag">amoCRM API</span><span class="tag">Google Sheets API</span><span class="tag">Prisma</span></div>
-      <a class="livelink" href="https://avto-arenda.vercel.app" target="_blank" rel="noopener">▸ Открыть демо (artem / demo1234)</a>
-    </div>
+<details class="more-d"><summary>Что было и что я сделал<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary><h4>Проблема</h4><p>Портфель внедрений вёлся в Excel: статусы, оплаты и чек-лист сдачи разъезжались между вкладками, просрочка обнаруживалась случайно.</p><h4>Решение</h4><p>Веб-трекер: канбан и таблица одним переключателем, карточка проекта с чек-листом сдачи из 8 пунктов, деньги и просрочки в шапке, импорт из .xlsx и .json.</p><p class="tags">Next.js, TypeScript, Канбан, xlsx-импорт, Vercel</p></details></div></article>
+<article class="case" data-cat="web"><div class="media fig">iCal-синхронизация</div>
+<div class="body"><h3>Единый календарь броней</h3><p class="where">Посуточная аренда · 3 площадки</p>
+<p class="res">Одна картина занятости вместо трёх вкладок. Честно: у площадок без iCal адаптеры пока заглушки — доступа к кабинетам заказчик не дал, и я не стал выдавать каркас за рабочую интеграцию.</p>
 
-    <div class="case reveal" data-cat="bot crm web">
-      <div class="case-id">14</div>
-      <div class="case-top">
-        <div><h3>Автоворонка на n8n для онлайн-школы</h3><div class="where">NeuroCapital · лендинг + автоматизация продаж</div></div>
-        <div class="badge">7 воркфлоу · Vercel</div>
-      </div>
-      <div class="prs">
-        <div class="col pr"><div class="t">Проблема</div><p>Нужна была цельная воронка: лендинг → запись на вебинар → напоминания → дожим → оплата. Всё вручную — лиды теряются на каждом стыке.</p></div>
-        <div class="col so"><div class="t">Решение</div><p>Собрал лендинг с экзит-попапами и лид-формами + 7 сценариев n8n (lead, book, slots, schedule, show-up, purchase, кнопки менеджера). Бэкенд-API на Vercel, CRM-страница, cookie-баннер.</p></div>
-        <div class="col re"><div class="t">Результат</div><p>Полностью автоматический путь клиента от клика до оплаты. Менеджер подключается только там, где нужен человек. Проект в продакшене.</p></div>
-      </div>
-      <div class="case-shot"><img src="case-neurocapital.webp" alt="Живой лендинг проекта: hero, видео-презентация, УТП-блоки" loading="lazy" width="1200" height="769"><div class="cap"><span class="live-dot"></span>Живой лендинг проекта: hero, видео-презентация, УТП-блоки</div></div>
-      <div class="case-stack"><span class="tag live">n8n</span><span class="tag">Vercel</span><span class="tag">Serverless API</span><span class="tag">Landing</span><span class="tag">CRM</span></div>
-    </div>
+<details class="more-d"><summary>Что было и что я сделал<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary><h4>Проблема</h4><p>Квартиры сдаются одновременно на нескольких площадках. Занятость живёт в трёх кабинетах — риск двойной брони и постоянная ручная сверка.</p><h4>Решение</h4><p>Next.js + PostgreSQL: движок синхронизации и адаптеры площадок по iCal. Занятость стягивается со всех источников в один календарь, конфликты подсвечиваются.</p><p class="tags">Next.js, PostgreSQL, iCal, Vercel</p></details></div></article>
+<article class="case" data-cat="bot crm"><div class="media shot"><img src="proof-term.webp" alt="Мои боты покрыты автотестами: пример реального прогона pytest" loading="lazy" width="1100" height="565"></div>
+<div class="body"><p class="cap">Мои боты покрыты автотестами: пример реального прогона pytest</p><h3>Робот обзвона кандидатов на Bitrix24</h3><p class="where">HR-автоматизация · EdTech</p>
+<p class="fact">48 ✓ тестов</p><p class="res">Первичный контакт систематизирован и ускорен. 48 зелёных тестов — основа, к которой можно безопасно подключать телефонию.</p>
 
-    <div class="case reveal" data-cat="ai web">
-      <div class="case-id">15</div>
-      <div class="case-top">
-        <div><h3>AI-симулятор для тренировки учителей</h3><div class="where">«Виртуальный Педагог» · собственный EdTech-стартап</div></div>
-        <div class="badge">грант «Старт-1»</div>
-      </div>
-      <div class="prs">
-        <div class="col pr"><div class="t">Проблема</div><p>HR не мог быстро и объективно оценивать новых учителей, а тренировать их «на живых учениках» — рискованно.</p></div>
-        <div class="col so"><div class="t">Решение</div><p>Спроектировал и собрал продукт с нуля: 3D-класс с AI-учениками (провокатор, апатичный, лидер, шут), психологический ко-пилот с паузой и разбором ошибок. Фронт на статике, бэкенд serverless (OpenAI), auth на Firebase, деплой Vercel. Подготовил защиту, финмодель и презентацию.</p></div>
-        <div class="col re"><div class="t">Результат</div><p>Точность оценки кандидата — 95%. Готовый MVP с пилотной моделью B2G/B2B, поданный на грантовую поддержку и в предпринимательский конкурс.</p></div>
-      </div>
-      <div class="grant"><span class="gi">🏛</span><div class="gt"><b>Подан на грант «Старт-1»</b> (Фонд содействия инновациям) и в конкурс <b>«Я в деле»</b>. <span class="st">Стадия — MVP + пилот, EdTech B2G/B2B. Проект целиком: продукт, финмодель и защита.</span></div></div>
-      <div class="case-shot"><img src="case-simulator.webp" alt="Лендинг продукта: 3D-класс с AI-учениками и психологическим ко-пилотом" loading="lazy" width="1200" height="769"><div class="cap"><span class="live-dot"></span>Лендинг продукта: 3D-класс с AI-учениками и психологическим ко-пилотом</div></div>
-      <div class="case-stack"><span class="tag live">OpenAI</span><span class="tag">Firebase</span><span class="tag">Node.js</span><span class="tag">Vercel</span><span class="tag">Грант «Старт-1»</span><span class="tag">Финмодель</span></div>
-    </div>
+<details class="more-d"><summary>Что было и что я сделал<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary><h4>Проблема</h4><p>Найм упирался в ручной обзвон кандидатов: долго, неравномерно, часть лидов остывала до первого контакта.</p><h4>Решение</h4><p>Разработал полуавтоматического робота: ядро дозвона, REST-клиент к Bitrix24, обработка вебхуков, ведение кандидата по воронке сделок. Код покрыт автотестами (pytest), телефония и распознавание речи вынесены за интерфейс — подключаются без переписывания ядра.</p><p class="tags">Bitrix24 REST, Python, Вебхуки, pytest</p></details></div></article>
+<article class="case" data-cat="bot"><div class="media fig">5 ч → 30 мин</div>
+<div class="body"><h3>Telegram-бот расчёта ЗП</h3><p class="where">EcoFamilySchool / instans.in</p>
+<p class="res">Время бухгалтера — с 5 часов до 30 минут. Ошибки расчёта — на 90% меньше.</p>
 
-    <div class="case reveal" data-cat="web">
-      <div class="case-id">16</div>
-      <div class="case-top">
-        <div><h3>Дашборд проектов вместо Excel</h3><div class="where">Собственный портфель внедрений</div></div>
-        <div class="badge">47 проектов</div>
-      </div>
-      <div class="prs">
-        <div class="col pr"><div class="t">Проблема</div><p>Портфель внедрений вёлся в Excel: статусы, оплаты и чек-лист сдачи разъезжались между вкладками, просрочка обнаруживалась случайно.</p></div>
-        <div class="col so"><div class="t">Решение</div><p>Веб-трекер: канбан и таблица одним переключателем, карточка проекта с чек-листом сдачи из 8 пунктов, деньги и просрочки в шапке, импорт из .xlsx и .json.</p></div>
-        <div class="col re"><div class="t">Результат</div><p>47 проектов в одном месте. Остаток к оплате и просроченные проекты видны сразу при открытии, без ручной сверки.</p></div>
-      </div>
-      <div class="case-shot"><img src="case-dashboard.webp" alt="Шапка трекера: деньги, просрочка и готовность активных проектов" loading="lazy" width="1200" height="267"><div class="cap"><span class="live-dot"></span>Шапка трекера: деньги, просрочка и готовность активных проектов</div></div>
-      <div class="case-stack"><span class="tag live">Next.js</span><span class="tag">TypeScript</span><span class="tag">Канбан</span><span class="tag">xlsx-импорт</span><span class="tag">Vercel</span></div>
-    </div>
+<details class="more-d"><summary>Что было и что я сделал<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary><h4>Проблема</h4><p>Расчёт и выплата ЗП занимали у бухгалтера ~5 часов и сопровождались ошибками в ручных расчётах.</p><h4>Решение</h4><p>Разработал Telegram-бота расчёта ЗП под структуру компании: тянет данные, считает по правилам, формирует ведомость.</p><p class="tags">Telegram Bot API, Python, Google Sheets</p></details></div></article>
+<article class="case" data-cat="crm"><div class="media fig">1,9 млн ₽</div>
+<div class="body"><h3>Возврат дебиторки и финконтроль</h3><p class="where">instans.in · страхование</p>
+<p class="res">Вернул 1,9 млн ₽ из 2 млн. Ручной труд по отчётности упал на 65%, ошибки в выгрузках ушли.</p>
 
-    <div class="case reveal" data-cat="web">
-      <div class="case-id">17</div>
-      <div class="case-top">
-        <div><h3>Единый календарь броней</h3><div class="where">Посуточная аренда · 3 площадки</div></div>
-        <div class="badge">iCal-синхронизация</div>
-      </div>
-      <div class="prs">
-        <div class="col pr"><div class="t">Проблема</div><p>Квартиры сдаются одновременно на нескольких площадках. Занятость живёт в трёх кабинетах — риск двойной брони и постоянная ручная сверка.</p></div>
-        <div class="col so"><div class="t">Решение</div><p>Next.js + PostgreSQL: движок синхронизации и адаптеры площадок по iCal. Занятость стягивается со всех источников в один календарь, конфликты подсвечиваются.</p></div>
-        <div class="col re"><div class="t">Результат</div><p>Одна картина занятости вместо трёх вкладок. Честно: у площадок без iCal адаптеры пока заглушки — доступа к кабинетам заказчик не дал, и я не стал выдавать каркас за рабочую интеграцию.</p></div>
-      </div>
-      <div class="case-stack"><span class="tag live">Next.js</span><span class="tag">PostgreSQL</span><span class="tag">iCal</span><span class="tag">Vercel</span></div>
-    </div>
+<details class="more-d"><summary>Что было и что я сделал<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary><h4>Проблема</h4><p>Зависла дебиторская задолженность ~2 млн ₽ без системного контроля возврата. Отчётность собиралась вручную.</p><h4>Решение</h4><p>Внедрил внутренний финконтроль и процесс работы с должниками. Параллельно связал amoCRM ↔ Google Sheets — отчётность стала автоматической.</p><p class="tags">Финконтроль, amoCRM, Google Sheets API, Node.js</p></details></div></article>
+<article class="case" data-cat="web"><div class="media fig">восстановлен за день</div>
+<div class="body"><h3>Расследование взлома прод-сервера</h3><p class="where">Собственная инфраструктура · инцидент</p>
+<p class="res">Сервисы вернулись в строй, дыра закрыта. С тех пор порт базы наружу не смотрит ни в одном моём деплое — это отдельный пункт чек-листа.</p><p class="extra">Инцидент чужой по происхождению, но разбор и восстановление — мои. Показываю его специально: важнее не «у меня никогда не падает», а что я делаю, когда упало.</p>
 
-    <div class="case reveal" data-cat="bot crm">
-      <div class="case-id">18</div>
-      <div class="case-top">
-        <div><h3>Робот обзвона кандидатов на Bitrix24</h3><div class="where">HR-автоматизация · EdTech</div></div>
-        <div class="badge">48 ✓ тестов</div>
-      </div>
-      <div class="prs">
-        <div class="col pr"><div class="t">Проблема</div><p>Найм упирался в ручной обзвон кандидатов: долго, неравномерно, часть лидов остывала до первого контакта.</p></div>
-        <div class="col so"><div class="t">Решение</div><p>Разработал полуавтоматического робота: ядро дозвона, REST-клиент к Bitrix24, обработка вебхуков, ведение кандидата по воронке сделок. Код покрыт автотестами (pytest), телефония и распознавание речи вынесены за интерфейс — подключаются без переписывания ядра.</p></div>
-        <div class="col re"><div class="t">Результат</div><p>Первичный контакт систематизирован и ускорен. 48 зелёных тестов — основа, к которой можно безопасно подключать телефонию.</p></div>
-      </div>
-      <div class="case-shot"><img src="proof-term.webp" alt="Мои боты покрыты автотестами: пример реального прогона pytest" loading="lazy" width="1100" height="565"><div class="cap"><span class="live-dot"></span>Мои боты покрыты автотестами: пример реального прогона pytest</div></div>
-      <div class="case-stack"><span class="tag">Bitrix24 REST</span><span class="tag">Python</span><span class="tag">Вебхуки</span><span class="tag">pytest</span></div>
-    </div>
+<details class="more-d"><summary>Что было и что я сделал<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary><h4>Проблема</h4><p>Внезапно лёг сервер с клиентскими сервисами: бот перестал отвечать, сервисы не поднимались. Причина не была очевидна — выглядело как обычный сбой.</p><h4>Решение</h4><p>Разобрал инцидент по логам и процессам: майнер Monero приехал через docker-compose, который выставил PostgreSQL портом наружу с дефолтным паролем. Злоумышленник завёл в базе своих суперпользователей и заблокировал штатного — отсюда и падение бота. Вычистил заражение, закрыл порты, восстановил доступы и поднял сервисы обратно.</p><p class="tags">Ubuntu, Docker, PostgreSQL, iptables, systemd, nginx</p></details></div></article>
+</div></div></section>
 
-    <div class="case reveal" data-cat="bot">
-      <div class="case-id">19</div>
-      <div class="case-top">
-        <div><h3>Telegram-бот расчёта ЗП</h3><div class="where">EcoFamilySchool / instans.in</div></div>
-        <div class="badge">5 ч → 30 мин</div>
-      </div>
-      <div class="prs">
-        <div class="col pr"><div class="t">Проблема</div><p>Расчёт и выплата ЗП занимали у бухгалтера ~5 часов и сопровождались ошибками в ручных расчётах.</p></div>
-        <div class="col so"><div class="t">Решение</div><p>Разработал Telegram-бота расчёта ЗП под структуру компании: тянет данные, считает по правилам, формирует ведомость.</p></div>
-        <div class="col re"><div class="t">Результат</div><p>Время бухгалтера — с 5 часов до 30 минут. Ошибки расчёта — на 90% меньше.</p></div>
-      </div>
-      <div class="case-stack"><span class="tag">Telegram Bot API</span><span class="tag">Python</span><span class="tag">Google Sheets</span></div>
-    </div>
+<section id="visual"><div class="wrap"><div class="head rise"><h2>Интерфейсы и визуальная часть</h2><p>Собственные проекты, где важны картинка, анимация и удобство. С рисунком и кодом помогают нейросети, за результат отвечаю я.</p></div>
+<div class="vis"><figure class=""><img src="vis-synth.webp" alt="Экран: Тренажёр синтезатора «Нотка»" loading="lazy" width="900" height="562"><figcaption><b>Тренажёр синтезатора «Нотка»</b>Слушает инструмент через микрофон, подсвечивает нужную клавишу и отмечает ошибки.</figcaption></figure><figure class="r2"><img src="vis-screws.webp" alt="Экран: Игра «Гаражный разбор»" loading="lazy" width="900" height="562"><figcaption><b>Игра «Гаражный разбор»</b>Головоломка для браузера: уровни, подсказки, анимация и звук.</figcaption></figure><div class="swap"><figure class="r2"><img src="vis-shop.webp" alt="Экран: Игра «Ночной магазинчик»" loading="lazy" width="900" height="562"><figcaption><b>Игра «Ночной магазинчик»</b>Сортировка товаров на время. Работает на телефоне и компьютере.</figcaption></figure><figure class=""><img src="vis-rush.webp" alt="Экран: Игра «Час пик»" loading="lazy" width="900" height="562"><figcaption><b>Игра «Час пик»</b>Рассадка пассажиров по автобусам: обучение, монеты и подарок дня.</figcaption></figure></div></div></div></section>
 
-    <div class="case reveal" data-cat="crm">
-      <div class="case-id">20</div>
-      <div class="case-top">
-        <div><h3>Возврат дебиторки и финконтроль</h3><div class="where">instans.in · страхование</div></div>
-        <div class="badge">1,9 млн ₽</div>
-      </div>
-      <div class="prs">
-        <div class="col pr"><div class="t">Проблема</div><p>Зависла дебиторская задолженность ~2 млн ₽ без системного контроля возврата. Отчётность собиралась вручную.</p></div>
-        <div class="col so"><div class="t">Решение</div><p>Внедрил внутренний финконтроль и процесс работы с должниками. Параллельно связал amoCRM ↔ Google Sheets — отчётность стала автоматической.</p></div>
-        <div class="col re"><div class="t">Результат</div><p>Вернул 1,9 млн ₽ из 2 млн. Ручной труд по отчётности упал на 65%, ошибки в выгрузках ушли.</p></div>
-      </div>
-      <div class="case-stack"><span class="tag">Финконтроль</span><span class="tag">amoCRM</span><span class="tag">Google Sheets API</span><span class="tag">Node.js</span></div>
-    </div>
+<section id="about"><div class="wrap"><div class="head rise"><h2>Не просто веду операционку, я её автоматизирую</h2></div>
+<div class="about"><div><p class="lead">Диплом «Компьютерные технологии и ПО» — не строчка, а рабочий инструмент. Там, где другие нанимают подрядчиков, я собираю бота, связку или ИИ-агента — и задача закрывается сама.</p><p>Начинал с операционки: онлайн-школа, страхование, юридические и ресторанные проекты. Задача везде одна — <b>снять с руководителя рутину</b>. Со временем перестал искать подрядчиков и стал писать решения сам.</p><p>Сегодня это полный цикл: пишу код (Python, FastAPI, TypeScript, React, Next.js), проектирую воркфлоу в n8n, поднимаю сервисы на своих серверах под systemd и nginx, работаю с базами на миллионы строк и подключаю LLM там, где правилами не обойтись.</p><p>Разговариваю с бизнесом на языке денег и часов, а с системой — на языке API и логов. <b>Перевод между этими двумя языками — и есть моя работа.</b></p></div><div class="vals"><div><h3>Результат в цифрах</h3><p>Каждое действие меряю в сэкономленных часах, рублях и сниженных ошибках. Нельзя посчитать — работа не закончена.</p></div><div><h3>Проверяю замером, а не верой</h3><p>Прежде чем сказать «работает», запускаю и смотрю на вывод. Несколько решений родились ровно потому, что замер опроверг красивую гипотезу.</p></div><div><h3>Системы вместо ручного труда</h3><p>Любую повторяющуюся задачу можно автоматизировать. Ищу корень рутины, а не борюсь с симптомами.</p></div><div><h3>Довожу до прода</h3><p>Прототип, который «в принципе работает», — не результат. Результат — запущенный сервис, который переживает меня в отпуске.</p></div></div></div></div></section>
 
-    <div class="case reveal" data-cat="web">
-      <div class="case-id">21</div>
-      <div class="case-top">
-        <div><h3>Расследование взлома прод-сервера</h3><div class="where">Собственная инфраструктура · инцидент</div></div>
-        <div class="badge">восстановлен за день</div>
-      </div>
-      <div class="prs">
-        <div class="col pr"><div class="t">Проблема</div><p>Внезапно лёг сервер с клиентскими сервисами: бот перестал отвечать, сервисы не поднимались. Причина не была очевидна — выглядело как обычный сбой.</p></div>
-        <div class="col so"><div class="t">Решение</div><p>Разобрал инцидент по логам и процессам: майнер Monero приехал через docker-compose, который выставил PostgreSQL портом наружу с дефолтным паролем. Злоумышленник завёл в базе своих суперпользователей и заблокировал штатного — отсюда и падение бота. Вычистил заражение, закрыл порты, восстановил доступы и поднял сервисы обратно.</p></div>
-        <div class="col re"><div class="t">Результат</div><p>Сервисы вернулись в строй, дыра закрыта. С тех пор порт базы наружу не смотрит ни в одном моём деплое — это отдельный пункт чек-листа.</p></div>
-      </div>
-      <div class="note">Инцидент чужой по происхождению, но разбор и восстановление — мои. Показываю его специально: важнее не «у меня никогда не падает», а что я делаю, когда упало.</div>
-      <div class="case-stack"><span class="tag">Ubuntu</span><span class="tag">Docker</span><span class="tag">PostgreSQL</span><span class="tag">iptables</span><span class="tag">systemd</span><span class="tag">nginx</span></div>
-    </div>
+<section id="process"><div class="wrap"><div class="head rise"><h2>От задачи до результата за 4 шага</h2></div>
+<ol class="steps"><li><h3>Созвон и замер</h3><p>Разбираю процесс и меряю его по факту: где именно уходят часы и деньги. Часто цифра расходится с ожиданиями.</p></li><li><h3>Расчёт эффекта</h3><p>Показываю, что и как автоматизирую и сколько это сэкономит — до старта работ, а не после.</p></li><li><h3>Внедрение</h3><p>Пишу код, поднимаю сервис, покрываю тестами, прогоняю через внешнее ревью и правлю найденное.</p></li><li><h3>Прод и передача</h3><p>Запускаю, отдаю с документацией и доступами. Задача закрыта — можно про неё забыть.</p></li></ol></div></section>
 
-  </div>
-</section>
+<section id="more"><div class="wrap"><div class="head rise"><h2>Ещё из портфолио</h2><p>Небольшие боты, связки и виджеты, которые работают или доведены до рабочего состояния.</p></div>
+<div class="small"><div><h3>Сайт и мессенджеры → amoCRM</h3><p>Формы, Telegram и MAX создают сделку с рекламными метками.</p></div><div><h3>Раздача заявок по графику смен</h3><p>График берётся из Google Таблицы. Новую заявку получает тот, у кого меньше открытых.</p></div><div><h3>Загрузка базы для обзвона</h3><p>Файл Excel превращается в контакты и сделки Битрикс24, повторы отсекаются, база делится между звонящими.</p></div><div><h3>График контрольных работ</h3><p>Собирает контрольные из двух источников и показывает, где они расходятся.</p></div><div><h3>Сторож оплаты WhatsApp</h3><p>Пишет в Telegram, если сообщения клиентам не ушли из-за ошибки оплаты.</p></div><div><h3>amoCRM «под ключ» × 5</h3><p>Воронки, поля, права и роботы для 5 компаний — через API, а не руками в интерфейсе.</p></div><div><h3>Разбор Zoom-встреч</h3><p>Веб-сервис: запись → транскрипт → оценка по рубрике → PDF. Работает на прод-сервере.</p></div><div><h3>Бот замеров «Маркиза»</h3><p>MAX-мессенджер × amoCRM: карточки замеров дизайнерам с кнопками решения.</p></div><div><h3>Напоминания родителям</h3><p>n8n: Google Sheets → Wazzup → WhatsApp / Telegram / MAX по расписанию занятий.</p></div><div><h3>Копилка сообщений Wazzup</h3><p>Приёмник вебхуков на сервере: собирает переписку для последующей аналитики.</p></div><div><h3>Каналы общения в Bitrix24</h3><p>Форвардер вебхуков: пишет в карточку последний канал и аккаунт связи с клиентом.</p></div><div><h3>Sheets ↔ amoCRM sync</h3><p>Node.js на VPS под PM2: по вебхуку из amoCRM обновляет справочники в Google Sheets.</p></div><div><h3>Монитор вакансий hh.ru</h3><p>RSS-ленты hh → Telegram: новые подходящие вакансии без риска бана аккаунта.</p></div><div><h3>Виджеты amoCRM</h3><p>Анкета кандидата, учёт аренды с OAuth и автообновлением токенов, трекер финансов.</p></div><div><h3>Конвертер УПД / Инвойс<i>готово</i></h3><p>Загрузил бланк — скачал готовую таблицу. Логика сверена 1-в-1 на эталонных документах.</p></div><div><h3>Корпоративный GPT<i>прототип</i></h3><p>Чат с папками и «правилами общения» (системные промпты), учёт расхода по токенам.</p></div><div><h3>Генератор тренажёров<i>прототип</i></h3><p>Форма → LLM → интерактивный тренажёр на страницу школьного сайта.</p></div><div><h3>ИИ-монтаж видео<i>прототип</i></h3><p>whisper → LLM → монтажный лист → FFmpeg: нарезка, субтитры, подложка под речь.</p></div></div></div></section>
 
-<!-- VISUAL -->
-<section id="visual">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="sec-kicker">// интерфейсы</div>
-      <h2>Интерфейсы и <span class="em">визуальная часть</span></h2>
-      <p>Собственные проекты, где важны картинка, анимация и удобство. С рисунком и кодом помогают нейросети, за результат отвечаю я.</p>
-    </div>
-    <div class="vgrid">
-      <figure class="vcard reveal"><img src="vis-synth.webp" alt="Экран: Тренажёр синтезатора «Нотка»" loading="lazy" width="900" height="562"><figcaption><b>Тренажёр синтезатора «Нотка»</b>Слушает инструмент через микрофон, подсвечивает нужную клавишу и отмечает ошибки.</figcaption></figure>
-      <figure class="vcard reveal"><img src="vis-screws.webp" alt="Экран: Игра «Гаражный разбор»" loading="lazy" width="900" height="562"><figcaption><b>Игра «Гаражный разбор»</b>Головоломка для браузера: уровни, подсказки, анимация и звук.</figcaption></figure>
-      <figure class="vcard reveal"><img src="vis-shop.webp" alt="Экран: Игра «Ночной магазинчик»" loading="lazy" width="900" height="562"><figcaption><b>Игра «Ночной магазинчик»</b>Сортировка товаров на время. Работает на телефоне и компьютере.</figcaption></figure>
-      <figure class="vcard reveal"><img src="vis-rush.webp" alt="Экран: Игра «Час пик»" loading="lazy" width="900" height="562"><figcaption><b>Игра «Час пик»</b>Рассадка пассажиров по автобусам: обучение, монеты и подарок дня.</figcaption></figure>
-    </div>
-  </div>
-</section>
+<section id="tech"><div class="wrap"><div class="head rise"><h2>Что под капотом</h2><p>Разные проекты, один скелет. Меняются источники и способ доставки, принцип остаётся.</p></div>
+<div class="pipe"><div><h3>Источник<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></h3><ul><li>amoCRM · Bitrix24</li><li>Zoom · LiveDigital</li><li>Google Sheets</li><li>Wazzup · hh.ru</li><li>Excel заказчика</li></ul></div><div><h3>Приём<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></h3><ul><li>вебхуки</li><li>REST API + OAuth</li><li>iCal-ленты</li><li>SSH-туннель к БД</li><li>парсинг файлов</li></ul></div><div><h3>Обработка<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></h3><ul><li>Python · Node.js</li><li>правила и расчёты</li><li>LLM + STT</li><li>воркфлоу n8n</li><li>очереди и повторы</li></ul></div><div><h3>Хранение<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></h3><ul><li>PostgreSQL</li><li>поля и сделки CRM</li><li>Google Sheets</li><li>файлы отчётов</li><li>логи прогонов</li></ul></div><div><h3>Доставка</h3><ul><li>Telegram · MAX</li><li>WhatsApp</li><li>веб-интерфейс</li><li>PDF-отчёт</li><li>карточка сделки</li></ul></div></div><div class="facts"><div><h3>Инфраструктура</h3><p>Свои серверы на <b>Ubuntu</b>: деплой по одному паттерну — <b>/opt/&lt;проект&gt; + systemd-юнит + nginx + TLS</b> от certbot. Плюс Docker, PM2 и Vercel там, где сервер избыточен.</p></div><div><h3>Данные</h3><p><b>PostgreSQL</b> и SQL, выгрузки из CRM, iCal-ленты, Google Sheets API. Держу постоянный SSH-туннель к аналитической базе на <b>~3 млн строк</b> — служба под systemd, а не ручной запуск.</p></div><div><h3>LLM-контур</h3><p>Транскрибация → разбор по рубрике → готовый отчёт. У каждого сервиса есть <b>демо-режим без ключа</b>: показать работу можно, не тратя деньги на прогон.</p></div><div><h3>Качество</h3><p><b>pytest</b> на ядре ботов, внешнее ревью кода вторым ИИ перед сдачей, проверка запуском. Формулировка «должно работать» результатом не считается.</p></div></div></div></section>
 
-<!-- ABOUT -->
-<section class="about" id="about">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="sec-kicker">// обо мне</div>
-      <h2>Не просто веду операционку — <span class="em">я её автоматизирую</span></h2>
-    </div>
-    <div class="about-grid">
-      <div>
-        <p class="about-lead reveal">Диплом «Компьютерные технологии и ПО» — <span class="hl">не строчка, а рабочий инструмент.</span> Там, где другие нанимают подрядчиков, я собираю бота, связку или ИИ-агента — и задача закрывается сама.</p>
-        <div class="about-body reveal d1" style="margin-top:24px">
-          <p>Начинал с операционки: онлайн-школа, страхование, юридические и ресторанные проекты. Задача везде одна — <b>снять с руководителя рутину</b>. Со временем перестал искать подрядчиков и стал писать решения сам.</p>
-          <p>Сегодня это полный цикл: пишу код (Python, FastAPI, TypeScript, React, Next.js), проектирую воркфлоу в n8n, поднимаю сервисы на своих серверах под systemd и nginx, работаю с базами на миллионы строк и подключаю LLM там, где правилами не обойтись.</p>
-          <p>Разговариваю с бизнесом на языке денег и часов, а с системой — на языке API и логов. <b>Перевод между этими двумя языками — и есть моя работа.</b></p>
-        </div>
-      </div>
-      <div class="values">
-        <div class="value reveal"><div class="vn">01</div><div><div class="vt">Результат в цифрах</div><div class="vd">Каждое действие меряю в сэкономленных часах, рублях и сниженных ошибках. Нельзя посчитать — работа не закончена.</div></div></div>
-        <div class="value reveal d1"><div class="vn">02</div><div><div class="vt">Проверяю замером, а не верой</div><div class="vd">Прежде чем сказать «работает», запускаю и смотрю на вывод. Несколько решений родились ровно потому, что замер опроверг красивую гипотезу.</div></div></div>
-        <div class="value reveal d2"><div class="vn">03</div><div><div class="vt">Системы вместо ручного труда</div><div class="vd">Любую повторяющуюся задачу можно автоматизировать. Ищу корень рутины, а не борюсь с симптомами.</div></div></div>
-        <div class="value reveal d3"><div class="vn">04</div><div><div class="vt">Довожу до прода</div><div class="vd">Прототип, который «в принципе работает», — не результат. Результат — запущенный сервис, который переживает меня в отпуске.</div></div></div>
-      </div>
-    </div>
-  </div>
-</section>
+<section id="stack"><div class="wrap"><div class="head rise"><h2>Чем решаю задачи</h2></div><div class="skills"><div><h3>Автоматизация / AI</h3><p>n8n, ИИ-агенты, LLM / OpenAI, STT / Whisper, Telegram Bot API, MAX Bot API, промпт-инжиниринг</p></div><div><h3>CRM</h3><p>amoCRM API v4, Kommo, Altegio, Calltouch, виджеты amoCRM, Bitrix24 REST, вебхуки, Wazzup, Digital Pipeline</p></div><div><h3>Разработка</h3><p>Python, FastAPI, JavaScript / TS, React, Next.js, Node.js, pytest</p></div><div><h3>Данные и интеграции</h3><p>PostgreSQL, SQL, REST API, OAuth, Google Sheets API, Zoom API, iCal, Supabase, Firebase, «Мой склад»</p></div><div><h3>Инфраструктура</h3><p>Ubuntu / VPS, systemd, nginx, certbot / TLS, Docker, PM2, Vercel</p></div><div><h3>Операции</h3><p>финконтроль, найм / онбординг, регламенты, Sipuni, Mango Office, iiko</p></div></div></div></section>
 
-<!-- PROCESS -->
-<section id="process">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="sec-kicker">// как я работаю</div>
-      <h2>От задачи до результата — <span class="em">за 4 шага</span></h2>
-      <p>Прихожу с решением, а не с проблемой. Прозрачно на каждом этапе, результат считаю в часах и рублях.</p>
-    </div>
-    <div class="process-grid">
-      <div class="pstep reveal"><span class="conn">→</span><div class="pt">Созвон и замер</div><div class="pd">Разбираю процесс и меряю его по факту: где именно уходят часы и деньги. Часто цифра расходится с ожиданиями.</div></div>
-      <div class="pstep reveal d1"><span class="conn">→</span><div class="pt">Расчёт эффекта</div><div class="pd">Показываю, что и как автоматизирую и сколько это сэкономит — до старта работ, а не после.</div></div>
-      <div class="pstep reveal d2"><span class="conn">→</span><div class="pt">Внедрение</div><div class="pd">Пишу код, поднимаю сервис, покрываю тестами, прогоняю через внешнее ревью и правлю найденное.</div></div>
-      <div class="pstep reveal d3"><div class="pt">Прод и передача</div><div class="pd">Запускаю, отдаю с документацией и доступами. Задача закрыта — можно про неё забыть.</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- MORE PROJECTS -->
-<section class="more" id="more">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="sec-kicker">// ещё из портфолио</div>
-      <h2>А также <span class="em">45+ проектов</span> в проде и разработке</h2>
-      <p>Небольшие боты, связки и виджеты, которые работают или доведены до рабочего состояния.</p>
-    </div>
-    <div class="pgrid">
-      <div class="pcard reveal"><div class="ph"><div class="pt">Сайт и мессенджеры → amoCRM</div><span class="ps prod">prod</span></div><div class="pd">Формы, Telegram и MAX создают сделку с рекламными метками.</div></div>
-      <div class="pcard reveal"><div class="ph"><div class="pt">Раздача заявок по графику смен</div><span class="ps prod">prod</span></div><div class="pd">График берётся из Google Таблицы. Новую заявку получает тот, у кого меньше открытых.</div></div>
-      <div class="pcard reveal"><div class="ph"><div class="pt">Загрузка базы для обзвона</div><span class="ps prod">prod</span></div><div class="pd">Файл Excel превращается в контакты и сделки Битрикс24, повторы отсекаются, база делится между звонящими.</div></div>
-      <div class="pcard reveal"><div class="ph"><div class="pt">График контрольных работ</div><span class="ps prod">prod</span></div><div class="pd">Собирает контрольные из двух источников и показывает, где они расходятся.</div></div>
-      <div class="pcard reveal"><div class="ph"><div class="pt">Сторож оплаты WhatsApp</div><span class="ps prod">prod</span></div><div class="pd">Пишет в Telegram, если сообщения клиентам не ушли из-за ошибки оплаты.</div></div>
-      <div class="pcard reveal"><div class="ph"><div class="pt">amoCRM «под ключ» × 5</div><span class="ps prod">prod</span></div><div class="pd">Воронки, поля, права и роботы для 5 компаний — через API, а не руками в интерфейсе.</div></div>
-      <div class="pcard reveal d1"><div class="ph"><div class="pt">Разбор Zoom-встреч</div><span class="ps prod">prod</span></div><div class="pd">Веб-сервис: запись → транскрипт → оценка по рубрике → PDF. Работает на прод-сервере.</div></div>
-      <div class="pcard reveal d2"><div class="ph"><div class="pt">Бот замеров «Маркиза»</div><span class="ps prod">prod</span></div><div class="pd">MAX-мессенджер × amoCRM: карточки замеров дизайнерам с кнопками решения.</div></div>
-      <div class="pcard reveal"><div class="ph"><div class="pt">Напоминания родителям</div><span class="ps prod">prod</span></div><div class="pd">n8n: Google Sheets → Wazzup → WhatsApp / Telegram / MAX по расписанию занятий.</div></div>
-      <div class="pcard reveal d1"><div class="ph"><div class="pt">Копилка сообщений Wazzup</div><span class="ps prod">prod</span></div><div class="pd">Приёмник вебхуков на сервере: собирает переписку для последующей аналитики.</div></div>
-      <div class="pcard reveal d2"><div class="ph"><div class="pt">Каналы общения в Bitrix24</div><span class="ps prod">prod</span></div><div class="pd">Форвардер вебхуков: пишет в карточку последний канал и аккаунт связи с клиентом.</div></div>
-      <div class="pcard reveal"><div class="ph"><div class="pt">Sheets ↔ amoCRM sync</div><span class="ps prod">prod</span></div><div class="pd">Node.js на VPS под PM2: по вебхуку из amoCRM обновляет справочники в Google Sheets.</div></div>
-      <div class="pcard reveal d2"><div class="ph"><div class="pt">Монитор вакансий hh.ru</div><span class="ps prod">prod</span></div><div class="pd">RSS-ленты hh → Telegram: новые подходящие вакансии без риска бана аккаунта.</div></div>
-      <div class="pcard reveal d2"><div class="ph"><div class="pt">Виджеты amoCRM</div><span class="ps prod">prod</span></div><div class="pd">Анкета кандидата, учёт аренды с OAuth и автообновлением токенов, трекер финансов.</div></div>
-      <div class="pcard reveal"><div class="ph"><div class="pt">Конвертер УПД / Инвойс</div><span class="ps">done</span></div><div class="pd">Загрузил бланк — скачал готовую таблицу. Логика сверена 1-в-1 на эталонных документах.</div></div>
-      <div class="pcard reveal d1"><div class="ph"><div class="pt">Корпоративный GPT</div><span class="ps">MVP</span></div><div class="pd">Чат с папками и «правилами общения» (системные промпты), учёт расхода по токенам.</div></div>
-      <div class="pcard reveal d2"><div class="ph"><div class="pt">Генератор тренажёров</div><span class="ps">MVP</span></div><div class="pd">Форма → LLM → интерактивный тренажёр на страницу школьного сайта.</div></div>
-      <div class="pcard reveal"><div class="ph"><div class="pt">ИИ-монтаж видео</div><span class="ps">MVP</span></div><div class="pd">whisper → LLM → монтажный лист → FFmpeg: нарезка, субтитры, подложка под речь.</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- STACK -->
-<section id="tech">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="sec-kicker">// инженерная часть</div>
-      <h2>Что <span class="em">под капотом</span></h2>
-      <p>Разные проекты, один скелет. Меняются источники и способ доставки — принцип остаётся.</p>
-    </div>
-    <div class="arch reveal">
-      <svg viewBox="0 0 980 250" role="img" aria-label="Схема потока: источники данных, приём, обработка, хранение, доставка">
-  <defs>
-    <marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
-      <path d="M0,0 L7,3.2 L0,6.4 Z" fill="#2FD0A8" opacity=".75"/>
-    </marker>
-  </defs>
-  <g font-family="'JetBrains Mono',monospace">
-    <text x="8" y="16" font-size="11" fill="#5c6d6e">// один и тот же поток за каждым моим сервисом</text>
-  </g>
-  <g>
-    <!-- 1 -->
-    <rect x="8" y="34" width="176" height="176" rx="12" fill="#141d29" stroke="rgba(255,255,255,.12)"/>
-    <text x="24" y="60" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#2FD0A8">01 · ИСТОЧНИК</text>
-    <text x="24" y="90" font-family="Inter,sans-serif" font-size="13" fill="#e9f1ef">amoCRM · Bitrix24</text>
-    <text x="24" y="114" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">Zoom · LiveDigital</text>
-    <text x="24" y="138" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">Google Sheets</text>
-    <text x="24" y="162" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">Wazzup · hh.ru</text>
-    <text x="24" y="186" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">Excel заказчика</text>
-    <!-- 2 -->
-    <rect x="208" y="34" width="176" height="176" rx="12" fill="#141d29" stroke="rgba(255,255,255,.12)"/>
-    <text x="224" y="60" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#2FD0A8">02 · ПРИЁМ</text>
-    <text x="224" y="90" font-family="Inter,sans-serif" font-size="13" fill="#e9f1ef">вебхуки</text>
-    <text x="224" y="114" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">REST API + OAuth</text>
-    <text x="224" y="138" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">iCal-ленты</text>
-    <text x="224" y="162" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">SSH-туннель к БД</text>
-    <text x="224" y="186" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">парсинг файлов</text>
-    <!-- 3 -->
-    <rect x="408" y="34" width="176" height="176" rx="12" fill="#141d29" stroke="rgba(47,208,168,.32)"/>
-    <text x="424" y="60" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#2FD0A8">03 · ОБРАБОТКА</text>
-    <text x="424" y="90" font-family="Inter,sans-serif" font-size="13" fill="#e9f1ef">Python · Node.js</text>
-    <text x="424" y="114" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">правила и расчёты</text>
-    <text x="424" y="138" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">LLM + STT</text>
-    <text x="424" y="162" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">воркфлоу n8n</text>
-    <text x="424" y="186" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">очереди и повторы</text>
-    <!-- 4 -->
-    <rect x="608" y="34" width="176" height="176" rx="12" fill="#141d29" stroke="rgba(255,255,255,.12)"/>
-    <text x="624" y="60" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#2FD0A8">04 · ХРАНЕНИЕ</text>
-    <text x="624" y="90" font-family="Inter,sans-serif" font-size="13" fill="#e9f1ef">PostgreSQL</text>
-    <text x="624" y="114" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">поля и сделки CRM</text>
-    <text x="624" y="138" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">Google Sheets</text>
-    <text x="624" y="162" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">файлы отчётов</text>
-    <text x="624" y="186" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">логи прогонов</text>
-    <!-- 5 -->
-    <rect x="808" y="34" width="164" height="176" rx="12" fill="#141d29" stroke="rgba(255,255,255,.12)"/>
-    <text x="824" y="60" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#2FD0A8">05 · ДОСТАВКА</text>
-    <text x="824" y="90" font-family="Inter,sans-serif" font-size="13" fill="#e9f1ef">Telegram · MAX</text>
-    <text x="824" y="114" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">WhatsApp</text>
-    <text x="824" y="138" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">веб-интерфейс</text>
-    <text x="824" y="162" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">PDF-отчёт</text>
-    <text x="824" y="186" font-family="Inter,sans-serif" font-size="13" fill="#8ea0a0">карточка сделки</text>
-    <!-- arrows -->
-    <line x1="188" y1="122" x2="203" y2="122" stroke="#2FD0A8" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
-    <line x1="388" y1="122" x2="403" y2="122" stroke="#2FD0A8" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
-    <line x1="588" y1="122" x2="603" y2="122" stroke="#2FD0A8" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
-    <line x1="788" y1="122" x2="803" y2="122" stroke="#2FD0A8" stroke-width="1.6" opacity=".75" marker-end="url(#ah)"/>
-  </g>
-</svg>
-      <div class="archcap">источник → приём → обработка → хранение → доставка</div>
-    </div>
-    <div class="techgrid">
-      <div class="tcard reveal"><div class="th">инфраструктура</div><div class="tb">Свои серверы на <b>Ubuntu</b>: деплой по одному паттерну — <b>/opt/&lt;проект&gt; + systemd-юнит + nginx + TLS</b> от certbot. Плюс Docker, PM2 и Vercel там, где сервер избыточен.</div></div>
-      <div class="tcard reveal d1"><div class="th">данные</div><div class="tb"><b>PostgreSQL</b> и SQL, выгрузки из CRM, iCal-ленты, Google Sheets API. Держу постоянный SSH-туннель к аналитической базе на <b>~3 млн строк</b> — служба под systemd, а не ручной запуск.</div></div>
-      <div class="tcard reveal d2"><div class="th">LLM-контур</div><div class="tb">Транскрибация → разбор по рубрике → готовый отчёт. У каждого сервиса есть <b>демо-режим без ключа</b>: показать работу можно, не тратя деньги на прогон.</div></div>
-      <div class="tcard reveal d3"><div class="th">качество</div><div class="tb"><b>pytest</b> на ядре ботов, внешнее ревью кода вторым ИИ перед сдачей, проверка запуском. Формулировка «должно работать» результатом не считается.</div></div>
-    </div>
-  </div>
-</section>
-
-<section id="stack">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="sec-kicker">// стек и навыки</div>
-      <h2>Чем <span class="em">решаю задачи</span></h2>
-    </div>
-    <div class="stackgrid">
-      <div class="scol reveal"><div class="h">Автоматизация / AI</div><span class="tag">n8n</span><span class="tag">ИИ-агенты</span><span class="tag">LLM / OpenAI</span><span class="tag">STT / Whisper</span><span class="tag">Telegram Bot API</span><span class="tag">MAX Bot API</span><span class="tag">промпт-инжиниринг</span></div>
-      <div class="scol reveal d1"><div class="h">CRM</div><span class="tag">amoCRM API v4</span><span class="tag">Kommo</span><span class="tag">Altegio</span><span class="tag">Calltouch</span><span class="tag">виджеты amoCRM</span><span class="tag">Bitrix24 REST</span><span class="tag">вебхуки</span><span class="tag">Wazzup</span><span class="tag">Digital Pipeline</span></div>
-      <div class="scol reveal d2"><div class="h">Разработка</div><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">JavaScript / TS</span><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">Node.js</span><span class="tag">pytest</span></div>
-      <div class="scol reveal"><div class="h">Данные и интеграции</div><span class="tag">PostgreSQL</span><span class="tag">SQL</span><span class="tag">REST API</span><span class="tag">OAuth</span><span class="tag">Google Sheets API</span><span class="tag">Zoom API</span><span class="tag">iCal</span><span class="tag">Supabase</span><span class="tag">Firebase</span><span class="tag">«Мой склад»</span></div>
-      <div class="scol reveal d1"><div class="h">Инфраструктура</div><span class="tag">Ubuntu / VPS</span><span class="tag">systemd</span><span class="tag">nginx</span><span class="tag">certbot / TLS</span><span class="tag">Docker</span><span class="tag">PM2</span><span class="tag">Vercel</span></div>
-      <div class="scol reveal d2"><div class="h">Операции</div><span class="tag">финконтроль</span><span class="tag">найм / онбординг</span><span class="tag">регламенты</span><span class="tag">Sipuni</span><span class="tag">Mango Office</span><span class="tag">iiko</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience" style="background:linear-gradient(180deg,transparent,var(--bg2),transparent)">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="sec-kicker">// опыт работы</div>
-      <h2>4+ года <span class="em">на операционке и разработке</span></h2>
-    </div>
-    <div class="tl">
-      <div class="item reveal">
-        <div class="when">Июль 2025 — настоящее время</div>
-        <div class="role">Бизнес-ассистент / инженер автоматизации <span>· EcoFamilySchool (онлайн-школа, EdTech)</span></div>
-        <ul>
+<section id="experience"><div class="wrap"><div class="head rise"><h2>4+ года на операционке и разработке</h2></div><div><div class="job"><time>Июль 2025 — настоящее время</time><div><h3>Бизнес-ассистент / инженер автоматизации <span>EcoFamilySchool (онлайн-школа, EdTech)</span></h3><ul>
           <li>Внедрил ИИ-агентов: расходы на подрядчиков <b>60к → 5к ₽/мес</b></li>
           <li>Собрал сервис разбора уроков и Zoom-встреч: talk-time, оценка по рубрике, PDF-отчёт</li>
           <li>Автопостинг <b>3 ч → 2 мин</b>, выплаты ЗП <b>5 ч → 30 мин</b>, напоминания родителям на n8n</li>
           <li>Развернул контур аналитики чатов и туннель к базе на <b>~3 млн строк</b></li>
           <li>Замерил нагрузку на лицензии видеосвязи и нашёл, как срезать пик <b>с 8 до 6</b> вместо докупки</li>
-        </ul>
-      </div>
-      <div class="item reveal">
-        <div class="when">2024 — настоящее время · проектно</div>
-        <div class="role">Разработка и внедрения <span>· 5+ компаний (CRM, веб-сервисы, инфраструктура)</span></div>
-        <ul>
+        </ul></div></div><div class="job"><time>2024 — настоящее время · проектно</time><div><h3>Разработка и внедрения <span>5+ компаний (CRM, веб-сервисы, инфраструктура)</span></h3><ul>
           <li>Сеть салонов и клиника в Дубае: связка Altegio и Kommo, контроль ответов, чистка CRM, отчёты</li>
           <li>Внедрения amoCRM «под ключ» для 5 компаний: воронки, поля, права, роботы — через API</li>
           <li>Веб-сервисы под задачу: сметы и документы, расписание школы, дашборд проектов, календарь броней</li>
           <li>Своя инфраструктура: серверы под systemd + nginx + TLS, восстановление после взлома</li>
-        </ul>
-      </div>
-      <div class="item reveal">
-        <div class="when">Август 2023 — Август 2025</div>
-        <div class="role">Бизнес-ассистент <span>· instans.in (страхование)</span></div>
-        <ul>
+        </ul></div></div><div class="job"><time>Август 2023 — Август 2025</time><div><h3>Бизнес-ассистент <span>instans.in (страхование)</span></h3><ul>
           <li>Вернул <b>1,9 млн ₽</b> дебиторки из 2 млн</li>
           <li>Связал amoCRM ↔ Google Sheets: <b>−65%</b> ручного труда</li>
           <li>10+ регламентов (−40% времени задач), Telegram-бот расчёта ЗП</li>
           <li>Контроль подрядчиков: <b>−70%</b> срывов сроков; онбординг: адаптация −60%</li>
-        </ul>
-      </div>
-      <div class="item reveal">
-        <div class="when">Октябрь 2022 — Август 2023</div>
-        <div class="role">Ассистент → администратор проекта <span>· NeedSupport (WorldSkills)</span></div>
-        <ul>
+        </ul></div></div><div class="job"><time>Октябрь 2022 — Август 2023</time><div><h3>Ассистент → администратор проекта <span>NeedSupport (WorldSkills)</span></h3><ul>
           <li><b>250+ заявок/день</b> с точностью 98%; повышен до администратора проекта</li>
           <li>Снял <b>600+ часов</b> операционки с руководства</li>
           <li>Генератор договоров (−30% ручной работы), международные встречи и логистика</li>
-        </ul>
-      </div>
-      <div class="item reveal">
-        <div class="when">2021 — 2022</div>
-        <div class="role">Менеджер по работе с клиентами <span>· ИП Долгошеев (zaptar.ru)</span></div>
-        <ul>
+        </ul></div></div><div class="job"><time>2021 — 2022</time><div><h3>Менеджер по работе с клиентами <span>ИП Долгошеев (zaptar.ru)</span></h3><ul>
           <li>Восстановил утерянный товар на <b>≈200 000 ₽</b> через аналитику логистики</li>
           <li>Автоматизировал обновление статусов заказов — меньше обращений в поддержку</li>
-        </ul>
-      </div>
-      <div class="item reveal">
-        <div class="when">2022 — 2025 · проектно</div>
-        <div class="role">Ранние проекты <span>· Автоюрист №1, Кафе «Канта», FlowerSystemGroup</span></div>
-        <ul>
+        </ul></div></div><div class="job"><time>2022 — 2025 · проектно</time><div><h3>Ранние проекты <span>Автоюрист №1, Кафе «Канта», FlowerSystemGroup</span></h3><ul>
           <li>Автоюрист №1: внедрил amoCRM + Mango Office с нуля, автоотчётность</li>
           <li>Кафе «Канта»: агрегаторы доставки (+60% к скорости заказов), iiko</li>
           <li>FlowerSystemGroup: аналитика товаров (−80% рутины), «Мой склад» по API, SQL</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
+        </ul></div></div></div></div></section>
 
-<!-- CTA -->
-<div class="cta-sec">
-  <div class="wrap">
-    <div class="cta-box reveal">
-      <div class="in">
-        <h2>Обсудим <span class="em">вашу задачу?</span></h2>
-        <p>Нужно снять рутину с команды, навести порядок в процессах или собрать ИИ-агента под конкретный кейс — напишите, разберём за один созвон и посчитаю, сколько вы сэкономите.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://t.me/absoLute_ages">Написать в Telegram</a>
-          <a class="btn btn-ghost" href="mailto:vladtar2001@gmail.com">vladtar2001@gmail.com</a>
-        </div>
-      </div>
-    </div>
-    <div class="slogan">Меньше рутины. <b>Больше результата.</b></div>
-  </div>
-</div>
-
-<footer>
-  <div class="wrap foot-in">
-    <div>© 2026 Влад Тарасьев · Инженер автоматизации и интеграций</div>
-    <div><a href="https://t.me/absoLute_ages">@absoLute_ages</a> · <a href="mailto:vladtar2001@gmail.com">vladtar2001@gmail.com</a> · +7 910 119-36-59</div>
-  </div>
-</footer>
-
+<div class="wrap"><div class="cta"><h2>Обсудим вашу задачу?</h2><p>Напишите, что отнимает время у команды. Разберём за один созвон, и я посчитаю, сколько вы сэкономите.</p>
+<div><a class="btn white" href="https://t.me/absoLute_ages">Написать в Telegram</a><a class="btn wline" href="mailto:vladtar2001@gmail.com">vladtar2001@gmail.com</a></div></div></div>
+</main>
+<footer><div class="wrap"><span>© 2026 Влад Тарасьев. Брянск, работаю удалённо</span>
+<nav aria-label="Контакты"><a href="https://t.me/absoLute_ages">@absoLute_ages</a><a href="mailto:vladtar2001@gmail.com">vladtar2001@gmail.com</a><a href="tel:+79101193659">+7 910 119-36-59</a></nav></div></footer>
 <script>
-// nav shadow on scroll
-const nav=document.getElementById('nav');
-addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>20),{passive:true});
-
 // фильтр кейсов; без JS видны все
-const filters=document.getElementById('filters');
+const filters=document.getElementById('filters'),all=[...document.querySelectorAll('.case')];
 function showCases(f){
-  document.querySelectorAll('.case').forEach(c=>{c.hidden=f!=='all'&&!c.dataset.cat.split(' ').includes(f)});
+  const on=all.filter(c=>f==='all'||c.dataset.cat.split(' ').includes(f));
+  // первая карточка во всю ширину; при чётном числе и последняя, чтобы в сетке не было дыры
+  all.forEach(c=>{c.hidden=!on.includes(c);c.classList.toggle('wide',c===on[0]||(on.length%2===0&&c===on.at(-1)))});
   filters.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===f));
 }
 document.querySelectorAll('[data-filter]').forEach(el=>el.addEventListener('click',()=>showCases(el.dataset.filter)));
-filters.hidden=false;
-showCases('key');
+filters.hidden=false;showCases('key');
 
-// reveal on scroll
-const io=new IntersectionObserver((entries)=>{
-  for(const e of entries){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }
-},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-// count-up метрик (уважает reduced-motion)
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function countUp(el){
-  const to=parseFloat(el.dataset.to), dec=parseInt(el.dataset.dec||'0',10);
-  const pre=el.dataset.pre||'', suf=el.dataset.suf||'', final=el.textContent;
-  if(reduce||isNaN(to)){el.textContent=final;return;}
-  const dur=1100, t0=performance.now();
-  function fmt(v){let s=v.toFixed(dec);if(dec>0)s=s.replace('.',',');return pre+s+suf;}
-  function step(t){
-    const p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3); // easeOutCubic
-    el.textContent=fmt(to*e);
-    if(p<1)requestAnimationFrame(step); else el.textContent=final;
-  }
-  requestAnimationFrame(step);
+// линии схемы: от каждого канала к портрету и от портрета к результату
+const stage=document.getElementById('stage'),NS='http://www.w3.org/2000/svg';
+const svg=document.createElementNS(NS,'svg');svg.setAttribute('aria-hidden','true');stage.prepend(svg);
+function drawBeams(){
+  const b=stage.getBoundingClientRect(),p=stage.querySelector('img').getBoundingClientRect();
+  const cy=p.top-b.top+p.height/2;svg.replaceChildren();
+  stage.querySelectorAll('.ends').forEach((ul,side)=>[...ul.children].forEach((li,i)=>{
+    const r=li.getBoundingClientRect(),y=r.top-b.top+r.height/2;
+    const x1=side?p.right-b.left-8:r.right-b.left,x2=side?r.left-b.left:p.left-b.left+8,m=(x1+x2)/2;
+    const near=cy+(y-cy)*.35,[y1,y2]=side?[near,y]:[y,near];
+    for(const k of ['rail','beam']){const e=document.createElementNS(NS,'path');e.setAttribute('class',k);e.setAttribute('pathLength',1);
+      e.setAttribute('d',`M${x1},${y1} C${m},${y1} ${m},${y2} ${x2},${y2}`);e.style.setProperty('--d',(side?1.5:0)+i*.5+'s');svg.append(e)}
+  }));
 }
-const cio=new IntersectionObserver((entries)=>{
-  for(const e of entries){ if(e.isIntersecting){ countUp(e.target); cio.unobserve(e.target); } }
-},{threshold:.6});
-document.querySelectorAll('.mcard .n[data-to]').forEach(el=>cio.observe(el));
+new ResizeObserver(drawBeams).observe(stage);
+new IntersectionObserver(([e])=>stage.classList.toggle('run',e.isIntersecting)).observe(stage);
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.rise').forEach(el=>io.observe(el));
 </script>
 </body>
 </html>
